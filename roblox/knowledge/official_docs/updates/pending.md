@@ -1,0 +1,356 @@
+# Pending updates
+
+Notes without a status are live. For what each status means, see [Statuses](/docs/releases.md#statuses).
+
+## Improvements
+
+- Some Open Cloud permissions in Studio Assistant's MCP Permissions tab now apply across every experience you can access, not just the open one. A warning icon beside each of these permissions explains this when you hover it. *(Pending)*
+- Experience scripts can now call SerializationService:SerializeValue and SerializationService:DeserializeValue to convert values and tables of Roblox datatypes to a buffer and back. SerializeInstancesAsync and DeserializeInstancesAsync remain available only to plugins and Open Cloud. *(Pending)*
+- Added an 'Expanded Script Analysis' Studio beta that shows lute and roblox-api-lints rule findings in Script Analysis and the Script Editor, with a Fix All Issues command that applies their suggested fixes. *(Pending)*
+- The MCP Permissions settings now have a Filter box. Type a scope name, a description word or a category to see just the matching permissions, and turn them on or off right from the filtered list. *(Studio)*
+- Assistant permissions in Studio now remember the preset you chose (Safe, Balanced or Full access). If that preset's definition changes in a later Studio release, your permissions follow it, and the panel keeps showing your preset instead of Custom. *(Pending)*
+- Adds an **Enable Flag Editor** setting under **Studio** ⟩ **Advanced** that makes the flag editor available from the **File** menu. *(Pending)*
+- Adds SerializationService:SerializeValue(Variant value) and SerializationService:DeserializeValue(LuauBuffer buffer). *(Pending)*
+- Supports copying and pasting instances as JSON within Studio. *(Pending)*
+- Adds a new `PluginService` for creating and editing plugins. *(Pending)*
+- Lets users reactivate banned accounts on the Studio moderation dialog, if the ban has expired. *(Studio)*
+- Fixes Studio crashes from rendering custom icons. *(Pending)*
+- Added a dialog to view an experience's child places, opened from a right-click or kebab context menu in the grid and list views. *(Studio)*
+- Renames `PromptCreateAssetAsync` to `PromptCreatePlatformContentAsync`, and adds support for `Image` asset creation by publishing an `EditableImage`. *(Pending)*
+- Overhauls the New Studio Camera Controls beta feature with a refreshed UX that addresses the developer complaints about the previous design. *(Pending)*
+- Adds `ExplorerIconContent` property to `Class.Folder` and `Class.Model` to enable icon customization. *(Studio)*
+- Adds an `inputDirection` parameter (`Enum.GuiNavigationDirection`) to `Class.GuiObject.SelectionGained` and `Class.GuiObject.SelectionLost` which denotes the input direction that caused the GUI to be selected/deselected.
+- Adds a Studio beta feature to generate an avatar from a text prompt. *(Pending)*
+- Unifies the expression editor in the `Enum.AnimationValueNodeType.Expression` node editor and the `Enum.AnimationNodeType.StateMachineNode`'s transition expression editor.
+- Adds `Class.UIDragDetector.Selectable|Selectable`. `GuiObjects` with `UIDragDetector` children will now be `Selectable` based on this property, where before `Selectable` was forced to be `true`.
+- Modernize avatar-based icons in Studio's **Explorer**. *(Pending)*
+- Studio upgrades Cameras into ViewportCameras with the same properties upon insertion (paste or import .rbxm) to avoid authoring complications around ThumbnailCameras and ViewportFrames.
+- Luau code completion now understands `require(instance:GetAttribute("ModuleRef"))` in the same way as it did with `ObjectValue` based references.
+- Adds a `Class.Folder.IconTint` property. The hue part of the color is used to tint the folder icon. `CustomFolder.svg` is used as the base for tinting, so custom icon sets should include this to support `Folder` tinting. Every hue is available... please tint responsibly! *(Studio)*
+- Adds a **Use Bounding Boxes** setting for the Studio draggers which snaps all parts as though they were simple boxes regardless of their underlying collision geometry.
+- Adds support for using the F key to focus on the selected `Class.HumanoidRigDescription`, `Class.DigitsRigDescription`, or individual joint while the plugin is active.
+- Script Editor's OpenScriptDocumentAsync will now fix up invalid initial selections rather than ignoring them.
+- Fixes missing unparented instances from displaying in SceneAnalysis *(Studio)*
+- Adds `Class.TextChatCommand.MatchMode` and `Class.TextChatCommand.DeliverMessage`. *(Pending)*
+- `Class.TextChatCommand|TextChatCommands` parented to `Class.TextChannel|TextChannels` now only trigger for `Class.TextChatMessage|TextChatMessages` sent through that `TextChannel`.
+- `Class.TextChatCommand|TextChatCommands` now trigger at any descendant depth under `Class.TextChatService`.
+- Vietnam players who join an experience now see chat history filtered under Vietnam's rules, matching what they see in live chat. *(Pending)*
+- Chat history shown to joining players no longer includes messages from players who have since been muted by the experience or timed out from chat. *(Pending)*
+- Chat history replayed to a joining player now fills the configured message limit with messages they are allowed to see, instead of losing slots to senders they cannot chat with. *(Pending)*
+- Chat history replayed to a joining player now attributes messages from a sender who left and rejoined to that sender, instead of arriving with no sender. *(Pending)*
+- Adds an ``is_historical`` field to the ExpChatMessageClientRendered telemetry event to distinguish replayed historical messages from live ones.
+- The in-experience chat window now shows recent message history when a user joins or rejoins a text channel (up to the 50 most recent messages), instead of appearing empty after switching channels. *(Pending)*
+- Added `TextChannelWindow.ShowAvatars` which provides an option to render a headshot avatar for rendered text chat messages. *(Pending)*
+- Introduces `Class.TextChannel.AddPlayersOnJoin|AddPlayersOnJoin` property. When set to `True`, all `Player`s who join the `Datamodel` will automatically become a participant of the `TextChannel`.
+- Allow `Bone.Transform` to be used with `BindToSimulation` or `BindToAnimation` callbacks. *(Pending)*
+- In the New Luau Type Solver, fixed an issue that could cause recursive aliases to report "code too complex" instead of an error. *(Pending)*
+- Fixed issue with adding large numbers of physically large instances in TeamCreate in a single frame. *(Pending)*
+- Luau script analysis will now reject calls to `select` that pass in a string that isn't exactly `#`. *(Pending)*
+- Adjusts WrapTextureTransfer:PrepareProjectionMeshDataAsync to also paint triangles near the edges of cage coverage. Previously, it was all or nothing in the calculation of triangle coverage, making triangles only eligible for painting if they were fully covered by the cage. Now, partially covered triangles will be paintable, which will make projection painting have better cutoffs and aesthetic boundaries. *(Pending)*
+- Updated the look of the Luau Heap profiler, fixing the window resize issues. *(Studio)*
+- Automatic resolution scaling now limits the maximum render resolution by device memory on every screen, so low-memory devices on high-resolution displays (for example a 4 GB machine on a 4K monitor) render at a lower resolution instead of allocating a full-size framebuffer. No API changes. *(Pending)*
+- Added Enum.ConnectionError.ServerOutOfMemory, which players and Studio receive when a server shuts down because it ran out of memory, so it can be told apart from a normal server shutdown. *(Pending)*
+- In the New Luau Type Solver, fixed an issue where calling `select` with an index out of range (e.g.: `select(42)`) would cause type inference to fail to complete. *(Pending)*
+- `Class.ColorCorrectionEffect.ColorLutContent` now accepts an `Class.EditableImage`, so a color LUT can be generated or edited at runtime. *(Pending)*
+- Improves internal inferred crash reporting on iOS. *(Pending)*
+- `Class.Player:LoadCharacterBlocking()` is deprecated; use `Class.Player:LoadCharacterAsync()` instead. *(Pending)*
+- Accelerates terrain geometry buffer uploads for D3D11 *(Pending)*
+- Improved performance of repeated Collection:ForEach calls. *(Pending)*
+- Studio's **Download a Copy** menu option now uses the file extension that matches the downloaded place format. *(Pending)*
+- Fixed a bug where sounds heard by some AudioListeners with acoustic simulation enabled could stutter. Sounds going through such listeners may now be up to about 6 dB quieter. *(Pending)*
+- Fixed an issue where the "Scene Analysis" tool underreported memory used by streaming audio assets *(Pending)*
+- `@noinline` can be added as an attribute on functions to prevent the Luau compiler and runtime from attempting to inline them. *(Studio)*
+- Fixes a set of cases where Luau erroneously reported that there was a generic bound mismatch. *(Pending)*
+- Adds `Enum.AnimationNodeType.CompositeNode` to the animation graph *(Pending)*
+- Disables lighting in chunks that are more than 260,000,000 studs away from origin on any axis. *(Pending)*
+- Adds the Global Domain Type to `Enum.DomainType` for Roblox internal use. *(Pending)*
+- Added ProximityPrompt.CollisionGroup, which sets the collision group used by the RequiresLineOfSight check so parts in non-colliding groups no longer hide the prompt. *(Pending)*
+- Adds a Motion System section to the Movement tab of Avatar Settings, with three choices: High-Fidelity Motion, Classic Movement and Legacy Humanoid. High-Fidelity Motion and Classic Movement use the Character Controller Library for character control, and High-Fidelity Motion plays new motion-matched animations on R15 and R6 characters. The feature is available through the Avatar Abilities Studio beta. *(Pending)*
+- Adds `Class.TeleportOptions.ForcePublicServer|ForcePublicServer` to always teleport players to a public server, even when they have private server context.
+- Adds `Class.AssetService:GetComposedDecalLayers()` so plugins and Open Cloud can read the layers a `Class.Decal` was composed from with `Class.AssetService:ComposeDecalAsync()`. *(Pending)*
+- `Class.WrapTextureTransfer.ReferenceCageMeshContent|ReferenceCageMeshContent` is now optional. When it is empty, the makeup texture projects onto the whole `WrapTarget` cage instead of failing to appear.
+- Adds support for Luau `buffer` values in Instance attributes. *(Pending)*
+- Adds an API to inspect the content of the `AnimationRigData` for debugging *(Pending)*
+- Fixes a bug where fixed size EditableMeshes with over 10k triangles had a higher memory budget cost than variable sized EditableMeshes.
+- Enables "ControlState" instance for replicating Inputs from Client -> Server reliably. *(Pending)*
+- Standard R6 animation packs in Avatar Settings now animate R15+ characters' arms and retarget to body proportions. *(Pending)*
+- `Class.VideoFrame` supports subtitles for livestreams through `Class.VideoFrame.SubtitlesChanged|SubtitlesChanged`, automatically selecting a matching user language and updating cues during playback, loading, and seeking.
+- Fixes the rich text "font transparency" shorthand (`tr`) being ignored when using paragraph text rendering. *(Pending)*
+- `Class.AvatarEditorService:SearchCatalog()` now throws an error when `Datatype.CatalogSearchParams.SalesTypeFilter` is set to `Enum.SalesTypeFilter.TimedOptions`. Timed options are deprecated and can no longer be used to search the catalog.
+- Adds a `Class.AudioRecorder.Layout` property to choose the channel layout of the resulting asset.
+- Luau code with `--!native` will be dynamically rebuilt to specialize hot-path execution for specific types without requiring manual type annotations (if the initial inferred type guess was wrong). *(Pending)*
+- Timed options for avatar items in the Marketplace or in games are being sunsetted. `Class.MarketplaceService:PromptBulkPurchase()` rejects any line item that uses `Enum.PurchaseOption.TimedOption`.
+- 1.5× faster `Datatype.CFrame` translation and 2× faster `Datatype.CFrame`/vector multiplication with Luau `--!native` on supported platforms.
+- Adds `Class.VideoFrame.SubtitlesChanged` which fires whenever the subtitle cues on screen are updated. *(Pending)*
+- In the New Luau Type Solver, iterating over a union of types that contains tables but also has other non-iterable types is now an error. *(Pending)*
+- Adds a server Microprofiler label when large streaming sets are present in streaming components. *(Pending)*
+- Allows larger timesteps for the physics solver when Server Authority is enabled. *(Pending)*
+- In the New Luau Type Solver, fixes some cases where having an `any` anywhere in a table indexer caused errors to not be reported when they should be. *(Pending)*
+- Adds `Class.Atmosphere.StartDistance`, the distance in studs from the camera at which atmospheric fog begins. The default of `0` keeps current behavior.
+- Added `Class.DataModel.ClientMemoryPressureChanged` and `Enum.MemoryPressure`, which fire on the client when memory pressure changes between Normal, Critical and Severe, and again periodically while Severe lasts, so scripts can free memory before quality drops or the app is closed. Not yet enabled. *(Pending)*
+- Adds Realistic Light Attenuation Mode to the Engine! *(Pending)*
+- Adds in-viewport visualizations for `Class.AudioEmitter` and `Class.Sound` objects, accessible via the Visualization Modes menu. *(Pending)*
+- Adds `ColorLutContent` and `ColorLutIntensity` to `Class.ColorCorrectionEffect`. Creators can color-grade the final image with a 1024x32 color lookup texture. *(Pending)*
+- Updates `Enum.ModerationResultLabel`.
+- Adds `HapticEffect:GetWaveformKeys()`, which returns all `FloatCurveKeys` of a `Custom` waveform, sorted by time. Errors if `Type` is not `Custom`.
+- Avoids redundant texture asset checks when changing a `Class.SurfaceAppearance` texture sampling mode.
+- Updates `Class.Player.User.Id` to be the Effective User Id. *(Pending)*
+- Fixes a bug in the Animation Graph State Machine Beta where parameters and outputs of `class.AnimationValueNodeDefinition` cannot be wired to linked properties on `class.AnimationNodeDefinition` (ex. a `Weight` property on a `class.AnimationNodeDefinition` with `NodeType = Enum.AnimationNodeType.RandomSequence`).
+- Changes the ranges for Network Simulation Inbound/Outbound Delay and Jitter to better reflect realistic network conditions.
+- Optimized Server Authority input replication further to lower the cost of redundancy-based error correction.
+- Improves outgoing input replication bandwidth for Server Authority.
+- Adds `Class.DataModel.ServerRegion|ServerRegion`, letting scripts read the IATA airport code of the datacenter hosting the current game server, for example `"IAD"` for Northern Virginia or `"SYD"` for Sydney.
+- Adds usage-type forwarding for chat speech-to-text requests to distinguish dictation and continuous modes for first-party endpoint.
+- AvatarJointUpgrade can be forced on for all experiences as part of the Phase 3 rollout, hiding the `Class.StarterPlayer.AvatarJointUpgrade` setting in Studio. *(Pending)*
+- In Luau, the `error` and `assert` functions will now be recognized as affecting control flow even when wrapped in parentheses.
+- Removed the R6 Colliders option from Avatar Settings legacy collision mode. Places saved with that option now use Inner Box Colliders. *(Pending)*
+- In the New Luau Type Solver, reverts a change where erroneous type functions would be rendered as `**error-type<typefunction>**` when exported. They are now just converted to `**error-type**`.
+- Improves performance when changing the Color of body parts on characters that use composited avatar textures, such as during color tweens. These changes no longer rebuild the character's rendering data.
+- Under Server Authority, `Class.AnimationTrack` objects now stay valid through client reconciliation so scripts can connect to their events once instead of re-fetching them every frame. This covers server-played animations and predicted plays from shared simulation code, but a client-only `Class.AnimationTrack:Play()|Play()` on the player's own character still stops when server state is applied. On Server Authority clients, `Class.Animator.AnimationPlayed|AnimationPlayed` fires once per new server playback, `Class.AnimationTrack:Play()|Play()` on other players' characters or unowned models plays locally without being stopped by server updates, and track events no longer duplicate on rollback. *(Pending)*
+- Adds Lighting.AmbientOcclusionIntensity to control how strong ambient occlusion is. Set it to 0 to turn ambient occlusion off; the default of 1 keeps current behavior. *(Pending)*
+- Adds an **Ambient occlusion** option to the **Lighting** section of Studio's visualization options; this replaces the 3D view with a grayscale view of ambient occlusion so you can see where soft contact shadows appear in your scene. If ambient occlusion isn't active at your current graphics quality level, a warning appears in the **Output** window.
+- Animations retargeted onto a character whose skeleton has fewer joints than the one they were authored on now keep the overall motion of the joints the target does not have. Playing an R15+ or custom-rig animation on an R15 character carries the spine and clavicle rotation into the shoulder instead of dropping it, and the head looks where the source character's head looks. Hands and feet also hold the orientation they have on the source character after retargeting adjusts a limb to different proportions, so a held tool no longer twists and feet stay flat.
+- Adds internal exit reason and MetricKit reporting for iOS crashes, hangs, and abnormal exits, improving visibility and actionability into Studio and Player abnormal terminations. *(Pending)*
+- Adds telemetry that tracks crash reporter initialization failures. *(Pending)*
+- Collections returned by `Class.CollectionService:CreateCollection()` now provide GetCount() in place of GetSize(), and no longer expose the Id property. Root and Query are unchanged. This surface is behind FFlagCollectionTopLevelAccessors and is off by default, so there is no change in behavior for live experiences.
+- Fixes a bug where changing Attributes on an Instance that is being deleted would cause a disconnect/crash if Workspace.NextGenerationReplication is enabled or Workspace.AuthorityMode = Server is set. *(Pending)*
+- Improves frame rate stability when dense areas are streaming to clients with streaming enabled experiences. *(Pending)*
+- `Class.TeleportService:ReserveServer()`, `Class.ReserveServerAsync()`, `Class.TeleportToPrivateServer()`, `Class.TeleportOptions.ReservedServerAccessCode|ReservedServerAccessCode`, and `Class.TeleportOptions.ShouldReserveServer` are deprecated and no longer supported. Use `Class.TeleportService:TeleportAsync()|TeleportAsync` with `Class.TeleportOptions.ReservedServerId|ReservedServerId` or `Class.TeleportOptions.VipServerId|VipServerId` instead. *(Pending)*
+- Adds Collision Geometry Memory API in `Class.SceneAnalysisService`.
+- Creates async indicator when collision geometry is computing.
+- When the user changes collision fidelity or collision precision, the computation is async instead of synchronous.
+- Removes ID verification and age 13+ requirements for Mesh & Texture APIs.
+- When `Class.Workspace.NextGenerationReplication` is enabled (Server Authority), you are now able to set `Class.Workspace.ReplicationFrequency` and `Class.Workspace.ReplicationThroughput` to control what kind of bandwidth your users should expect when playing your game. Lower is better for low end devices on poor connections, but may resolve in more "laggy" motion. *(Pending)*
+- Implements `Library.buffer.readvectorf32x2`, `Library.buffer.readvectorf32x3`, `Library.buffer.writevectorf32x2`, and `Library.buffer.writevectorf32x3`, which can be used to read/write vectors from/to buffers in a single instruction. This can be 2-3× faster than reading/writing individual float32s. *(Pending)*
+- Fixes an issue where default `Class.PlayerScript` objects would error with calling new coroutines in simulation callbacks when interfacing with the Character Controller Library. *(Pending)*
+- Adds ResampleMode to Decal and Texture.
+- Adds the `AutoLocalize` property to `Class.AudioTextToSpeech`, allowing you to control whether real-time text-to-speech content is automatically localized.
+- Adds a prototype `GeometryService:SolidRemeshAsync()` API for remeshing a `Class.Model` into a textured `Class.MeshPart`. *(Pending)*
+- Enables a secondary texture and rotation to emitters, with scrolling, rotation and a texture based warp properties. *(Pending)*
+- Styling transitions now smoothly interpolate ColorSequence and NumberSequence properties, including gradients.
+- Enables in-experience publishing through `Enum.ContentSourceType.Opaque` content. *(Pending)*
+- Makes `Class.AudioAnalyzer` and `Class.Sound.PlaybackLoudness` faster and nonblocking/parallelizable.
+- Makes `Class.AudioReverb`, `Class.ReverbSoundEffect`, and `Class.SoundService.AmbientReverb` 15-40% faster.
+- Studio no longer drops the viewport frame rate immediately when it loses focus, so quick app switches and window-picker captures stay at full frame rate. *(Pending)*
+- Improved voice chat resiliency so participants can automatically reconnect when a Voice Server room is unexpectedly lost. *(Pending)*
+- You can now check whether an in-experience Robux transfer between two users can be prompted by calling `MarketplaceService:CanUsersTransferRobuxAsync`. *(Pending)*
+- When `PlayerCharacterDestroyBehavior` is enabled, Players will now wait some amount of seconds before being destroyed. *(Pending)*
+- Fixes `Class.Textbox` focus sometimes getting stuck on consoles. *(Pending)*
+- Scripts inside a nested sandboxed container that declares `AccessOutsideWrite` can now access instances up to their parent container's isolation boundary, rather than losing all outside access when an ancestor container withholds AOW.
+- Introduces a new Studio Beta called Collections. *(Pending)*
+- Caps the frame-time spent in the `Sound` job. This allows the engine to play an unlimited number of audio files at once, but makes property updates and looped/ended events more latent at mega-scale. *(Pending)*
+- Adds new `Class.WorldRoot` APIs: `Class.WorldRoot:Simulate()|Simulate()`, a scriptable physics stepping method, `Class.WorldRoot.SimulationRate|SimulationRate`, a scriptable percentage scaling the rate of simulation, and `Class.WorldRoot.AutoSimulate|AutoSimulate`, a scriptable boolean property determining whether a world continuously and automatically steps physics. *(Pending)*
+- Allows `Class.TextBox` objects with `TextEditable` = `false` to copy the `Class.TextBox.Text` on mobile devices without showing the native keyboard.
+- Updates `Player:IsVerified` API to accept verification level enum.
+- TBD *(Pending)*
+- Adds the `MemoryStoreDistributedCounter` data structure to the `MemoryStoreService` with support for `GetAsync()` and `IncrementAsync()` methods. *(Pending)*
+- Fixes a long-standing issue where MicroProfiler mislabeled code regions defined with `debug.profilebegin`/`profileend`. *(Pending)*
+- Updates the default `Class.Workspace.PlayerScriptsUseInputActionSystem` player scripts to call `Class.InputBinding:Fire()` and `Class.Player:GetCameraState()` directly. *(Pending)*
+- Improves trackpad gesture handling on iPad. *(Pending)*
+- Adds a new instance type: PlayerControlState for replicating scripted inputs in Server Authority. *(Pending)*
+- Adds `Class.ModerationService:BindViolationProcessor()` and `Class.ModerationService:MockViolationCallbackAsync()`. *(Pending)*
+- Adds `Class.Decal.EmissiveMaskContent|EmissiveMaskContent`, `Class.Decal.EmissiveStrength|EmissiveStrength`, and `Class.Decal.EmissiveTint|EmissiveTint` to `Class.Decal` objects.
+- Added AvatarAnimationRules.WaveEmoteOverride, PointEmoteOverride, LaughEmoteOverride, CheerEmoteOverride, DanceEmoteOverride, Dance2EmoteOverride and Dance3EmoteOverride, which override a character's emotes on R15 and R6: an asset id plays that emote, 0 plays the rig's standard emote, and -1 keeps the player's own. *(Pending)*
+- Particle emitters that use a small number of particles are no longer unnecessarily throttled at lower graphics quality levels, so low-rate particle effects render at their authored rate on lower-end settings *(Pending)*
+- Adds `MapTVRemoteToGamepadKeycodes` rollout state property under `Workspace` for enabling whether the experience should automatically map TV remote keycodes to legacy gamepad keycodes, enabled by default. *(Pending)*
+- Tweens and Style Transitions now use linear space for colors. *(Pending)*
+- New zero-code UI instance that connects to an `Class.InputAction` and automatically displays the preferred binding (active device's `Class.InputBinding`) as a text label or image. *(Pending)*
+- Unrestricts `Class.AssetService:CreateSurfaceAppearanceAsync()|CreateSurfaceAppearanceAsync()` so that it now works with `DataModelContent` and asset ID-based `Content`. *(Pending)*
+- Converts the `Class.Workspace.PlayerScriptsUseInputActionSystem` default `Class.PlayerScripts` to fire `Class.InputBinding|InputBindings` of type `Enum.InputBindingType|Scriptable`.
+- Updates the `Class.Workspace.PlayerScriptsUseInputActionSystem` default `Class.PlayerScripts` to use the `Class.Player:GetCameraState()` API. *(Pending)*
+- Fixes issues in the Input Action System where particular mouse delta and keyboard inputs are incorrectly engine sunk by `Class.DragDetector|DragDetectors` and GUI elements set to `Class.GuiObject.Active|Active`.
+- Adds `Class.DataModel.ServerRestartScheduled` event. *(Pending)*
+- Added options to Studio to display animation skeletons.
+- Adds `Class.AudioEmitter.PositionType`, `Class.AudioEmitter.PositionInstance`, `Class.AudioListener.PositionType`, and `Class.AudioListener.PositionInstance` for setting the position of `Class.AudioEmitter|AudioEmitters` and `Class.AudioListener|AudioListeners` independent of their parent `Class.Instance`. *(Pending)*
+- Adds `Class.SoundService.ListenerType`, `Class.SoundService.ListenerCFrame`, and `Class.SoundService.ListenerObject` for setting the global listener position at edit time. *(Pending)*
+- Adds `Enum.PreferredInput.MicroGamepad|MicroGamepad` for when a player has connected or most recently interacted with a gamepad without a thumbstick (for example, a TV remote or another limited-input gamepad). Also adds `Enum.KeyCode.ButtonCenter|ButtonCenter`, `Enum.KeyCode.ButtonBack|ButtonBack`, `Enum.KeyCode.ButtonUp|ButtonUp`, `Enum.KeyCode.ButtonDown|ButtonDown`, `Enum.KeyCode.ButtonLeft|ButtonLeft`, and `Enum.KeyCode.ButtonRight|ButtonRight`. *(Pending)*
+- `Class.AssetService:CreateAssetAsync()|CreateAssetAsync()` now supports `Class.AudioTextToSpeech` asset generation. *(Pending)*
+- Adds new `ImageCombineType` modes to `Class.EditableImage` drawing API methods.
+- Adds `BatchGetAsync` to ordered data stores, allowing retrieval of multiple key-value pairs in a single request. Accepts an array of up to 100 string keys and returns a dictionary mapping each key to its value. Gated by `DataStoreEnableOrderedBatchGetAsync`. *(Pending)*
+- Added new "Mannequin" option to the Studio Avatar Rig Generator.
+- Classes and services with `AcousticSimulationEnabled`, such as `Class.SoundService`, now have subcategories where you can enable or disable `Occlusion` and `Reverb` independently. *(Pending)*
+- Autocomplete now works for function statements.
+- Adds `Class.RunService:BindToSimulationParallel|BindToSimulationParallel` and `Class.RunService:BindToAnimationParallel|BindToAnimationParallel` as parallel Luau equivalents to `Class.RunService:BindToSimulation|BindToSimulation` and `Class.RunService:BindToAnimation|BindToAnimation`.
+- Adds air buoyancy, water buoyancy, and water drag forces to visualization of mechanism fluid forces. *(Pending)*
+- `Class.FluidForceSensor` exposes new read-only `BuoyancyForce` and `BuoyancyTorque` properties for inspecting air-buoyancy force and torque in world space.
+- Adds support for importing a new version of a `TextDocument` asset from a `.md` or `.txt` file through the Asset Manager in Studio. *(Pending)*
+- Adds import for .md and .txt files to TextDocument assets via the AssetManager import. *(Pending)*
+- `Class.MemoryStoreHashMap` and `Class.MemoryStoreSortedMap:UpdateAsync()` now retry write conflicts using jittered exponential backoff, re-reading the latest value before each retry instead of retrying immediately. *(Pending)*
+
+## Fixes
+
+- Fixed a crash in Studio when Script Analysis checks a script with very deeply nested tables, parentheses, functions, or type annotations. *(Pending)*
+- Fixed Script Editor hover tips mis-rendering a diagnostic's documentation link when the link contains & or " characters. *(Pending)*
+- Studio no longer crashes when a translation file contains an invalid formatting placeholder. *(Pending)*
+- Fixes repeated auto recovery prompts after recovering a published place.
+- Fixes a Studio crash when Assistant fails to encode an uploaded image. *(Studio)*
+- Fixes Studio Play screenshots returning a solid-magenta image when multi-view rendering is enabled. *(Studio)*
+- Prevents Studio crash that occurs when the simplifier returns empty meshes.
+- Keeps auto save files when a studio user is kicked out of their place from a ban moderation. *(Studio)*
+- Fixes an issue where right-clicking on Mac Studio sometimes wouldn't close context menus. *(Pending)*
+- "Remove from list" no longer appears in the context menu of local files in the Experiences page. *(Studio)*
+- Fixed plugin window resizing on macOS 27 *(Studio)*
+- Resolves inconsistent checkboxes in Studio menus. *(Studio)*
+- Fixes the `AccessOutsideWrite` capability for sandboxed `ModuleScripts`. *(Pending)*
+- When right clicking on a Studio dock widget's header, the context menu is now alphabetized. *(Studio)*
+- Animation Graph Editor: moving a wire to a different node can now be undone with a single Ctrl+Z, undo no longer has steps that appear to do nothing, and the unsaved (*) marker follows undo. *(Pending)*
+- Fixes group upload for Avatar Auto Setup.
+- Fixes local `rbxasset` paths not being assignable in Content property fields (e.g. `TextureContent`).
+- `StudioService::GetClassIcon` now accepts `"CustomFolder"` as an input to support folder icon tinting interacting with class icon customization.
+- Changed duplicate name rules to more consistently try to capture intent. When duplicating an instance, it will only increment the number at the end if the previous number is there. For example, if you duplicate "Part 7", it will only be renamed to "Part 8" if there is a "Part 6". *(Pending)*
+- Fixes an issue where the virtual cursor was unable to drag some UIDragDetector instances.
+- Fixes `Class.ViewportCamera` so authored instances are no longer destroyed when Studio changes the current camera.
+- "Group as Frame" no longer shows for LayerCollectors *(Pending)*
+- Fixes a bug where plugin windows would be unable to request focus if they were undocked. One case this fixes is pressing the rename hotkey with an Explorer undocked not focusing on the rename box. *(Pending)*
+- Internal tags are now hidden from the "add tag" properties section and "tag:" search in Explorer. *(Pending)*
+- Keyboard customization on Mac is now better at accepting three-key shortcuts, for example Shift + Opt + P.
+- Fixes Studio becoming unresponsive when adjusting terrain brush size.
+- "Gameplay paused" dialog will no longer blur Studio UI *(Pending)*
+- Fixes a bug where when exporting an asset, the file dialog would default to a system folder instead of the user's documents folder. *(Studio)*
+- Fixes the Studio Device Emulator on macOS so the Physical Size and Actual Resolution modes keep the emulated viewport contained within its pane and provide scroll bars to pan displays larger than the window, instead of rendering the viewport over adjacent Studio panels. *(Studio)*
+- Fixes Studio Mobile Emulator not respecting DeviceSafeInsets. *(Studio)*
+- Fixes Stats.DataReceiveKbps, Stats.PhysicsReceiveKbps, and Stats.PhysicsSendKbps to report accurate values. *(Studio)*
+- Fixed the type checker reporting an error for FloatCurveKey.new calls that omit the interpolation mode, which defaults to Cubic. *(Pending)*
+- Fixed an issue on iOS where decals and textures using Pixelated sampling could appear as a solid color or stripes, or disappear. *(Pending)*
+- Stopping a play session that runs past its shutdown deadline no longer floods Output with an excessive number of "Not running script because past shutdown deadline" errors. *(Pending)*
+- Fixed a bug where generating terrain, or filling a large region into empty space, could leave patches of coarse "ghost" terrain floating where nothing had been built. *(Pending)*
+- Fixed a client freeze when building the animation rig of a model with thousands of attachments or joints. *(Pending)*
+- Fixed a rare client crash when several retargeting Animators played the same animation whose rig has no joints. *(Pending)*
+- Fixes a rare bug where calling `Class.AudioPlayer:Stop()`, `Class.Sound:Stop()`, or `Class.Sound:Pause()` could temporarily bypass all mix-routing and volume controls, resulting in a loud, audible "blip".
+- Fixes an issue where MicroProfiler text would disappear.
+- Fixes `Class.AnimationTrack.Ended` sometimes not firing for animations played by other players or replicated from clients. *(Pending)*
+- Improved handling of malformed PNG images loaded through EditableImage. *(Pending)*
+- Allows Input Action Manager to be opened from properties panel without first opening it from another menu. *(Studio)*
+- Fixes a multithreading-related crash in `Class.AudioPlayer:GetWaveformAsync|GetWaveformAsync`.
+- Fixes `Class.WorldRoot:GetPartsInPart()` (and block-block collision) missing a block fully inside another when the block's CFrame has a rotation axis slightly shorter than unit length. *(Studio)*
+- Fixes an issue in Input Action Manager where the search bar behaves unpredictably. *(Pending)*
+- Autocomplete now suggests types library members inside type functions (e.g. `types.singleton`) *(Pending)*
+- Fixes a bug with Server Authority where if Model has no Attributes when the owning client first receives it, any attributes added to the character Model later on the server never arrive on the owning client.
+- Fixes a bug with server authority where the server reports a bool `Class.InputAction` as pressed when the client never pressed it. A bool input action driven by a Scriptable `InputBinding` intermittently returned to true seconds after it was last legitimately fired on the client.
+- Texture cache refreshes now reload all cached image variants, including images shared between decals and UI.
+- Fixes animation graph Trigger parameters set from a server script that sometimes did not register on receiving clients.
+- Fixes console More page labels overflowing their tiles. *(Pending)*
+- `Class.AvatarRules` override properties are now saved under new internal names. Override values saved before the 0/-1 swap are discarded on load and read as not overridden, instead of removing the player's assets.
+- Fixes `AutomaticSize` text sometimes being truncated after moving the window to a display with a different pixel density or changing the UI scale.
+- Fixes the in-game Settings UI Scale slider sometimes selecting a different step when clicked with a mouse, and highlighting a saved step that no longer fits the window.
+- Fixes a Style Editor bug so that StyleRule token autocomplete includes tokens defined on the same StyleSheet. *(Studio)*
+- Accessory attachments update during `WrapDeformer` multi-part cage edits so that users no longer see "Failed to get deformed mesh" in Output. *(Pending)*
+- Fixes an issue on iOS where players can't type multiple lines into a `TextBox` even when `MultiLine` is true. *(Pending)*
+- Improves type inference for unions of tables with indexers. *(Studio)*
+- Avatar rules now ignore CustomBuild width, height and head scale bounds that are not greater than 0, and limit the other bounds to [0.01, 512]. A very large CustomBuild scale no longer makes a character sink through the ground. In Studio, a warning names each ignored or limited bound. *(Pending)*
+- Fixes flickering clouds on some low-end Android devices. *(Pending)*
+- Reduced dark line and crease artifacts from ambient occlusion on surfaces close to the camera, such as avatar faces. *(Studio)*
+- Improves robustness of collision geometry computation and prevents crashes. *(Pending)*
+- Fixes a rare multithreading related crash in Acoustic Simulation. *(Pending)*
+- Optimizes Windows code to handle device connection/disconnection. *(Pending)*
+- Fixed avatar rules not being applied to characters loaded while StarterPlayer.LoadCharacterAppearance is false. *(Pending)*
+- Fixed an issue where an AnimationRig with more than one root joint could return the wrong child joint or read joint transforms in the wrong order.
+- Fixes a native memory leak on Android where memory grew slightly each time the app was backgrounded, resumed, rotated, or switched screens.
+- Fixed an issue in Studio's Avatar Settings where a save that the server rejected still disabled Save changes and Reset changes, so the unsaved edits looked saved. *(Pending)*
+- Fixed a bug where Publish As to an existing place could hang on "Upload in progress" when the place had no asset references. *(Pending)*
+- Prevented a rare server crash while computing paths through narrow passages. *(Pending)*
+- Fixed a bug where LoadCharacterWithHumanoidDescriptionAsync ignored the HumanoidDescription's AvatarRules child when the avatar fetch failed. *(Pending)*
+- Fixed excessive memory use when computing paths with PathfindingService in experiences with large terrain. *(Pending)*
+- Fixes an issue where a text mode `Class.UIShadow` inherits its parent's gradient when it shouldn't.
+- Fixes hashing for attributes in Server Authority to ensure all changes are detected.
+- Fixes Handles firing unwanted input events when visibility is toggled.
+- Fixes slow-motion stalling and speed distortion for Server Authority parts far from the world origin.
+- Improves reliability of MemoryStore hash-map pagination when scripts inspect pages during asynchronous updates.
+- Fixes a bug where `Enum.AnimationValueNodeType.Expression` is not available in Team Create places even when enrolled in the **Animation Graph State Machines** Studio beta. *(Pending)*
+- Fixes hang in `Class.EditableMesh.RemoveBone|EditableMesh:RemoveBone()`.
+- Studio waits for required experience avatar settings to be accepted before reporting new-slot publish success, and reports partial failure if those settings cannot be saved.
+- Corrects interpolation of connected assemblies when their parent is replicated relative to a moving platform.
+- Fixes a bug where the Avatar Settings unsaved changes dialog could not be dismissed to cancel closing or publishing, and where choosing Discard silently cancelled the publish.
+- Fixes Avatar Settings clothing drafts and errors remaining after a completed discard, including obsolete submissions that could overwrite the restored settings.
+- Fixes local avatar rules being ignored in unpublished places and preserves explicit player-choice resets.
+- Removes extra **X** in derives panel of Studio's **Style Editor**.
+- Fixed IK targets authored in the Animation Clip Editor being placed off their authored contact point when the target volume is rotated. The engine now composes the authored offset in the volume's local axes, matching how the editor bakes it; previously the correctly composed result was discarded and the offset was re-interpreted in world axes. Gated behind DFFlagEnableControlRigIkTargets and not yet enabled, so there is no change to shipped behaviour. *(Pending)*
+- Fixes a bug where SLIM Tint Modes persisted across games. *(Studio)*
+- Fixes an issue where an engine API whose yield was rejected could later resume the same thread at an unrelated suspension point.
+- Fixes a Studio memory leak where parts were never freed after being destroyed if they had been rendered, including every part in the playtest client's `Class.Workspace` at each **Stop** action. Repeated **Play/Stop** sessions no longer grow Studio's memory use. *(Studio)*
+- Fixed a bug where Players:CreateHumanoidModelFromDescriptionAsync returned R15 accessories with AccessoryWeld instead of AccessoryRigidConstraint in AvatarJointUpgrade places, and parenting the model destroyed the returned joints. *(Pending)*
+- Fixes a crash when a part using `Class.BasePart:BindToCollisionSummaries|BindToCollisionSummaries` touched Terrain water.
+- Fixes a `Class.Clouds` visual bug on Studio when when coverage is high and the quality level is set to **Automatic** in **Rendering**&nbsp;⟩ **Editor Quality Level**. *(Pending)*
+- Mitigates an issue in server authoritative experiences where the character jitters during rotation. *(Pending)*
+- Registering a new collision group no longer occasionally reports `exception while signaling: can't get value`.
+- Fixes an issue where Server Authority animations in slots 9-16 (more than 8 simultaneous tracks, e.g. layered emotes or tool animations) could show stale or incorrect play state, timing, or weight on the client.
+- Fixes assemblies with a `BodyGyro` or `BodyPosition` not being predicted when Server Authority is enabled.
+- Fixes the text caret appearing on the wrong line when a focused multiline `Class.TextBox` is resized or its text wraps. *(Pending)*
+- Fixes a transport authentication race that could leave remote debugger initialization waiting for queued data.
+- Fixes an issue with Instance Streaming where a Weld, or another instance with an object reference property, that was moved under a newly created part could be left with a nil or outdated reference (such as Part1) on the client after the new parts streamed in. *(Pending)*
+- Fixes an issue where `Class.InputAction.PreferredBinding` would resolve to an incorrect result based on inactive input properties.
+- Fixed a server crash that could occur when configuration updates overlapped server shutdown.
+- Attributes set before assigning `Class.Instance.Parent` now replicate properly when Instance Stitching occurs when using Server Authority. *(Pending)*
+- Avatar Settings accessory and layered clothing rules no longer apply on R6 avatars.
+- Fixes Avatar Settings Single Collider mode enabling additional body-part collisions during Humanoid state changes.
+- Fixes `Class.EditableImage` objects that are rewritten every frame, sometimes never appearing when many are on screen.
+- Allows external MCP clients to connect to Studio without opening the Assistant plugin first.
+- Adds support for attaching accessories and clothing to GTLF try-on avatars. *(Pending)*
+- Fixes rare crash accessing networking **Stats** properties.
+- Improves point lights shadow precision.
+- Optimizes the StyleSheet system to process descendant `Class.StyleRule.Selector` faster for large subtrees of instances. *(Pending)*
+- Fixes empty MeshParts becoming much darker after FragmentAsync or other solid-modeling operations.
+- glTF asset export now treats materials with no explicit metalness map (plain colored parts, classic textures, and SurfaceAppearances with only an albedo/normal map) as dielectric — metallic_factor defaults to 0 instead of 1 — so exported avatars and parts no longer render near-black under image-based lighting. Materials that carry a metalness map are unaffected. Gated behind FFlagGltfExportDielectricMetallicDefault (default off). *(Pending)*
+- Improves validation when loading binary place and model files. *(Pending)*
+- Fixes an issue where long, compressed audio files could cause `Class.Sound.DidLoop` and `Class.AudioPlayer.Looped` to fire when the loopback gets buffered, as opposed to after it really occurs.
+- Fixes a Server Authority bug where a part or character with `PredictionMode` set to `Off` was still simulated locally on the client while inside the local player's simulation region, causing it to drift from its server-authoritative position (for example, a character dropping to the ground instead of staying where the server placed it). Parts explicitly set to `Off` are no longer locally predicted through the simulation-region path. Contact simulation — when an `Off` object physically touches a locally-simulated object — is unchanged.
+- Adds makeup decal export for FACS dynamic heads when exporting to glTF. *(Pending)*
+- Fixes a bug that caused changing attribute types to sometimes disconnect a player when using `Class.Workspace.NextGenerationReplicationEnabled|NextGenerationReplicationEnabled`. *(Pending)*
+- Fixes server authority auto-prediction logic when assemblies change. *(Pending)*
+- Improves mesh-loading resilience by safely rejecting malformed or excessively large mesh data. *(Pending)*
+- Non-interactable elements are no longer selectable by the gamepad.
+- Fixes a crash that could occur when uploading a UGC color map. *(Pending)*
+- Fixed a bug where voice from a Bluetooth headset mic played back at a high pitch on Samsung Galaxy S23-family phones *(Pending)*
+- Improves performance when simulating with empty WorldModel's.
+- Fixes texture offsets and tiling for MeshPart heads.
+- Fixes package dehydration so `InstanceRef` attributes preserve cross-package-boundary wiring after save/load, while hidden canonical package definitions no longer retain invalid external references.
+- Fixes glTF export dropping a body part's own texture and base colour: modern avatar heads now keep their face texture, and parts whose `SurfaceAppearance` has no `ColorMap` keep their part color instead of exporting white. *(Pending)*
+- glTF export now logs a warning when it omits a part because that part's mesh produced no geometry, and the warning includes the part's mesh content id so the omission can be matched against the asset fetch that failed. Previously the part was dropped with no node, no mesh, and no log line, and the export still reported success. The exported glTF is unchanged; this only adds log output, behind FFlagGltfExportLogOmittedInstances, which is off by default. *(Studio)*
+- Fixes an issue where scaled `Class.BillboardGui` text would remain invisible after returning within the set `Class.BillboardGui.MaxDistance|MaxDistance`. *(Pending)*
+- StyleEditor now uses the curly braces format from the properties panel for UDim2.
+- Moves `Sound/updateFmod` to a background thread, to avoid spending frame-time on this. *(Pending)*
+- Fixes a bug where `Class.MarketplaceService:PromptBundlePurchase()` did not mark purchased bundles as owned when testing in Studio.
+- Improves layered clothing deformation consistency for SLIM avatars by preserving canonical body-cage ordering. *(Pending)*
+- Fixes an issue where setting a sound's asset ID to an `rbxasset://` path containing an emoji could cause a server error that disconnected players or prevented server start up. The sound now fails to load normally instead.
+- When a character dies, the scene viewable by the camera should not completely stream out as a result of the `Class.Humanoid.RootPart` falling away.
+- Fixes a spurious server-side warning ("RunService:setPredictionMode() should not be called on the server.") that was logged when `Class.RunService.SetPredictionMode|SetPredictionMode` was called from code shared between client and server. On the authoritative server this call is a no-op, so developers no longer need to guard it with `RunService:IsClient()`.
+- Fixes issue with tools not streaming to some clients. *(Pending)*
+- Fixes mesh LOD flickering by transferring the cull handle instead of recreating it. *(Studio)*
+- Fixes a bug where saving Command Bar snippets in one Studio window could be silently wiped when a second Studio window was open. Snippets are now persisted immediately on each save/unsave action. *(Studio)*
+- Touch input fix for `Class.InputAction.PreferredBinding` supporting UI modifiers and UI buttons. *(Studio)*
+- Fixes an issue where clients running above 60FPS would encounter more movement mispredictions when `Class.Workspace.AuthorityMode` was set to `Server`. *(Pending)*
+- Fixes an issue where equipping and unequipping tools sometimes caused full `FastCluster` (avatar rendering) rebuilds and framerate spikes.
+- Fixes a bug where a looping animation clip in an Animation Graph plays slightly faster than its set speed when it feeds into a **Select**, **PrioritySelect**, or **StateMachine** node.
+- Fixes `Class.TextBox.TextEditable` to dismiss native keyboard editing when this property is set to false while the user is focused on the `TextBox`. *(Pending)*
+- Changes `Class.Workspace.PlayerCharacterDestroyBehavior` to also destroy the Character on the client. *(Pending)*
+- Fixes additional undesired character movement when using the virtual cursor with `Class.Workspace.PlayerScriptsUseInputActionSystem|PlayerScriptsUseInputActionSystem` enabled. *(Pending)*
+- Fixes bug where Server Authoritative Humanoids would mispredict when attached via simulated constraints.
+- Studio now reports when a locally generated preview is being used for texture packs that failed to load so that affected textures/materials can be republished for correct in-game visuals. *(Pending)*
+- Fixed a bug where a MeshPart/DynamicHead avatar's name billboard was hidden at typical viewing angles when name occlusion was enabled. *(Pending)*
+- Fixes an issue in `Class.Workspace.PlayerScriptsUseInputActionSystem` player scripts where the TouchJump button occasionally started invisible. *(Pending)*
+- Clarifies the error shown when `Class.Humanoid:ApplyDescription()` is called from the wrong context on a server-created `Class.Humanoid`. *(Pending)*
+- Updates the `Class.Workspace.PlayerScriptsUseInputActionSystem` default PlayerScripts to move the ThumbstickAction into its own sinking InputContext and not sink through the UI system. *(Pending)*
+- Adds `Class.UIShadow.Mode` with values `Shape` and `Text`. The latter applies shadows to text.
+- When using structured logging methods from `Class.LogService`, instance values are converted using `Class.Instance:GetFullName()`, which returns the instance's path without the `Class.DataModel` root. For example, `"Workspace"` for workspace or `"Workspace.MyPart"` for a child of workspace.
+- Improves performance when moving parts inside `ViewportFrames`, reducing frame-rate drops. *(Pending)*
+- Fixes a bug where destroying or reparenting an `Class.InputContext` under Server Authority could stop the client's input from reaching the server until the session was restarted.
+- Fixes an issue where the Studio VR Emulator would error on session start. *(Pending)*
+- Fixes a bug where a character could spawn with `Class.Humanoid.HipHeight` incorrectly set to `0`, causing the avatar to sink into the floor and slide around uncontrollably (often unable to move). This was more likely to occur in games with avatar SLIM enabled.
+- Fixes a bug where animation retargeting could produce incorrect results when avatar limbs are missing.
+- Fixed animations imported from FBX files not moving the character's root joint when played as a KeyframeSequence, which left the root at its rest pose. *(Pending)*
+- Fixes a performance issue with `VideoFrame` causing extra UI layout steps.
+- Fixes an issue where stopping the last playing `Class.AnimationTrack` on a `Class.Animator`, for example with `Class.AnimationTrack:Stop|AnimationTrack:Stop(0)` or on NPCs viewed from a client, could leave the rig stuck in the animation's last pose instead of returning to its default pose. *(Pending)*
+- Improves mouse click handling on Xbox. *(Pending)*
+- `Class.MaterialVariant` applied to a `Class.SpecialMesh` ensures `textureId` takes precedence. *(Pending)*
+- Fixed Studio lag when selecting an instance outside Workspace that has many descendants. *(Pending)*
+- Fixes a regression where `Class.TextLabel`/`Class.TextButton` with `RichText` and `TextScaled` enabled could wrap text in the middle of a word instead of at word boundaries. *(Pending)*
+- Fixes a bug where Deprecated API warnings would not be emitted in Script Analysis when the type with the deprecated API is intersected or unioned with another type or has its metatable set. *(Pending)*
+- Fixes an issue with constant easing curves. *(Pending)*
+- Fixed body-dependent sinking in Single Collider swimming by using the collider for buoyancy and water detection and removing the root density increase.
+- When computing the scale to resize the avatar to the target height specified in Avatar Settings -> Body -> Custom Scale -> Height, the height calculation will now ignore anything below the avatar feet.
+- Fixes Roblox Studio one-time play testing session lag that happened a short time after a script was destroyed (marked as a "Write Marshalled" block in the MicroProfiler).
+- Ellipsis now appear correctly when using wrap and truncate within a `Class.TextLabel`. Both rich text and non-rich text flows are fixed. *(Pending)*
+- Fixes an issue where various UI instances in a `SurfaceGui` on a very thin `Part` may have inaccurate hitboxes.
+- Set a limit to the growth factor of deferred operations queued within any given resumption point. *(Pending)*
+- Fixed the 3D Importer failing with "Unknown error occurred" when importing a model that has an animation but no joints, such as a layered clothing outfit exported without its rig. *(Studio)*
+- `Class.BadgeService:UserHasBadgeAsync()` and `Class.BadgeService:GetBadgeInfoAsync()` now error with "Too many requests" when a request is rate limited, instead of "Internal error" or "HTTP 429 (Too Many Requests)". Rate-limited `Class.BadgeService:AwardBadge()` calls still return `false`.

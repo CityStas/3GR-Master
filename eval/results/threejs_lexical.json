@@ -1,0 +1,60 @@
+{
+ "mode": "lexical",
+ "cases": 118,
+ "evaluated": 104,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.3541666666666667,
+   "ndcg": 0.375,
+   "mrr": 0.375,
+   "hit": 0.375
+  },
+  "3": {
+   "recall": 0.4887820512820513,
+   "ndcg": 0.4379767763125775,
+   "mrr": 0.4375,
+   "hit": 0.5192307692307693
+  },
+  "5": {
+   "recall": 0.5256410256410257,
+   "ndcg": 0.4553029687237171,
+   "mrr": 0.44855769230769227,
+   "hit": 0.5673076923076923
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 109.51,
+  "p50": 70.48,
+  "p95": 307.79,
+  "max": 989.05
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 104,
+  "hit_rate": 0.5673076923076923
+ },
+ "negatives": {
+  "count": 14,
+  "leaked": 14,
+  "leak_rate": 1.0,
+  "mean_top1_score": 18.0719
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 12.24,
+ "warmup": true,
+ "engine": "threejs",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\threejs.jsonl",
+ "requested_mode": "lexical"
+}

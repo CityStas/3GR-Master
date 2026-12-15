@@ -1,0 +1,42 @@
+{
+ "sources": {
+  "curated_kb": {
+   "found": 0,
+   "written": 0,
+   "note": "starter kit not found: F:\\Pets\\Projects\\local_tools\\3GR_Master\\Roblox_RAG_Starter_Kit"
+  },
+  "engine_api": {
+   "found": 1231,
+   "written": 1231,
+   "skipped": 0,
+   "errors": [],
+   "error_count": 0
+  },
+  "official_docs": {
+   "url": "https://create.roblox.com/docs/llms-full.txt",
+   "found": 2305,
+   "written": 1103,
+   "skipped": 0,
+   "duplicates": 1202,
+   "docs_updated": "2026-12-14T17:58:12Z"
+  },
+  "cloud_docs": {
+   "found": 110,
+   "written": 110,
+   "skipped": 0,
+   "errors": [],
+   "error_count": 0
+  }
+ },
+ "fetched_at": "2026-12-14T18:58:49Z",
+ "corpus_files": {
+  "official_docs": 1201,
+  "engine_api": 1239,
+  "cloud_docs": 124,
+  "curated_kb": 17,
+  "cookbook": 2,
+  "troubleshooting": 1,
+  "anti_patterns": 1
+ },
+ "docs_updated": "2026-12-14T17:58:12Z"
+}

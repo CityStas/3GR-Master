@@ -1,0 +1,300 @@
+{"query": "PhysicsServer2D PIN JOINT FLAG ANGULAR LIMIT ENABLED", "relevant": [{"id": "10c3b185b6337c2db184a712b8348bd7996cc8e3"}], "note": "generated from official_docs:classes/PhysicsServer2D.xml"}
+{"query": "ProjectSettings layer names/avoidance/layer 25", "relevant": [{"id": "1742ac00eeb08d917bc052de814111acf16ee768"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "ProjectSettings input/ui up", "relevant": [{"id": "56b2014ffd09211f3ae7e40704cc59a6fb209b8b"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "RichTextLabel append text", "relevant": [{"id": "2ff44ed283c98e28d3144788cf82e1f1a49b11f2"}], "note": "generated from official_docs:classes/RichTextLabel.xml"}
+{"query": "Object-oriented design and composition", "relevant": [{"id": "31f983823d0ef2f72547e4d9f569842d6ab5005e"}], "note": "generated from official_docs:getting_started/introduction/godot_design_philosophy.rst"}
+{"query": "DisplayServer global menu add radio check item", "relevant": [{"id": "ea6898a6bd1570f5f29e90cf76dafe04cba8b38f"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "18: Dictionary", "relevant": [{"id": "f9450546257349a9d750180980ecfbd01bf03e79"}], "note": "generated from official_docs:tutorials/io/binary_serialization_api.rst"}
+{"query": "Baking a navigation mesh with a NavigationRegion", "relevant": [{"id": "9dc9d6c112b831c684f0f139a5bffe54bf7af308"}], "note": "generated from official_docs:tutorials/navigation/navigation_using_navigationmeshes.rst"}
+{"query": "BaseMaterial3D grow amount", "relevant": [{"id": "a97aa1afae26410ceac47b8c7135581e26632811"}], "note": "generated from official_docs:classes/BaseMaterial3D.xml"}
+{"query": "SegmentShape2D a", "relevant": [{"id": "fa060e71e22c9e2617de98829c07d6567eae327f"}], "note": "generated from official_docs:classes/SegmentShape2D.xml"}
+{"query": "LevelBuilder key", "relevant": [{"id": "686fb40faa9aad6691c0fc03bb08689067740a55"}], "note": "generated from project:scripts/level_builder.gd"}
+{"query": "Testing and debugging tips", "relevant": [{"id": "d540b0a943622f2d1dbe5a64a975237d05e36be9"}], "note": "generated from official_docs:tutorials/physics/interpolation/using_physics_interpolation.rst"}
+{"query": "TreeItem set range", "relevant": [{"id": "51c4391b5b9b16981198af2d5cd0b0ff8e80ea0d"}], "note": "generated from official_docs:classes/TreeItem.xml"}
+{"query": "EditorNode3DGizmoPlugin commit subgizmos", "relevant": [{"id": "b552a52cffd22a5f6f3162ee037fa6d708203708"}], "note": "generated from official_docs:classes/EditorNode3DGizmoPlugin.xml"}
+{"query": "DisplayServer WINDOW FLAG MOUSE PASSTHROUGH", "relevant": [{"id": "803bcda67eb8237d296b5d359cea7b2e7827e04c"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "Object get", "relevant": [{"id": "5e6659f8837fd848d84b0aa52a0dafea1655d6f5"}], "note": "generated from official_docs:classes/Object.xml"}
+{"query": "EditorFileSystemDirectory get subdir count", "relevant": [{"id": "91d33fb4a42cacc1c9215c73ff307359ec71deb3"}], "note": "generated from official_docs:classes/EditorFileSystemDirectory.xml"}
+{"query": "NavigationMeshSourceGeometryData3D set indices", "relevant": [{"id": "1850f961136c41c054efda9310457db2ab74b848"}], "note": "generated from official_docs:classes/NavigationMeshSourceGeometryData3D.xml"}
+{"query": "EditorInterface popup property selector", "relevant": [{"id": "f4d8c5fda40197f585f9604076bbe2800eeda23e"}], "note": "generated from official_docs:classes/EditorInterface.xml"}
+{"query": "Signals", "relevant": [{"id": "a5666fded8890ce18486a5ad1a857d058d13fae4"}], "note": "generated from official_docs:tutorials/scripting/how_to_read_the_godot_api.rst"}
+{"query": "FileAccess set extended attribute", "relevant": [{"id": "25a08c034592f0365e0cc19baed9f40a1b4e3c97"}], "note": "generated from official_docs:classes/FileAccess.xml"}
+{"query": "PhysicsServer3D HINGE JOINT LIMIT UPPER", "relevant": [{"id": "e0eb2ce508051c3254fee2a137e561ad3fd67c0b"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "RenderingServer ARRAY INDEX", "relevant": [{"id": "6543822f1c283470e300e936b862e631e4920a0e"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "Pixel/fragment shaders and fill rate", "relevant": [{"id": "0c9dd57ab95ebb5104076865063b607e02f43e13"}], "note": "generated from official_docs:tutorials/performance/gpu_optimization.rst"}
+{"query": "CodeEdit get folded lines", "relevant": [{"id": "391a6e1de2c1e7be1c65a04ee3eb64dc8a7cbda9"}], "note": "generated from official_docs:classes/CodeEdit.xml"}
+{"query": "Camera3D cull mask", "relevant": [{"id": "eb3232d5973393b07fef32eef67e04f6fb5c7363"}], "note": "generated from official_docs:classes/Camera3D.xml"}
+{"query": "RenderingServer SHADOW CASTING SETTING DOUBLE SIDED", "relevant": [{"id": "18c2f71edccc12a783d9036d8488a8913caa22dc"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "AnimationPlayer set method call mode", "relevant": [{"id": "497e139899e7485c3f12c29094c5edfce1c8068f"}], "note": "generated from official_docs:classes/AnimationPlayer.xml"}
+{"query": "FontFile remove texture", "relevant": [{"id": "163d38016e48e4cc5be6616a875d2dae7111a215"}], "note": "generated from official_docs:classes/FontFile.xml"}
+{"query": "ProjectSettings rendering/rendering device/pipeline cache/enable", "relevant": [{"id": "07765b3b09cc23a26702ba911ba9a5fcbf31c6b5"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "MultiMesh set instance custom data", "relevant": [{"id": "7a2f08e83b835926a9aaa52647dcb8679f4d948d"}], "note": "generated from official_docs:classes/MultiMesh.xml"}
+{"query": "Image COMPRESS MAX", "relevant": [{"id": "b751607e63b24906fecd271a99081d9c11bf2bf1"}], "note": "generated from official_docs:classes/Image.xml"}
+{"query": "SceneState GEN EDIT STATE MAIN", "relevant": [{"id": "c02068b77d318bf4d69ce30d4e71908ff67f8315"}], "note": "generated from official_docs:classes/SceneState.xml"}
+{"query": "Main", "relevant": [{"id": "54cff7a534c1ade9eb1e4a803eae16bac5e287fa"}], "note": "generated from official_docs:tutorials/shaders/converting_glsl_to_godot_shaders.rst"}
+{"query": "TCPServer get local port", "relevant": [{"id": "68af5f20c7d63cc58972e2158e32b0fead88b4f7"}], "note": "generated from official_docs:classes/TCPServer.xml"}
+{"query": "SystemFont modulate color glyphs", "relevant": [{"id": "cc63c1855f45f4dfaf360d31eb5b9dd22e385e3c"}], "note": "generated from official_docs:classes/SystemFont.xml"}
+{"query": "AnimationMixer animation list changed", "relevant": [{"id": "8bfdb6292214df69b00d2544dfdca674c8cab779"}], "note": "generated from official_docs:classes/AnimationMixer.xml"}
+{"query": "ProjectSettings rendering/textures/basis universal/zstd supercompression", "relevant": [{"id": "678e00b2361f45fc85801e2a822468c6e8ffbfca"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "HTTPClient RESPONSE IM USED", "relevant": [{"id": "406f033c71127018980bf362bf71fdcd23e98e46"}], "note": "generated from official_docs:classes/HTTPClient.xml"}
+{"query": "Generic6DOFJoint3D angular limit x/upper angle", "relevant": [{"id": "5d3a99638c2e6351e7803a5efebfb4be3885d751"}], "note": "generated from official_docs:classes/Generic6DOFJoint3D.xml"}
+{"query": "Displaying the application as an overlay", "relevant": [{"id": "11095a2117df5482b636e821d6dfe2cc27f36cce"}], "note": "generated from official_docs:tutorials/ui/creating_applications.rst"}
+{"query": "BaseMaterial3D emission intensity", "relevant": [{"id": "711c356c2846ceb20e013742eefe2d16ac62207e"}], "note": "generated from official_docs:classes/BaseMaterial3D.xml"}
+{"query": "LineEdit clear button enabled", "relevant": [{"id": "71b7fb7f8994b32540d49840fcd0486f415c0748"}], "note": "generated from official_docs:classes/LineEdit.xml"}
+{"query": "Blend Mode", "relevant": [{"id": "ad357e73768ffcc90746f866b974f9235bb06d57"}], "note": "generated from official_docs:tutorials/3d/standard_material_3d.rst"}
+{"query": "XRFaceTracker FT LIP SUCK LOWER LEFT", "relevant": [{"id": "b7f7639214434a96656e8af5c17861d741fbf35f"}], "note": "generated from official_docs:classes/XRFaceTracker.xml"}
+{"query": "ProjectSettings debug/shapes/collision/draw 2d outlines", "relevant": [{"id": "b8488c0feb7c8a4b930a5bfa959eaa9cfb1a1dfb"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "DirAccess is bundle", "relevant": [{"id": "15af1a8dd08c4606e93f77701efc2dac8da6e6db"}], "note": "generated from official_docs:classes/DirAccess.xml"}
+{"query": "class description", "relevant": [{"id": "843cccccc6f080c0a14e7d66375f6599249bf6f7"}], "note": "generated from official_docs:classes/GPUParticlesCollisionHeightField3D.xml"}
+{"query": "Node2D global translate", "relevant": [{"id": "85d55bc8932acc007c8b930d7aa04fd18f4ef29a"}], "note": "generated from official_docs:classes/Node2D.xml"}
+{"query": "LabelSettings stacked shadow count", "relevant": [{"id": "c58fa57e027b5d8f6c9b2be4a6f0f2bc6085e475"}], "note": "generated from official_docs:classes/LabelSettings.xml"}
+{"query": "Color STEEL BLUE", "relevant": [{"id": "eb656f9aab7076bb92b597d4dbf781c9ea147ef5"}], "note": "generated from official_docs:classes/Color.xml"}
+{"query": "PhysicsServer3DExtension free rid", "relevant": [{"id": "eb44c29d80cf54053c53d7862a6eb7b59ad565a3"}], "note": "generated from official_docs:classes/PhysicsServer3DExtension.xml"}
+{"query": "PhysicsServer3D body set state", "relevant": [{"id": "680651ec3595878bfdcd07ce7836912c27f5610d"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "OS STD HANDLE INVALID", "relevant": [{"id": "5b057f6059c6188f6045fc79531766b884c72a60"}], "note": "generated from official_docs:classes/OS.xml"}
+{"query": "AudioStreamPlayback seek", "relevant": [{"id": "a1aeed8d74634e91dd9038664b922e69234869e0"}], "note": "generated from official_docs:classes/AudioStreamPlayback.xml"}
+{"query": "Skeleton3D set bone pose scale", "relevant": [{"id": "87d9e7c11fc08e7b7c678bea5e271ebb14dcc3ff"}], "note": "generated from official_docs:classes/Skeleton3D.xml"}
+{"query": "AnimationLibrary animation added", "relevant": [{"id": "86d86646f336bafc6228f1eda5cb1c5ee7b0ff2b"}], "note": "generated from official_docs:classes/AnimationLibrary.xml"}
+{"query": "Color a8", "relevant": [{"id": "566fce386cfc5057457d13312145321dd28e930d"}], "note": "generated from official_docs:classes/Color.xml"}
+{"query": "C platform support", "relevant": [{"id": "d08119eb49d30320d658c280063c26d5fe6d6002"}], "note": "generated from official_docs:tutorials/scripting/c_sharp/index.rst"}
+{"query": "Label3D alpha cut", "relevant": [{"id": "4c2bf1814c4267e64caf02f554f0d2e0bb401e97"}], "note": "generated from official_docs:classes/Label3D.xml"}
+{"query": "SkeletonModification2DJiggle get jiggle joint override", "relevant": [{"id": "9899735988c1231b7885a53dd27c32e7da5e82a5"}], "note": "generated from official_docs:classes/SkeletonModification2DJiggle.xml"}
+{"query": "TileSet set terrain name", "relevant": [{"id": "3f3ca7d1dba1faadcfd7f217d2cf136dc52b94b0"}], "note": "generated from official_docs:classes/TileSet.xml"}
+{"query": "@GlobalScope KEY LAUNCH8", "relevant": [{"id": "a34d7df88329f506b28510877e2cf3c801b773e1"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "When to suppress warnings", "relevant": [{"id": "fe808cc46d69f351207689481abe7d9c3a3f3a22"}], "note": "generated from official_docs:tutorials/scripting/c_sharp/diagnostics/GD0302.rst"}
+{"query": "TreeItem is custom set as button", "relevant": [{"id": "43ce1e8dc778a1984a46b9a0ca9fca8ad041808b"}], "note": "generated from official_docs:classes/TreeItem.xml"}
+{"query": "LookAtModifier3D relative", "relevant": [{"id": "db27c1c0126a4cc0310bff6f1d45a4b75d82aaa9"}], "note": "generated from official_docs:classes/LookAtModifier3D.xml"}
+{"query": "CharacterBody2D is on ceiling", "relevant": [{"id": "6dac49ba93ed1acbf02f50cee35c452eae489385"}], "note": "generated from official_docs:classes/CharacterBody2D.xml"}
+{"query": "CodeEdit set line as executing", "relevant": [{"id": "77dd66807b5f061c156b621258a3b32b263b7ffd"}], "note": "generated from official_docs:classes/CodeEdit.xml"}
+{"query": "RenderingServer environment set volumetric fog", "relevant": [{"id": "3132dec217ee24de3e03943bd1a8f49da84b4aab"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "NavigationLink2D set navigation layer value", "relevant": [{"id": "db75aceb9050e5104e7a147598ba8ece536cbf17"}], "note": "generated from official_docs:classes/NavigationLink2D.xml"}
+{"query": "Input set magnetometer", "relevant": [{"id": "2b957d3ded00613f8d4f76d0a938f922e40f823a"}], "note": "generated from official_docs:classes/Input.xml"}
+{"query": "CompositorEffect needs separate specular", "relevant": [{"id": "4d5bb05647556e00d86bfc2e0edc20e12b927cd3"}], "note": "generated from official_docs:classes/CompositorEffect.xml"}
+{"query": "RenderingServer SKY MODE REALTIME", "relevant": [{"id": "3f87f4974518f50aaca5dec7e7df4f7eaaa1adc4"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "Color MEDIUM ORCHID", "relevant": [{"id": "e6b941d4abdd007be9b27168dd36928c1fa419ee"}], "note": "generated from official_docs:classes/Color.xml"}
+{"query": "XRFaceTracker FT EYE LOOK UP RIGHT", "relevant": [{"id": "62bd8682bbf051703e12ada1e8375bdfd264269a"}], "note": "generated from official_docs:classes/XRFaceTracker.xml"}
+{"query": "AStar2D connect points", "relevant": [{"id": "2f2ccdb932bba3d2e4591ed07ffa76f864b84d1b"}], "note": "generated from official_docs:classes/AStar2D.xml"}
+{"query": "PhysicsDirectBodyState3D get velocity at local position", "relevant": [{"id": "e5a87c6fa5b696502f252835f5e6923febf5be12"}], "note": "generated from official_docs:classes/PhysicsDirectBodyState3D.xml"}
+{"query": "Deforming the polygons", "relevant": [{"id": "df9823f4d8405687aa68da0dde380bf14d1cbeb0"}], "note": "generated from official_docs:tutorials/animation/2d_skeletons.rst"}
+{"query": "TextEdit get line gutter item color", "relevant": [{"id": "51b97c00ab0f2930461daddd63f94b739ec2bdc0"}], "note": "generated from official_docs:classes/TextEdit.xml"}
+{"query": "NavigationRegion3D get navigation map", "relevant": [{"id": "c6a803b30d43c387765a3e2dc141571f4b872137"}], "note": "generated from official_docs:classes/NavigationRegion3D.xml"}
+{"query": "Support different actor types", "relevant": [{"id": "6e61cba2585b2cc60003f087bf633b638ec17706"}], "note": "generated from official_docs:tutorials/navigation/navigation_different_actor_types.rst"}
+{"query": "Container propagate maximum size", "relevant": [{"id": "090595b673f6a18512284de68eaed4dbf0ccda24"}], "note": "generated from official_docs:classes/Container.xml"}
+{"query": "TextServer font get disable embedded bitmaps", "relevant": [{"id": "34990312a0ccb3b708e1c4cea19e9ba0d362b4e7"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "Using 3D noise density textures", "relevant": [{"id": "8f97b256a9a1f1a125fc6f325f5b75d376a44b01"}], "note": "generated from official_docs:tutorials/3d/volumetric_fog.rst"}
+{"query": "RenderingServer debug canvas item get rect", "relevant": [{"id": "448a1fdcb368ac3abfbe501434bbdf68b1e457d6"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "HTTPClient RESPONSE EXPECTATION FAILED", "relevant": [{"id": "284c009495bf5948be1b6ba375e6d14c0f761d19"}], "note": "generated from official_docs:classes/HTTPClient.xml"}
+{"query": "ProjectSettings debug/gdscript/warnings/empty file", "relevant": [{"id": "f58e02e38eefb99b36f52f7c10123f32ff18305c"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "CPUParticles2D lifetime", "relevant": [{"id": "c23589c99edb4f4d0e434b0b0a4addf0c175f87a"}], "note": "generated from official_docs:classes/CPUParticles2D.xml"}
+{"query": "TileMapLayer use kinematic bodies", "relevant": [{"id": "072c49ac430b6981d87410bc3363a2fe4f57f351"}], "note": "generated from official_docs:classes/TileMapLayer.xml"}
+{"query": "Mesh ARRAY FLAG COMPRESS ATTRIBUTES", "relevant": [{"id": "1b10d8478905068781af1f4061cd37e277533417"}], "note": "generated from official_docs:classes/Mesh.xml"}
+{"query": "DisplayServer ROLE MENU ITEM", "relevant": [{"id": "385f543274395664dc9abe9a93c99234b8d44335"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "EditorSettings interface/editor/display/keep screen on", "relevant": [{"id": "2f607082aaa0e11104482f0fa03fe810e4fa4414"}], "note": "generated from official_docs:classes/EditorSettings.xml"}
+{"query": "Subpixel positioning", "relevant": [{"id": "849449f286945c037768d4f0db3356f3186c3bec"}], "note": "generated from official_docs:tutorials/ui/gui_using_fonts.rst"}
+{"query": "ResourceImporterTexture process/channel remap/alpha", "relevant": [{"id": "75977947fc1577ca6c00c1ca6944b5405508a8cf"}], "note": "generated from official_docs:classes/ResourceImporterTexture.xml"}
+{"query": "GPUParticles3D speed scale", "relevant": [{"id": "77d7fa605954d61fd1846cc5a1582c4a1bc5c2a7"}], "note": "generated from official_docs:classes/GPUParticles3D.xml"}
+{"query": "EditorPlugin add control to dock", "relevant": [{"id": "fc6a59136427853e7c4f9c98566dc6ed38647150"}], "note": "generated from official_docs:classes/EditorPlugin.xml"}
+{"query": "Label justification flags", "relevant": [{"id": "85070af839c6a70c6ea532d34298425027deb498"}], "note": "generated from official_docs:classes/Label.xml"}
+{"query": "Image load", "relevant": [{"id": "2f0450b97020ba7d2613a0c5aef07febbc9b2ab0"}], "note": "generated from official_docs:classes/Image.xml"}
+{"query": "CodeEdit add auto brace completion pair", "relevant": [{"id": "4b81e5251cbd5da7d0c20e033cf3d38ea2aca3bd"}], "note": "generated from official_docs:classes/CodeEdit.xml"}
+{"query": "Linux, \\*BSD", "relevant": [{"id": "16b6e15190287de3905d24c810da66c67a9b96d8"}], "note": "generated from official_docs:engine_details/development/debugging/vulkan/vulkan_validation_layers.rst"}
+{"query": "RichTextLabel is ready", "relevant": [{"id": "568d5194d8b791551f3d5a643c3fef4a6345a924"}], "note": "generated from official_docs:classes/RichTextLabel.xml"}
+{"query": "PhysicsServer3D area set collision mask", "relevant": [{"id": "22be38bc35c1dab13d4816224d603961f6c2a244"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "CameraServer camera feed removed", "relevant": [{"id": "30e2a25b739a6d6f8887718b05c52969c531bf8d"}], "note": "generated from official_docs:classes/CameraServer.xml"}
+{"query": "Example script", "relevant": [{"id": "0c4ef2b33141d0f6be7ec716d5e34a02847dc98c"}], "note": "generated from official_docs:tutorials/scripting/evaluating_expressions.rst"}
+{"query": "Configuring node import options", "relevant": [{"id": "f3109cf19d5c753c65852ded2e56410c84a25c86"}], "note": "generated from official_docs:tutorials/assets_pipeline/importing_3d_scenes/advanced_import_settings.rst"}
+{"query": "Managing animation libraries", "relevant": [{"id": "1e05f7d76595bccdff80ae882afbe1ec10ed11fb"}], "note": "generated from official_docs:tutorials/animation/introduction.rst"}
+{"query": "EditorSettings interface/inspector/horizontal vector types editing", "relevant": [{"id": "97d5a0c121935df79db5d09a1ce6205128288a0e"}], "note": "generated from official_docs:classes/EditorSettings.xml"}
+{"query": "RenderingServer ENV GLOW BLEND MODE ADDITIVE", "relevant": [{"id": "45871b03d2392bfb59134372c3220537a07ed5f4"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "FileSystemDock folder moved", "relevant": [{"id": "001aef3e797daad903261df846a47cf31a2351f9"}], "note": "generated from official_docs:classes/FileSystemDock.xml"}
+{"query": "Node NOTIFICATION PAUSED", "relevant": [{"id": "dd7342d9fad482cc884e8a0e645bdade94389961"}], "note": "generated from official_docs:classes/Node.xml"}
+{"query": "Control SIZE SHRINK BEGIN", "relevant": [{"id": "83b3dde4c0a2cf3146b948be9f950cdcd4fc616e"}], "note": "generated from official_docs:classes/Control.xml"}
+{"query": "Exporting for Google Play Store", "relevant": [{"id": "e280045ff92b979932b5bb8c08fbfe79a09030c7"}], "note": "generated from official_docs:tutorials/export/exporting_for_android.rst"}
+{"query": "TextServer font get opentype feature overrides", "relevant": [{"id": "0d3138f0d8c9b4272eeee11d2922c2ec4ff1b62b"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "Array get typed builtin", "relevant": [{"id": "4c2abd68a64d5f94d7177132aae45131b0eef9c9"}], "note": "generated from official_docs:classes/Array.xml"}
+{"query": "RenderingDevice BLEND FACTOR ONE MINUS SRC COLOR", "relevant": [{"id": "c0ea2cbf096b9e1c360d4a7b40d6beae82e75300"}], "note": "generated from official_docs:classes/RenderingDevice.xml"}
+{"query": "PhysicsServer2D body set shape transform", "relevant": [{"id": "830a5c726679fce865616441c2970510b6d9da12"}], "note": "generated from official_docs:classes/PhysicsServer2D.xml"}
+{"query": "Window WINDOW INITIAL POSITION CENTER PRIMARY SCREEN", "relevant": [{"id": "dc636d5b35d91c7f9b7bfb4da91695092cda7bae"}], "note": "generated from official_docs:classes/Window.xml"}
+{"query": "Viewport DEFAULT CANVAS ITEM TEXTURE FILTER NEAREST WITH MIPMAPS", "relevant": [{"id": "d973f6dd06cec68ca69448cb76de7b5a3614aa2e"}], "note": "generated from official_docs:classes/Viewport.xml"}
+{"query": "Filter", "relevant": [{"id": "8733cbfc9a24435cff05cdb8acd67344ecf2a1d1"}], "note": "generated from official_docs:tutorials/3d/standard_material_3d.rst"}
+{"query": "RenderingServer PARTICLES COLLISION TYPE VECTOR FIELD ATTRACT", "relevant": [{"id": "f9b4ab4f62df8df3323bc08cb5cf7b1400acdcba"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "ParticleProcessMaterial turbulence influence min", "relevant": [{"id": "e3c5f54bbfa7ed8c616aabd1560404c732591ec5"}], "note": "generated from official_docs:classes/ParticleProcessMaterial.xml"}
+{"query": "Curve set point value", "relevant": [{"id": "2732ee8e43c9ae482c5b5e037edf1817e76bfa2e"}], "note": "generated from official_docs:classes/Curve.xml"}
+{"query": "TextServer shaped text has object", "relevant": [{"id": "e8f73897d96739fd322bd08b320e6c04bebd3c2d"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "Common functions and macros", "relevant": [{"id": "dfdd41351b18feb6bfbd13910fe994a5d6dd5213"}], "note": "generated from official_docs:tutorials/scripting/cpp/core_types.rst"}
+{"query": "RenderingDevice RENDER PRIMITIVE MAX", "relevant": [{"id": "4e36a76f34ee163db1a3a8d9bfae5407d71e6035"}], "note": "generated from official_docs:classes/RenderingDevice.xml"}
+{"query": "Vector4 clampf", "relevant": [{"id": "e6f7420fb383431a38e0b8f1ac4679d95440b1ca"}], "note": "generated from official_docs:classes/Vector4.xml"}
+{"query": "HTTPClient RESPONSE INTERNAL SERVER ERROR", "relevant": [{"id": "7f3e1ba3a912964a7ac2681a2fdb288613360a05"}], "note": "generated from official_docs:classes/HTTPClient.xml"}
+{"query": "RenderingDevice framebuffer create empty", "relevant": [{"id": "5631a45338ee4be9ef9e3d9d31a7027f58a178b6"}], "note": "generated from official_docs:classes/RenderingDevice.xml"}
+{"query": "AudioStreamPlayback tag used streams", "relevant": [{"id": "35e750fcb3975768c0271a6f941ddbb5e5d0ddb7"}], "note": "generated from official_docs:classes/AudioStreamPlayback.xml"}
+{"query": "TouchScreenButton action", "relevant": [{"id": "9f2972fcc39c22331ec1fd9f6daf304e0481a503"}], "note": "generated from official_docs:classes/TouchScreenButton.xml"}
+{"query": "Common engine methods and macros", "relevant": [{"id": "44b4ad774c2ec894039ccf743c5e900c97c1c9d5"}], "note": "generated from official_docs:engine_details/architecture/common_engine_methods_and_macros.rst"}
+{"query": "TextServer DIRECTION LTR", "relevant": [{"id": "b589b9e4fc8c59a0f3b389d5d0614749c0770f07"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "ProjectSettings rendering/anti aliasing/quality/msaa 2d", "relevant": [{"id": "e4d64198f4c8939dd59bcde6600de07ecad51712"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "TwoBoneIK3D get root bone name", "relevant": [{"id": "0c869cfc4df0945f56d426023d07bd128c0963c7"}], "note": "generated from official_docs:classes/TwoBoneIK3D.xml"}
+{"query": "Using the Web editor", "relevant": [{"id": "fc6be0d579d7504104fbc0461595cb85321e09b3"}], "note": "generated from official_docs:tutorials/editor/using_the_web_editor.rst"}
+{"query": "PhysicsServer3D body set omit force integration", "relevant": [{"id": "f062de6e1d747d15911063bb007e5634114eb2dd"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "SpriteFrames set animation loop mode", "relevant": [{"id": "4e5f6fdd524f068aaee036e4efba69b52436995f"}], "note": "generated from official_docs:classes/SpriteFrames.xml"}
+{"query": "DisplayServer global menu set item accelerator", "relevant": [{"id": "9d3b5faed05cb450d5a2df77fe36625e9a802053"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "AnimationNode remove input", "relevant": [{"id": "60992164299b842789adf6e3aae1009c737e45a4"}], "note": "generated from official_docs:classes/AnimationNode.xml"}
+{"query": "PhysicsServer2D area set shape", "relevant": [{"id": "a645810d924a087cc997f62755d3a310d1157b15"}], "note": "generated from official_docs:classes/PhysicsServer2D.xml"}
+{"query": "PhysicsServer2D concave polygon shape create", "relevant": [{"id": "6bf40b4c3c76f9e8af3e082c07d82423829bd7b0"}], "note": "generated from official_docs:classes/PhysicsServer2D.xml"}
+{"query": "Tools", "relevant": [{"id": "434debe2d1a314b55b31d9bb1f4e0494bc854f1d"}], "note": "generated from official_docs:tutorials/2d/custom_drawing_in_2d.rst"}
+{"query": "GPUParticlesCollisionHeightField3D get heightfield mask value", "relevant": [{"id": "5fc2e9908fd71cfcb2f32780ba0ff67c96dad664"}], "note": "generated from official_docs:classes/GPUParticlesCollisionHeightField3D.xml"}
+{"query": "TextureRect STRETCH KEEP ASPECT CENTERED", "relevant": [{"id": "75a13faaa0698c976ec39bfd602bb4451c25fb84"}], "note": "generated from official_docs:classes/TextureRect.xml"}
+{"query": "NavigationPolygon clear", "relevant": [{"id": "f03509d912a214d92fe15ceb0f0847cb3d0ea090"}], "note": "generated from official_docs:classes/NavigationPolygon.xml"}
+{"query": "Baking", "relevant": [{"id": "8073dc71f50fb310664e272514b61a82e30ac6ff"}], "note": "generated from official_docs:tutorials/3d/global_illumination/using_lightmap_gi.rst"}
+{"query": "Decal texture emission", "relevant": [{"id": "b34e511b2ab59069823fb6e0d44929dec03d0b49"}], "note": "generated from official_docs:classes/Decal.xml"}
+{"query": "after restart gd", "relevant": [{"id": "cb9990aa8638a7169991e7f38915829bb151b4f2"}], "note": "generated from project:tools/godot_ai/snippets/after_restart.gd.txt"}
+{"query": "Time MONTH NOVEMBER", "relevant": [{"id": "8fd17870d9c99c8519f013b8f798d017012b789a"}], "note": "generated from official_docs:classes/Time.xml"}
+{"query": "CheckBox alignment", "relevant": [{"id": "127a03061ef84b445bc98fc7e91dc931287aafd9"}], "note": "generated from official_docs:classes/CheckBox.xml"}
+{"query": "Dictionary find key", "relevant": [{"id": "bfe627fe5595cb0a7a83655b7893ff5fa84aa59e"}], "note": "generated from official_docs:classes/Dictionary.xml"}
+{"query": "ProjectSettings get changed settings", "relevant": [{"id": "4da476dbd71f32d2aab506a8fc099585ae94bc1a"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "AreaLight3D shadow normal bias", "relevant": [{"id": "68a1d8f134abd2ab7dfb72ddbca2aa3377aee456"}], "note": "generated from official_docs:classes/AreaLight3D.xml"}
+{"query": "AudioStreamPlayer get playback position", "relevant": [{"id": "184300384144ba3319dad6d8d04a1e088ad1098a"}], "note": "generated from official_docs:classes/AudioStreamPlayer.xml"}
+{"query": "RenderingDevice limit get", "relevant": [{"id": "71311eff5a742c46485a05987d960bd886fda162"}], "note": "generated from official_docs:classes/RenderingDevice.xml"}
+{"query": "AccessibilityServer update add related flow to", "relevant": [{"id": "2897cc4a417a88b71005098f07d4545ce6198b18"}], "note": "generated from official_docs:classes/AccessibilityServer.xml"}
+{"query": "RenderingServer PIPELINE SOURCE MESH", "relevant": [{"id": "3a5838bfa4d8f9f5bf6aa912328647ea41dff318"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "EditorSettings editors/visual editors/minimap opacity", "relevant": [{"id": "83f54a24432d5e03c06cf4b1a5b9f6e5dfe7c283"}], "note": "generated from official_docs:classes/EditorSettings.xml"}
+{"query": "PackedColorArray reverse", "relevant": [{"id": "f53824089fc353b03a049f2dff983b85bb02768c"}], "note": "generated from official_docs:classes/PackedColorArray.xml"}
+{"query": "EditorSettings get shortcut list", "relevant": [{"id": "6331f6b1e0e6742846104089dcbbbbe19d03a08e"}], "note": "generated from official_docs:classes/EditorSettings.xml"}
+{"query": "План ассетов для составного запроса", "relevant": [{"id": "7c2633bc231cddf145a9950c883655d209103b1d"}], "note": "generated from external_assets:06b_workflow.md"}
+{"query": "RenderingServer LIGHT PARAM ENERGY", "relevant": [{"id": "3f38e32c66e9caf20c333d8b84156e6a5044d2ef"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "Node get node", "relevant": [{"id": "5ad2fc5041dab71decbe90bf25df306128a54dc8"}], "note": "generated from official_docs:classes/Node.xml"}
+{"query": "@GlobalScope TYPE COLOR", "relevant": [{"id": "2f0e092c4ecc1e2338a6482190ba0442dcfe27ee"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "HTTPClient connection", "relevant": [{"id": "4a0bdd933c9321ca63b7775348e2671533356aa5"}], "note": "generated from official_docs:classes/HTTPClient.xml"}
+{"query": "RenderingServer CANVAS LIGHT FILTER MAX", "relevant": [{"id": "248ba7c2f34ac0a25307b8329cd8b07867274ccf"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "Scale the child nodes", "relevant": [{"id": "32c97d518fb13f5817f2e603417526079f61c1da"}], "note": "generated from official_docs:tutorials/2d/2d_parallax.rst"}
+{"query": "MultiMeshInstance3D multimesh", "relevant": [{"id": "7d5aacbed1148684508ef12add0e48b84db20505"}], "note": "generated from official_docs:classes/MultiMeshInstance3D.xml"}
+{"query": "SkeletonModificationStack2D modification count", "relevant": [{"id": "ec7baee98017ccff43f298e6d28bf9d8057aa0f2"}], "note": "generated from official_docs:classes/SkeletonModificationStack2D.xml"}
+{"query": "Audio/video files", "relevant": [{"id": "6acc3b1b4eb6e06ea5ceffead9af20004e09bcfa"}], "note": "generated from official_docs:tutorials/io/runtime_file_loading_and_saving.rst"}
+{"query": "LineEdit drag and drop selection enabled", "relevant": [{"id": "dfa6fba15e6a896289680bdc7ef92a2a063e06ce"}], "note": "generated from official_docs:classes/LineEdit.xml"}
+{"query": "EditorPlugin edit", "relevant": [{"id": "ce52c2b159280e0f584e581b8a3391a78bfac71e"}], "note": "generated from official_docs:classes/EditorPlugin.xml"}
+{"query": "Hue variation", "relevant": [{"id": "ce6ee66efd055e2e301b9e30c885a07d58896b83"}], "note": "generated from official_docs:tutorials/3d/particles/process_material_properties.rst"}
+{"query": "RenderSceneData get view count", "relevant": [{"id": "85567cd372beea91fd7d661709489fdecca705ea"}], "note": "generated from official_docs:classes/RenderSceneData.xml"}
+{"query": "Environment glow levels/6", "relevant": [{"id": "870dc766983c0e5b1ad537bf6f124789a0623683"}], "note": "generated from official_docs:classes/Environment.xml"}
+{"query": "Translation plural rules override", "relevant": [{"id": "047cd72ccfe0472db3a8d67cd556ca705f76773f"}], "note": "generated from official_docs:classes/Translation.xml"}
+{"query": "RenderSceneBuffersRD get velocity layer", "relevant": [{"id": "f66ea803d27be5f146ea6d388c6987d8f3092f05"}], "note": "generated from official_docs:classes/RenderSceneBuffersRD.xml"}
+{"query": "DisplayServer window set input text callback", "relevant": [{"id": "02a2d8a459b0cc8c3e730acfd038435d7d552a36"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "DisplayServer accessibility update set table column count", "relevant": [{"id": "b6399f63aa2bd786feeced1bbc71f0dbd4166759"}], "note": "generated from official_docs:classes/DisplayServer.xml"}
+{"query": "TileSet move custom data layer", "relevant": [{"id": "0b98920b7628fbe2941aab5f0054f599756a2b1e"}], "note": "generated from official_docs:classes/TileSet.xml"}
+{"query": "CameraAttributesPractical dof blur far distance", "relevant": [{"id": "aeacb79f9b8c595e44c359f337b2d002d894b508"}], "note": "generated from official_docs:classes/CameraAttributesPractical.xml"}
+{"query": "TextServerManager get primary interface", "relevant": [{"id": "82876dec7209bd9f31bead96b7ef8adabd18e12d"}], "note": "generated from official_docs:classes/TextServerManager.xml"}
+{"query": "RayCast3D get collision face index", "relevant": [{"id": "68714b11c621e30b84a21ccfbb82a2a6ce611b87"}], "note": "generated from official_docs:classes/RayCast3D.xml"}
+{"query": "TreeItem set structured text bidi override options", "relevant": [{"id": "40fa4d46b307fb7387ffb5bcd6d7cc48de65c1af"}], "note": "generated from official_docs:classes/TreeItem.xml"}
+{"query": "ProjectSettings rendering/environment/ssao/blur passes", "relevant": [{"id": "dcac445b3ad0c2eb0405dda75bc3bcf6ff6dfc2f"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "MultiplayerPeer get packet mode", "relevant": [{"id": "320993eab7d3f586177e405febf5c4f9bfdf4926"}], "note": "generated from official_docs:classes/MultiplayerPeer.xml"}
+{"query": "Examples", "relevant": [{"id": "fb11dea8a7600494c4e031c2fd7183d20ce57f37"}], "note": "generated from official_docs:tutorials/scripting/c_sharp/c_sharp_features.rst"}
+{"query": "GraphFrame get titlebar hbox", "relevant": [{"id": "474ffdd9202494cce6130a33b5ff68a3707c8667"}], "note": "generated from official_docs:classes/GraphFrame.xml"}
+{"query": "ProjectSettings layer names/3d physics/layer 23", "relevant": [{"id": "c04c1c500edc91d3efd56c77852f7dbee18b124d"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "ImmediateMesh surface add vertex 2d", "relevant": [{"id": "2982d5aa0b094d2de53a38360c53dc9f8c2305b5"}], "note": "generated from official_docs:classes/ImmediateMesh.xml"}
+{"query": "PhysicsDirectBodyState2D add constant torque", "relevant": [{"id": "f8729ee8c37bec7c55bc478d8baccc13b744659d"}], "note": "generated from official_docs:classes/PhysicsDirectBodyState2D.xml"}
+{"query": "FileDialog size", "relevant": [{"id": "8e8bf6a964203596dea4246265291672ecf6f819"}], "note": "generated from official_docs:classes/FileDialog.xml"}
+{"query": "ResourceSaver FLAG REPLACE SUBRESOURCE PATHS", "relevant": [{"id": "cc248d71186ce262275c70b863a6591d3ccf7424"}], "note": "generated from official_docs:classes/ResourceSaver.xml"}
+{"query": "Color MEDIUM SEA GREEN", "relevant": [{"id": "ba4a9effe7ce6c3892dca96cea184b267e9bfb04"}], "note": "generated from official_docs:classes/Color.xml"}
+{"query": "EditorTranslationParserPlugin get recognized extensions", "relevant": [{"id": "810d9d8d02bcf938e8dec6ec81c776bf99ca3a7e"}], "note": "generated from official_docs:classes/EditorTranslationParserPlugin.xml"}
+{"query": "PhysicsServer3D soft body move point", "relevant": [{"id": "be5c3e48175476badd5c25d9083be7ce7108895b"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "OS get system dir", "relevant": [{"id": "3b35e4b38a0abbef434ec6c820694bd16ba646d5"}], "note": "generated from official_docs:classes/OS.xml"}
+{"query": "SpriteFrames set animation loop", "relevant": [{"id": "532967c87411d4af1bdd62f49c53b2db1273c463"}], "note": "generated from official_docs:classes/SpriteFrames.xml"}
+{"query": "RenderingServer viewport set debug draw", "relevant": [{"id": "8f69b789485ffbd7be28b9546eeef69c823e9676"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "PackedFloat32Array find", "relevant": [{"id": "8974ea05868aef414edc56fd9d4da993d591999a"}], "note": "generated from official_docs:classes/PackedFloat32Array.xml"}
+{"query": "Writing the Custom Shader", "relevant": [{"id": "11e7a6baa107233a95e79490adc0d29b9d373c67"}], "note": "generated from official_docs:tutorials/animation/playing_videos.rst"}
+{"query": "TextServerExtension shaped text add string", "relevant": [{"id": "685569d333bc2bf8089d6954f371f4ff3cc581f5"}], "note": "generated from official_docs:classes/TextServerExtension.xml"}
+{"query": "PackedInt32Array has", "relevant": [{"id": "90a4d9127e23964c2291ab9b1d3b2dd5dafb9fb2"}], "note": "generated from official_docs:classes/PackedInt32Array.xml"}
+{"query": "NavigationRegion3D get rid", "relevant": [{"id": "269b104cc2d2be0bb77286224fd3fa0d237fffca"}], "note": "generated from official_docs:classes/NavigationRegion3D.xml"}
+{"query": "OS crash", "relevant": [{"id": "5278989cc9b1de990d7c61c7ee6b21243185851b"}], "note": "generated from official_docs:classes/OS.xml"}
+{"query": "RemoteTransform2D update scale", "relevant": [{"id": "d3867520c382a1dbfd10f9cf765eb1ce3329f474"}], "note": "generated from official_docs:classes/RemoteTransform2D.xml"}
+{"query": "CPUParticles2D damping min", "relevant": [{"id": "4177aba64b6a28e647bee0ca6375998d6769c3c3"}], "note": "generated from official_docs:classes/CPUParticles2D.xml"}
+{"query": "BaseMaterial3D depth test", "relevant": [{"id": "07f02390caf09bcea4a9920ca932c2d8a0ee1c9b"}], "note": "generated from official_docs:classes/BaseMaterial3D.xml"}
+{"query": "SceneTree node configuration warning changed", "relevant": [{"id": "786363f590308dad2b5a220e7241b80098aa381b"}], "note": "generated from official_docs:classes/SceneTree.xml"}
+{"query": "XRNode3D trigger haptic pulse", "relevant": [{"id": "c9ff243515c760746c0daaadabf2a7f2cfef4b5e"}], "note": "generated from official_docs:classes/XRNode3D.xml"}
+{"query": "Node3D look at from position", "relevant": [{"id": "a6c86ad80517cf1ff26be8b91af80ccf298431cb"}], "note": "generated from official_docs:classes/Node3D.xml"}
+{"query": "RenderingDevice DATA FORMAT R10X6 UNORM PACK16", "relevant": [{"id": "b4c85c79eea484f3349fd70296ec0ed299116bd3"}], "note": "generated from official_docs:classes/RenderingDevice.xml"}
+{"query": "Interacting with light", "relevant": [{"id": "ad3f08564148723b8a217e39dabe3196b84916f9"}], "note": "generated from official_docs:tutorials/shaders/your_first_shader/your_first_3d_shader.rst"}
+{"query": "Mesh surface get array len", "relevant": [{"id": "f696d098208b43fee0e2989a1046db8c264472d6"}], "note": "generated from official_docs:classes/Mesh.xml"}
+{"query": "NavigationAgent3D set navigation layer value", "relevant": [{"id": "e581deda949e263dedaa5ba84b4a13163362c5c3"}], "note": "generated from official_docs:classes/NavigationAgent3D.xml"}
+{"query": "PhysicsServer3DExtension pin joint set local a", "relevant": [{"id": "4da5709bb578a9c7463725b557f26382fd51f184"}], "note": "generated from official_docs:classes/PhysicsServer3DExtension.xml"}
+{"query": "Generic6DOFJoint3D angular spring z/damping", "relevant": [{"id": "9292afda45e783d991e09ebb6997ed9708fbfd1f"}], "note": "generated from official_docs:classes/Generic6DOFJoint3D.xml"}
+{"query": "SplineIK3D get tilt fade out", "relevant": [{"id": "33462bddb12b87115be83d9ab7094cae41cb5745"}], "note": "generated from official_docs:classes/SplineIK3D.xml"}
+{"query": "TextEdit set line gutter text", "relevant": [{"id": "c96396b89f832378d93677b0168b1a737bdbdb4b"}], "note": "generated from official_docs:classes/TextEdit.xml"}
+{"query": "ResourceImporterSVG saturation", "relevant": [{"id": "4dd022d2e0865babfb506019bbb1ca426e7b8277"}], "note": "generated from official_docs:classes/ResourceImporterSVG.xml"}
+{"query": "SkeletonModification2DTwoBoneIK set joint one bone idx", "relevant": [{"id": "77041ecbe1893fcd7bcc62f02e7fb02f47207e40"}], "note": "generated from official_docs:classes/SkeletonModification2DTwoBoneIK.xml"}
+{"query": "Environment glow map strength", "relevant": [{"id": "290f017b03dc48c0cd243bbd2ed9da28fe77f331"}], "note": "generated from official_docs:classes/Environment.xml"}
+{"query": "Geometry3D compute convex mesh points", "relevant": [{"id": "f76fcaa0c97b908541148a5046098f15554361e0"}], "note": "generated from official_docs:classes/Geometry3D.xml"}
+{"query": "RenderingServer canvas item set draw index", "relevant": [{"id": "e0062d1fbf727dbbcc5f052695e2c2f2451aec83"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "@GlobalScope Marshalls", "relevant": [{"id": "2e731814842cde90432759be4cd903fb439de57e"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "SkeletonProfile TAIL DIRECTION END", "relevant": [{"id": "3244e539afb2498ccb9aa01a6e0ae30c0d29f7fe"}], "note": "generated from official_docs:classes/SkeletonProfile.xml"}
+{"query": "Setup", "relevant": [{"id": "16b7fa43bc964f4d906c6535068b79196f2f5ee5"}], "note": "generated from official_docs:tutorials/xr/webxr_intro.rst"}
+{"query": "TextServer shaped text set preserve control", "relevant": [{"id": "b15d6a716e8531b9feccee4764700c06894ba4d2"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "MeshDataTool get vertex color", "relevant": [{"id": "33f608ce7e88479fa5336822b70c7e69421ece4a"}], "note": "generated from official_docs:classes/MeshDataTool.xml"}
+{"query": "AudioEffectDistortion drive", "relevant": [{"id": "3f25bbdc7c4de75e31e164d40542049f61cdf7de"}], "note": "generated from official_docs:classes/AudioEffectDistortion.xml"}
+{"query": "EditorResourcePreviewGenerator handles", "relevant": [{"id": "754b308c91a51684fad1af74545b78c1041a72d3"}], "note": "generated from official_docs:classes/EditorResourcePreviewGenerator.xml"}
+{"query": "MultiplayerPeerExtension poll", "relevant": [{"id": "69b6a73a46f5dbc0f6087da1042803f550aa0d32"}], "note": "generated from official_docs:classes/MultiplayerPeerExtension.xml"}
+{"query": "TabBar CLOSE BUTTON SHOW ALWAYS", "relevant": [{"id": "bfd00117623ee953191a7a8c7e2492cc16d04ae0"}], "note": "generated from official_docs:classes/TabBar.xml"}
+{"query": "SpringBoneSimulator3D get joint radius", "relevant": [{"id": "8c7f3ecd03d0c95b6d95d875360aac4e44548b89"}], "note": "generated from official_docs:classes/SpringBoneSimulator3D.xml"}
+{"query": "NavigationServer2D agent set avoidance callback", "relevant": [{"id": "addd162b3557f4e2c8843fc59e97647d5f9f9298"}], "note": "generated from official_docs:classes/NavigationServer2D.xml"}
+{"query": "BaseMaterial3D TEXTURE CHANNEL BLUE", "relevant": [{"id": "bcaee8b76e8ee72f0c9c41426419ff817c9171e2"}], "note": "generated from official_docs:classes/BaseMaterial3D.xml"}
+{"query": "Node process", "relevant": [{"id": "f2d2e0b2d56afd6e738d3ab823940aa030290874"}], "note": "generated from official_docs:classes/Node.xml"}
+{"query": "PhysicsServer2DExtension body add constant torque", "relevant": [{"id": "8e87786a0216a4f51ed40c51e394a622ea730f0f"}], "note": "generated from official_docs:classes/PhysicsServer2DExtension.xml"}
+{"query": "AnimationNode get input count", "relevant": [{"id": "8a0a8c3bd8de4b1362164eb7e8a913a347f16953"}], "note": "generated from official_docs:classes/AnimationNode.xml"}
+{"query": "Control get parent control", "relevant": [{"id": "422534cc5567c8832bb71244bf490e41d09a54d5"}], "note": "generated from official_docs:classes/Control.xml"}
+{"query": "EditorProperty resource selected", "relevant": [{"id": "9d98e357fd01c047ae6516735fe4b8380e833e92"}], "note": "generated from official_docs:classes/EditorProperty.xml"}
+{"query": "XRServer TRACKER UNKNOWN", "relevant": [{"id": "f131f6f6e745ce4021ae3560683fbf139593d690"}], "note": "generated from official_docs:classes/XRServer.xml"}
+{"query": "@GlobalScope KEY F28", "relevant": [{"id": "f8c0a5ab575e7c2df50a403e4332a93e5720250a"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "Texture2D draw", "relevant": [{"id": "1b00f3e1a9f79a7bed951f1e080675405b83021f"}], "note": "generated from official_docs:classes/Texture2D.xml"}
+{"query": "BaseMaterial3D clearcoat", "relevant": [{"id": "ab6a63e2415096bbe6db82b1ad4dcf30c9409eee"}], "note": "generated from official_docs:classes/BaseMaterial3D.xml"}
+{"query": "Mesh ARRAY FORMAT CUSTOM MASK", "relevant": [{"id": "f8d7d357473ab295c3cceca15131d7043d500e29"}], "note": "generated from official_docs:classes/Mesh.xml"}
+{"query": "PhysicsServer2D area get object instance id", "relevant": [{"id": "eee6812a016f19f1b61f7aa836fde1a8581d55c1"}], "note": "generated from official_docs:classes/PhysicsServer2D.xml"}
+{"query": "Viewport DEFAULT CANVAS ITEM TEXTURE REPEAT ENABLED", "relevant": [{"id": "cdfbbccb849ed0dbd0c94c45c18db1175b8b23f0"}], "note": "generated from official_docs:classes/Viewport.xml"}
+{"query": "EditorPlugin add context menu plugin", "relevant": [{"id": "9ba088649316d7d7d962d84badf43b907a61f1d6"}], "note": "generated from official_docs:classes/EditorPlugin.xml"}
+{"query": "Curve2D bake interval", "relevant": [{"id": "97936d0f2f9cbcf664746b3ad3bb3aec030578b2"}], "note": "generated from official_docs:classes/Curve2D.xml"}
+{"query": "TextServerExtension font draw glyph outline", "relevant": [{"id": "9e09cd1bf9b17616bd4738f1e07eefbeae235e72"}], "note": "generated from official_docs:classes/TextServerExtension.xml"}
+{"query": "JSON to native", "relevant": [{"id": "3b41ae34a2d7899f244cad5250754b9935d76b54"}], "note": "generated from official_docs:classes/JSON.xml"}
+{"query": "XRInterface XR QUAD", "relevant": [{"id": "a7522355c839e080c376df01fa1fa50d23d29024"}], "note": "generated from official_docs:classes/XRInterface.xml"}
+{"query": "Classes and nodes", "relevant": [{"id": "beb8477ed915e59810a4d053c27fe6a055104620"}], "note": "generated from official_docs:tutorials/scripting/gdscript/gdscript_styleguide.rst"}
+{"query": "StyleBoxFlat get border width min", "relevant": [{"id": "8cca0f029fe1dce75f943d90be625ac366dab109"}], "note": "generated from official_docs:classes/StyleBoxFlat.xml"}
+{"query": "Use appropriate quality settings", "relevant": [{"id": "66a5be01f2b1aa85e02e409857f507119b987662"}], "note": "generated from official_docs:tutorials/assets_pipeline/importing_audio_samples.rst"}
+{"query": "AccessibilityServer ROLE SPLITTER", "relevant": [{"id": "d06d6a5067c4f0f15097c2e439d3fa9cb729baa2"}], "note": "generated from official_docs:classes/AccessibilityServer.xml"}
+{"query": "PackedVector2Array bsearch", "relevant": [{"id": "91a8f697c1fc87f73569bd89817602634a683c11"}], "note": "generated from official_docs:classes/PackedVector2Array.xml"}
+{"query": "Applying the projection matrix", "relevant": [{"id": "ca009ac87b93ff7e1780d290a024ffe3554ea7ea"}], "note": "generated from official_docs:tutorials/xr/xr_full_screen_effects.rst"}
+{"query": "EditorInterface get resource previewer", "relevant": [{"id": "5fb10ff8545d8179c49e9c72ca0149b176a1c0bf"}], "note": "generated from official_docs:classes/EditorInterface.xml"}
+{"query": "Window popup wm hint", "relevant": [{"id": "c543b787197a0cd30d0208c1cc5249d98cf167ac"}], "note": "generated from official_docs:classes/Window.xml"}
+{"query": "Full screen quad", "relevant": [{"id": "66caa5ff1f2b611a37949bfe638119f876b79099"}], "note": "generated from official_docs:tutorials/shaders/advanced_postprocessing.rst"}
+{"query": "Enemy physics process", "relevant": [{"id": "24d21cee10a9dfe7d6e413e8b1bb87fb42b4e826"}], "note": "generated from project:scripts/enemy.gd"}
+{"query": "TextServer GRAPHEME IS VALID", "relevant": [{"id": "3d25176f13c6ddcfdfe81f33eca143212f495a9a"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "TextServer font is script supported", "relevant": [{"id": "52e34da3a3299cf83f0d93b3b56e1998a45818c1"}], "note": "generated from official_docs:classes/TextServer.xml"}
+{"query": "EditorInterface get editor viewport 2d", "relevant": [{"id": "26294133780b5e877b8d8d197e6739dee7799752"}], "note": "generated from official_docs:classes/EditorInterface.xml"}
+{"query": "In the past", "relevant": [{"id": "a3b98600dc10eb38704df24c387383fdd3fe8e35"}], "note": "generated from official_docs:tutorials/physics/interpolation/physics_interpolation_introduction.rst"}
+{"query": "HTTPClient is response chunked", "relevant": [{"id": "f81625e605dcbc2d5c2d457d9f97c094a93f1d3d"}], "note": "generated from official_docs:classes/HTTPClient.xml"}
+{"query": "GDScript", "relevant": [{"id": "d4db21b0217e7e644e825d111851c9e8e1cf5453"}], "note": "generated from official_docs:tutorials/scripting/debug/overview_of_debugging_tools.rst"}
+{"query": "Node3D set subgizmo selection", "relevant": [{"id": "ba1d3d43317c64698c5bb42032d860c19bcca651"}], "note": "generated from official_docs:classes/Node3D.xml"}
+{"query": "EditorSettings interface/inspector/default float step", "relevant": [{"id": "bc6dedd0241835718054dff847410f042d5cb435"}], "note": "generated from official_docs:classes/EditorSettings.xml"}
+{"query": "NavigationServer2D region set transform", "relevant": [{"id": "98a91b0a68393c033dc21e243ba6ca6e8ee0313e"}], "note": "generated from official_docs:classes/NavigationServer2D.xml"}
+{"query": "@GlobalScope ERR UNCONFIGURED", "relevant": [{"id": "199ad93b3fae5b8ca667a8597c946d56f414da1d"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "@GlobalScope KEY KP 1", "relevant": [{"id": "c61cc6c7f6f36f4bffeea6daf148b07dfb82fd51"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "Vector2i DOWN", "relevant": [{"id": "6dd1907eeb1176e652bfd67284192a6fcda6090d"}], "note": "generated from official_docs:classes/Vector2i.xml"}
+{"query": "RichTextLabel pop", "relevant": [{"id": "ae1ccf84885879484f0e08a8b59f67d57229014c"}], "note": "generated from official_docs:classes/RichTextLabel.xml"}
+{"query": "Hardware sRGB transfer function to display linear conversion", "relevant": [{"id": "572cbb86d815b60326617f91e3563c46abc57a2f"}], "note": "generated from official_docs:tutorials/3d/high_dynamic_range.rst"}
+{"query": "MultiplayerPeerExtension get packet mode", "relevant": [{"id": "358a1d393ff51ef804225dc18d131273cb314513"}], "note": "generated from official_docs:classes/MultiplayerPeerExtension.xml"}
+{"query": "Global built-ins", "relevant": [{"id": "db2605f80ed6979d96b876cceced1eb42b4fb2d4"}], "note": "generated from official_docs:tutorials/shaders/shader_reference/texture_blit_shader.rst"}
+{"query": "PhysicsServer3D SLIDER JOINT LINEAR LIMIT UPPER", "relevant": [{"id": "3ed4b4d800d1011a35eaa8be6f993756fa6d87b2"}], "note": "generated from official_docs:classes/PhysicsServer3D.xml"}
+{"query": "CanvasLayer offset", "relevant": [{"id": "cf99b573dcbf2f0d7c29d560b9ec3799381683c0"}], "note": "generated from official_docs:classes/CanvasLayer.xml"}
+{"query": "Array has", "relevant": [{"id": "f7b61541ae3129ff6c2c74dc87e4cda97946b4f4"}], "note": "generated from official_docs:classes/Array.xml"}
+{"query": "@GlobalScope roundi", "relevant": [{"id": "e9a3255075ca78bbcad0c9e783c34de341372735"}], "note": "generated from official_docs:classes/@GlobalScope.xml"}
+{"query": "UDPServer poll", "relevant": [{"id": "ee9de47697db3f65f1ca5ba628cd88dd1ef904dd"}], "note": "generated from official_docs:classes/UDPServer.xml"}
+{"query": "Controller input", "relevant": [{"id": "b933729ac091eb08ee8b6db88a6b80b739246452"}], "note": "generated from official_docs:tutorials/xr/webxr_intro.rst"}
+{"query": "JSONRPC INTERNAL ERROR", "relevant": [{"id": "4a402179bbf2e0a16492256b63b2502a8053a876"}], "note": "generated from official_docs:classes/JSONRPC.xml"}
+{"query": "ProjectSettings input/ui text caret page up", "relevant": [{"id": "e3d0ccbb5878bb43b506d86eaa68f64c70ac2510"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "Theme has font", "relevant": [{"id": "3c36f4dd558de59af86d11da765735432540d2b3"}], "note": "generated from official_docs:classes/Theme.xml"}
+{"query": "MenuBar language", "relevant": [{"id": "c2ab022d25314bc5252a3498d684bc421f8c3969"}], "note": "generated from official_docs:classes/MenuBar.xml"}
+{"query": "Sprite2D region rect", "relevant": [{"id": "36755a983a48f586510da5533272913bc717b42f"}], "note": "generated from official_docs:classes/Sprite2D.xml"}
+{"query": "ProjectSettings layer names/3d render/layer 16", "relevant": [{"id": "f4598ce096140258e133cf1e77d86aec24b5cb6e"}], "note": "generated from official_docs:classes/ProjectSettings.xml"}
+{"query": "RenderingServer PARTICLES TRANSFORM ALIGN DISABLED", "relevant": [{"id": "4a7cd5fdc5e7f8416b97f1fb4eb0f10a61480ed2"}], "note": "generated from official_docs:classes/RenderingServer.xml"}
+{"query": "FileDialog file sort options enabled", "relevant": [{"id": "7ab944d491a35583097ae2f1b60411d504e4a2a7"}], "note": "generated from official_docs:classes/FileDialog.xml"}
+{"query": "RichTextLabel get selected text", "relevant": [{"id": "935902c2ae70affedbc8590e850b901cc5e29b15"}], "note": "generated from official_docs:classes/RichTextLabel.xml"}
+{"query": "CanvasItem is local transform notification enabled", "relevant": [{"id": "ad6a5b49a182e869a55e0ed1d7dfd84004f3b73d"}], "note": "generated from official_docs:classes/CanvasItem.xml"}
+{"query": "PhysicsDirectSpaceState3D intersect point", "relevant": [{"id": "683af9ddae617bd62165474108b3c6e033a3a877"}], "note": "generated from official_docs:classes/PhysicsDirectSpaceState3D.xml"}
+{"query": "Introduction", "relevant": [{"id": "3c02fe13aabcc0568d2cd9e1d3c9c4434ccc5b01"}], "note": "generated from official_docs:tutorials/2d/2d_movement.rst"}
+{"query": "XRInterface get transform for view", "relevant": [{"id": "5b88c66fce1118d18d35fead23fc79a82fa40864"}], "note": "generated from official_docs:classes/XRInterface.xml"}
+{"query": "AudioStream get tags", "relevant": [{"id": "7e6711a07b2474569a94f6c1f601d49eace1e09d"}], "note": "generated from official_docs:classes/AudioStream.xml"}
+{"query": "PopupMenu hide on item selection", "relevant": [{"id": "448a731becbd64954b1fba2666e34501630f8ef0"}], "note": "generated from official_docs:classes/PopupMenu.xml"}

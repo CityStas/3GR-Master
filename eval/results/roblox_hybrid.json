@@ -1,0 +1,60 @@
+{
+ "mode": "hybrid",
+ "cases": 111,
+ "evaluated": 97,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.41586358882414465,
+   "ndcg": 0.44329896907216493,
+   "mrr": 0.44329896907216493,
+   "hit": 0.44329896907216493
+  },
+  "3": {
+   "recall": 0.5688966083968324,
+   "ndcg": 0.5225546944893675,
+   "mrr": 0.5189003436426117,
+   "hit": 0.6082474226804123
+  },
+  "5": {
+   "recall": 0.6188368444643657,
+   "ndcg": 0.5434880969537682,
+   "mrr": 0.5276632302405498,
+   "hit": 0.6494845360824743
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 682.3,
+  "p50": 640.2,
+  "p95": 1177.0,
+  "max": 1551.07
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 97,
+  "hit_rate": 0.6494845360824743
+ },
+ "negatives": {
+  "count": 14,
+  "leaked": 0,
+  "leak_rate": 0.0,
+  "mean_top1_score": -4.2583
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 78.0,
+ "warmup": true,
+ "engine": "roblox",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\roblox.jsonl",
+ "requested_mode": "hybrid"
+}

@@ -1,0 +1,40 @@
+{
+  "pi-home-three": [
+    "assets",
+    "chrome-devtools",
+    "sequential-thinking",
+    "threejs-rag"
+  ],
+  "pi-home-godot": [
+    "assets",
+    "godot",
+    "sequential-thinking"
+  ],
+  "pi-home-roblox": [
+    "assets",
+    "rbx-project",
+    "rbx-rag",
+    "roblox-studio",
+    "sequential-thinking"
+  ],
+  "workbuddy": [
+    "assets",
+    "chrome-devtools",
+    "godot",
+    "rbx-project",
+    "rbx-rag",
+    "roblox-studio",
+    "sequential-thinking",
+    "threejs-rag"
+  ],
+  "client-pi-global": [
+    "assets",
+    "chrome-devtools",
+    "godot",
+    "rbx-project",
+    "rbx-rag",
+    "roblox-studio",
+    "sequential-thinking",
+    "threejs-rag"
+  ]
+}

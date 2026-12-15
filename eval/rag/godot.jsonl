@@ -1,0 +1,101 @@
+{"id": "cookbook-jump", "query": "CharacterBody3D прыжок velocity.y jump_velocity до move_and_slide", "relevant": [{"path": "characterbody3d_movement.md", "section": "Прыжок"}]}
+{"id": "cookbook-friction", "query": "трение CharacterBody3D move_toward floor_friction не вычитать вручную", "relevant": [{"path": "characterbody3d_movement.md", "section": "Трение"}]}
+{"id": "cookbook-donts", "query": "чего не делать в CharacterBody3D movement position +=", "relevant": [{"path": "characterbody3d_movement.md", "section": "Чего не делать"}]}
+{"id": "cookbook-movement-framework", "query": "правильный каркас управляемого 3D-персонажа Godot 4.7", "relevant": [{"path": "characterbody3d_movement.md", "section": "CharacterBody3D movement — Godot 4.7"}]}
+{"id": "cookbook-navigation-agent", "query": "NavigationAgent3D pathfinding and raycast cookbook", "relevant": [{"path": "navigation_and_raycast.md", "symbol": "NavigationAgent3D"}]}
+{"id": "troubleshoot-scene-not-starting", "query": "Сцена не запускается что проверить", "relevant": [{"path": "godot_troubleshooting.md", "section": "Сцена не запускается"}]}
+{"id": "troubleshoot-node-not-found", "query": "Узел не найден Node not found godot_scene_tree", "relevant": [{"path": "godot_troubleshooting.md", "section": "«Узел не найден» (`Node not found`)"}]}
+{"id": "troubleshoot-animation", "query": "Анимация не играет AnimationPlayer current_animation", "relevant": [{"path": "godot_troubleshooting.md", "section": "Анимация не играет"}]}
+{"id": "anti-godot3-syntax", "query": "Синтаксис Godot 3 в Godot 4 KinematicBody2D yield", "relevant": [{"path": "godot_anti_patterns.md", "section": "Синтаксис Godot 3 в Godot 4"}]}
+{"id": "anti-node-search-every-frame", "query": "ПЛОХО поиск в дереве каждый кадр get_node в _process", "relevant": [{"path": "godot_anti_patterns.md", "section": "ПЛОХО — поиск в дереве каждый кадр"}]}
+{"id": "api-move-and-slide", "query": "CharacterBody3D.move_and_slide", "filters": {"source": "official_docs"}, "relevant": [{"symbol": "CharacterBody3D.move_and_slide"}]}
+{"id": "api-look-at", "query": "Node3D.look_at rotate node to look at a target point", "filters": {"source": "official_docs"}, "relevant": [{"symbol": "Node3D.look_at"}]}
+{"id": "api-tween-property", "query": "Tween.tween_property animate property over time", "filters": {"source": "official_docs"}, "relevant": [{"symbol": "Tween.tween_property"}]}
+{"id": "api-create-timer", "query": "SceneTree.create_timer await timer timeout", "filters": {"source": "official_docs"}, "relevant": [{"symbol": "SceneTree.create_timer"}]}
+{"id": "api-load-threaded-request", "query": "ResourceLoader.load_threaded_request background loading", "filters": {"source": "official_docs"}, "relevant": [{"symbol": "ResourceLoader.load_threaded_request"}]}
+{"id": "pg-char-key-points", "category": "paraphrase", "query": "Главные правила движения управляемого тела в Godot 4.7", "relevant": [{"path": "characterbody3d_movement.md", "symbol": "Ключевые моменты"}]}
+{"id": "pg-nav-single-ray", "category": "paraphrase", "query": "Как выстрелить лучом из физического пространства один раз, без узла", "relevant": [{"path": "navigation_and_raycast.md", "symbol": "Разовый луч (PhysicsDirectSpaceState3D)"}]}
+{"id": "pg-nav-down-ray", "category": "paraphrase", "query": "Как определить, что под ногами игрока земля, а не пропасть", "relevant": [{"path": "navigation_and_raycast.md", "symbol": "Луч вниз от игрока"}]}
+{"id": "pg-nav-gotchas", "category": "paraphrase", "query": "Какие подводные камни у навигационных агентов", "relevant": [{"path": "navigation_and_raycast.md", "symbol": "Грабли"}]}
+{"id": "pg-nav-2d", "category": "paraphrase", "query": "Как настроить навигационную сетку для двумерной игры", "relevant": [{"path": "navigation_and_raycast.md", "symbol": "2D"}]}
+{"id": "pg-pool-why", "category": "paraphrase", "query": "Почему нельзя создавать и удалять пули каждый выстрел", "relevant": [{"path": "object_pooling.md", "symbol": "Почему"}]}
+{"id": "pg-pool-script", "category": "paraphrase", "query": "Как написать менеджер переиспользуемых объектов в Godot", "relevant": [{"path": "object_pooling.md", "symbol": "object_pool.gd"}]}
+{"id": "pg-pool-object", "category": "paraphrase", "query": "Что должен уметь объект, который возвращается в пул", "relevant": [{"path": "object_pooling.md", "symbol": "Объект пула"}]}
+{"id": "pg-pool-rules", "category": "paraphrase", "query": "Правила работы с пулом объектов, чтобы не ломать сцену", "relevant": [{"path": "object_pooling.md", "symbol": "Правила"}]}
+{"id": "pg-pool-gotchas", "category": "paraphrase", "query": "Типичные ошибки при пулинге", "relevant": [{"path": "object_pooling.md", "symbol": "Грабли"}]}
+{"id": "pg-save-what", "category": "paraphrase", "query": "Что именно нужно записывать в файл сохранения игры", "relevant": [{"path": "save_load.md", "symbol": "Что сохранять"}]}
+{"id": "pg-save-format", "category": "paraphrase", "query": "Какой формат данных выбрать для сейва игрока", "relevant": [{"path": "save_load.md", "symbol": "Формат"}]}
+{"id": "pg-save-autoload", "category": "paraphrase", "query": "Как сделать глобальный менеджер сохранений через автозагрузку", "relevant": [{"path": "save_load.md", "symbol": "save_manager.gd  (autoload)"}]}
+{"id": "pg-save-collect", "category": "paraphrase", "query": "Как собрать состояние всех узлов перед сохранением", "relevant": [{"path": "save_load.md", "symbol": "Сбор состояния"}]}
+{"id": "pg-save-rules", "category": "paraphrase", "query": "Правила безопасного сохранения прогресса", "relevant": [{"path": "save_load.md", "symbol": "Правила"}]}
+{"id": "pg-save-settings-separate", "category": "paraphrase", "query": "Где хранить настройки графики отдельно от прогресса", "relevant": [{"path": "save_load.md", "symbol": "Настройки (отдельно от сейва)"}]}
+{"id": "pg-save-configfile", "category": "paraphrase", "query": "Почему для пользовательских опций лучше конфиг-файл, а не сейв", "relevant": [{"path": "save_load.md", "symbol": "settings.cfg — ConfigFile удобнее для настроек"}]}
+{"id": "pg-save-gotchas", "category": "paraphrase", "query": "Ошибки, из-за которых сохранение теряется", "relevant": [{"path": "save_load.md", "symbol": "Грабли"}]}
+{"id": "pg-sig-correct4", "category": "paraphrase", "query": "Как правильно объявлять и отправлять сигналы в Godot 4", "relevant": [{"path": "signals_and_events.md", "symbol": "Godot 4 (правильно)"}]}
+{"id": "pg-sig-params", "category": "paraphrase", "query": "Как передать данные вместе с сигналом", "relevant": [{"path": "signals_and_events.md", "symbol": "с параметрами"}]}
+{"id": "pg-sig-once", "category": "paraphrase", "query": "Как сделать сигнал, который срабатывает только один раз", "relevant": [{"path": "signals_and_events.md", "symbol": "одноразовое"}]}
+{"id": "pg-sig-godot3", "category": "paraphrase", "query": "Почему старый синтаксис сигналов не работает в четвёртой версии", "relevant": [{"path": "signals_and_events.md", "symbol": "Godot 3 (НЕ работает в 4.x)"}]}
+{"id": "pg-sig-bus", "category": "paraphrase", "query": "Как организовать глобальную шину событий между сценами", "relevant": [{"path": "signals_and_events.md", "symbol": "Автолоад-шина событий"}]}
+{"id": "pg-sig-health", "category": "paraphrase", "query": "Как сделать компонент здоровья, который сообщает о смерти", "relevant": [{"path": "signals_and_events.md", "symbol": "health_component.gd"}]}
+{"id": "pg-sig-gotchas", "category": "paraphrase", "query": "Какие ошибки бывают при работе с сигналами", "relevant": [{"path": "signals_and_events.md", "symbol": "Грабли"}]}
+{"id": "pg-fsm-enum", "category": "paraphrase", "query": "Как переключать состояния персонажа через перечисление", "relevant": [{"path": "state_machine.md", "symbol": "Вариант 1 — enum (до ~6 состояний)"}]}
+{"id": "pg-fsm-nodes", "category": "paraphrase", "query": "Как сделать сложную машину состояний из отдельных узлов", "relevant": [{"path": "state_machine.md", "symbol": "Вариант 2 — узлы-состояния (сложные персонажи)"}]}
+{"id": "pg-fsm-choice", "category": "paraphrase", "query": "Когда выбирать enum, а когда отдельные узлы для состояний", "relevant": [{"path": "state_machine.md", "symbol": "Правило выбора"}]}
+{"id": "pg-fsm-gotchas", "category": "paraphrase", "query": "Ошибки в машине состояний, из-за которых персонаж застревает", "relevant": [{"path": "state_machine.md", "symbol": "Грабли"}]}
+{"id": "pg-trouble-null-index", "category": "paraphrase", "query": "Обращение к несуществующему свойству у пустого объекта", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "`Invalid get index ... on base: 'null instance'`"}]}
+{"id": "pg-trouble-physics-jitter", "category": "paraphrase", "query": "Почему персонаж проваливается сквозь пол при быстром падении", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Физика «дёргается» или проваливается"}]}
+{"id": "pg-trouble-input", "category": "paraphrase", "query": "Клавиши и мышь не реагируют в игре", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Ввод не работает"}]}
+{"id": "pg-trouble-lag", "category": "paraphrase", "query": "Игра тормозит, хотя сцена маленькая", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Тормозит"}]}
+{"id": "pg-trouble-memory", "category": "paraphrase", "query": "Потребление памяти постоянно растёт во время игры", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Память растёт"}]}
+{"id": "pg-trouble-headless", "category": "paraphrase", "query": "Почему автоматический прогон в консоли показывает не то, что видно на экране", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Headless-прогон не отражает реальность"}]}
+{"id": "pg-ext-summary", "category": "paraphrase", "query": "Где взять готовые бесплатные модели и текстуры для прототипа", "relevant": [{"path": "01_sources.md", "symbol": "Сводная таблица"}]}
+{"id": "pg-ext-polyhaven", "category": "paraphrase", "query": "Откуда брать PBR-материалы и окружение для 3D-сцены", "relevant": [{"path": "01_sources.md", "symbol": "Poly Haven — приоритет 2 для 3D, PBR, HDRI"}]}
+{"id": "pg-ext-kenney", "category": "paraphrase", "query": "Какой источник выбрать для готовых двумерных спрайтов и тайлсетов", "relevant": [{"path": "01_sources.md", "symbol": "Kenney — приоритет 3 для 2D и прототипов"}]}
+{"id": "pg-ext-quaternius", "category": "paraphrase", "query": "Где искать низкополигональные модели персонажей", "relevant": [{"path": "01_sources.md", "symbol": "Quaternius — приоритет 4 для low-poly 3D"}]}
+{"id": "pg-ext-assetstore", "category": "paraphrase", "query": "Можно ли скачивать плагины и шейдеры с магазина ассетов Godot", "relevant": [{"path": "01_sources.md", "symbol": "Godot Asset Store — приоритет 1 для всего Godot-специфичного"}]}
+{"id": "pg-ext-license-auto", "category": "paraphrase", "query": "Какие лицензии разрешено брать без спроса у пользователя", "relevant": [{"path": "03_license_policy.md", "symbol": "Политика автоматического решения"}]}
+{"id": "pg-ext-ccby", "category": "paraphrase", "query": "Как правильно указать автора ассета при лицензии с обязательной атрибуцией", "relevant": [{"path": "03_license_policy.md", "symbol": "Запись атрибуции (CC-BY)"}]}
+{"id": "pg-ext-license-hard", "category": "paraphrase", "query": "Какие правила лицензирования нельзя нарушать ни при каких условиях", "relevant": [{"path": "03_license_policy.md", "symbol": "Правила, которые нельзя нарушать"}]}
+{"id": "pg-ext-manifest-fields", "category": "paraphrase", "query": "Какие поля должны быть в манифесте скачанного ассета", "relevant": [{"path": "04_manifest.md", "symbol": "Поля"}]}
+{"id": "pg-ext-dedup", "category": "paraphrase", "query": "Как не скачать один и тот же ассет дважды", "relevant": [{"path": "04_manifest.md", "symbol": "Дедупликация"}]}
+{"id": "pg-ext-scoring", "category": "paraphrase", "query": "Как агент должен оценивать и сравнивать кандидатов ассетов", "relevant": [{"path": "05_search_and_scoring.md", "symbol": "Скоринг кандидатов"}]}
+{"id": "pg-ext-auto-allowed", "category": "paraphrase", "query": "Что можно делать с внешними ассетами без согласования", "relevant": [{"path": "06_policy_and_workflow.md", "symbol": "Автоматически разрешено"}]}
+{"id": "pg-ext-needs-approval", "category": "paraphrase", "query": "В каких случаях нужно спрашивать разрешение перед использованием ассета", "relevant": [{"path": "06_policy_and_workflow.md", "symbol": "Требует одобрения пользователя"}]}
+{"id": "pg-ext-forbidden", "category": "paraphrase", "query": "Что категорически запрещено делать с чужими ассетами", "relevant": [{"path": "06_policy_and_workflow.md", "symbol": "Что запрещено категорически"}]}
+{"id": "pg-ext-workflow-chain", "category": "paraphrase", "query": "Как выглядит полный путь от запроса ассета до его появления в сцене", "relevant": [{"path": "06b_workflow.md", "symbol": "Полная цепочка"}]}
+{"id": "pg-ext-integration", "category": "paraphrase", "query": "Как встроить скачивание ассетов в текущий инструментарий", "relevant": [{"path": "07_gdmaster_integration.md", "symbol": "Текущее состояние: три слоя"}]}
+{"id": "pg-anti-tree-search", "category": "paraphrase", "query": "Как не искать узлы в дереве каждый кадр", "relevant": [{"path": "godot_anti_patterns.md", "symbol": "ПЛОХО — поиск в дереве каждый кадр"}]}
+{"id": "pg-anti-signal-once", "category": "paraphrase", "query": "Как правильно один раз подключиться к сигналу вместо поиска в каждом кадре", "relevant": [{"path": "godot_anti_patterns.md", "symbol": "ХОРОШО — один раз, через сигнал"}]}
+{"id": "mg-save-load", "category": "multi", "query": "Как сохранить и загрузить состояние игры между запусками", "relevant": [{"path": "save_load.md", "symbol": "save_manager.gd  (autoload)"}, {"path": "save_load.md", "symbol": "Сбор состояния"}]}
+{"id": "mg-signals", "category": "multi", "query": "Почему сигнал не доходит или срабатывает не вовремя", "relevant": [{"path": "signals_and_events.md", "symbol": "Объявление и испускание"}, {"path": "signals_and_events.md", "symbol": "Грабли"}]}
+{"id": "mg-pooling", "category": "multi", "query": "Как сделать пул объектов для пуль и врагов", "relevant": [{"path": "object_pooling.md", "symbol": "object_pool.gd"}, {"path": "object_pooling.md", "symbol": "Правила"}]}
+{"id": "mg-anim-state", "category": "multi", "query": "Как переключать анимации и состояния персонажа", "relevant": [{"path": "state_machine.md", "symbol": "Правило выбора"}, {"path": "godot_troubleshooting.md", "symbol": "Анимация не играет"}]}
+{"id": "mg-physics-jitter", "category": "multi", "query": "Почему персонаж дёргается или проваливается при движении", "relevant": [{"path": "characterbody3d_movement.md", "symbol": "Ключевые моменты"}, {"path": "godot_troubleshooting.md", "symbol": "Физика «дёргается» или проваливается"}]}
+{"id": "mg-node-search", "category": "multi", "query": "Как правильно искать узлы в дереве сцены и не терять их", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "«Узел не найден» (`Node not found`)"}, {"path": "godot_anti_patterns.md", "symbol": "ХОРОШО — один раз, через сигнал"}]}
+{"id": "mg-assets-license", "category": "multi", "query": "Как использовать внешние бесплатные ассеты и не нарушить лицензию", "relevant": [{"path": "03_license_policy.md", "symbol": "Политика автоматического решения"}, {"path": "03_license_policy.md", "symbol": "Правила, которые нельзя нарушать"}]}
+{"id": "mg-assets-2d-3d", "category": "multi", "query": "Какие источники ассетов использовать для 2D и 3D", "relevant": [{"path": "01_sources.md", "symbol": "Kenney — приоритет 3 для 2D и прототипов"}, {"path": "01_sources.md", "symbol": "Poly Haven — приоритет 2 для 3D, PBR, HDRI"}]}
+{"id": "mg-memory-pool", "category": "multi", "query": "Как убрать утечку памяти и тормоза от частого создания узлов", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Память растёт"}, {"path": "object_pooling.md", "symbol": "Почему"}]}
+{"id": "mg-scene-debug", "category": "multi", "query": "Как отладить сцену, которая не запускается, и найти потерянный узел", "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Сцена не запускается"}, {"path": "godot_troubleshooting.md", "symbol": "«Узел не найден» (`Node not found`)"}]}
+{"id": "fg-docs-area-body", "category": "filters", "query": "Area3D body_entered signal when body enters", "filters": {"source": "official_docs"}, "relevant": [{"path": "classes/Area3D.xml", "symbol": "Area3D.body_entered"}]}
+{"id": "fg-docs-anim-play", "category": "filters", "query": "AnimationPlayer play animation by name", "filters": {"source": "official_docs"}, "relevant": [{"path": "classes/AnimationPlayer.xml", "symbol": "AnimationPlayer.play"}]}
+{"id": "fg-docs-raycast-force", "category": "filters", "query": "RayCast3D force_raycast_update immediate", "filters": {"source": "official_docs"}, "relevant": [{"path": "classes/RayCast3D.xml", "symbol": "RayCast3D.force_raycast_update"}]}
+{"id": "fg-docs-input-just", "category": "filters", "query": "Input.is_action_just_pressed one frame press", "filters": {"source": "official_docs"}, "relevant": [{"path": "classes/Input.xml", "symbol": "Input.is_action_just_pressed"}]}
+{"id": "fg-docs-node3d-lookat-from", "category": "filters", "query": "Node3D look_at_from_position", "filters": {"source": "official_docs"}, "relevant": [{"path": "classes/Node3D.xml", "symbol": "Node3D.look_at_from_position"}]}
+{"id": "fg-docs-classref", "category": "filters", "query": "CharacterBody3D move_and_slide", "filters": {"source": "official_docs", "file_type": "class_ref"}, "relevant": [{"path": "classes/CharacterBody3D.xml", "symbol": "CharacterBody3D.move_and_slide"}]}
+{"id": "fg-project-levelbuilder", "category": "filters", "query": "LevelBuilder blood material", "filters": {"source": "project", "path_prefix": "scripts/"}, "relevant": [{"path": "scripts/level_builder.gd", "symbol": "LevelBuilder._blood_material"}]}
+{"id": "fg-ext-ccby", "category": "filters", "query": "лицензия CC-BY атрибуция", "filters": {"source": "external_assets"}, "relevant": [{"path": "03_license_policy.md", "symbol": "Запись атрибуции (CC-BY)"}]}
+{"id": "fg-cookbook-pool", "category": "filters", "query": "object pool reuse bullets", "filters": {"source": "cookbook"}, "relevant": [{"path": "object_pooling.md", "symbol": "object_pool.gd"}]}
+{"id": "fg-anti-getnode", "category": "filters", "query": "поиск в дереве каждый кадр get_node", "filters": {"source": "anti_patterns"}, "relevant": [{"path": "godot_anti_patterns.md", "symbol": "ПЛОХО — поиск в дереве каждый кадр"}]}
+{"id": "fg-trouble-scene", "category": "filters", "query": "Почему сцена не стартует из редактора и где искать причину", "filters": {"source": "troubleshooting"}, "relevant": [{"path": "godot_troubleshooting.md", "symbol": "Сцена не запускается"}]}
+{"id": "ng-nginx-proxy", "category": "negative", "query": "Как настроить nginx как reverse proxy для Node.js приложения?", "negative": true}
+{"id": "ng-eggs", "category": "negative", "query": "Сколько варить яйца вкрутую?", "negative": true}
+{"id": "ng-selfemployed-tax", "category": "negative", "query": "Как оформить самозанятость и платить налоги?", "negative": true}
+{"id": "ng-winter-tyres", "category": "negative", "query": "Как выбрать зимние шины для кроссовера?", "negative": true}
+{"id": "ng-gha-python", "category": "negative", "query": "Как настроить CI в GitHub Actions для Python проекта?", "negative": true}
+{"id": "ng-risotto", "category": "negative", "query": "Как приготовить ризотто с грибами?", "negative": true}
+{"id": "ng-cctv-router", "category": "negative", "query": "Как подключить камеру видеонаблюдения к роутеру?", "negative": true}
+{"id": "ng-unreal-navmesh", "category": "negative", "query": "How do I configure an Unreal Engine NavMeshAgent to avoid obstacles?", "negative": true}
+{"id": "ng-unreal-water", "category": "negative", "query": "Как сделать шейдер воды в Unreal Engine 5?", "negative": true}
+{"id": "ng-faucet", "category": "negative", "query": "Как починить протечку смесителя на кухне?", "negative": true}
+{"id": "ng-canada-capital", "category": "negative", "query": "Какая столица Канады?", "negative": true}
+{"id": "ng-cat-cnn", "category": "negative", "query": "Как тренировать нейросеть для распознавания кошек?", "negative": true}

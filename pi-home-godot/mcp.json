@@ -1,0 +1,40 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "godot": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "gdmaster.mcp.policy_gateway"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\godot",
+      "env": {
+        "GDM_HOME": "F:\\Pets\\Projects\\local_tools\\3GR_Master/godot"
+      },
+      "exposure": "direct",
+      "timeout": 900,
+      "description": "Godot project tools (narrow on purpose): read/write GDScript, scene create/add/remove node, project settings, headless lint, run/play/stop, plus the Godot RAG. Paths are sandboxed to the active project."
+    },
+    "assets": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "threejs.mcp.assets_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 7200,
+      "description": "Local asset generation - the FIRST tier of ASSET-POLICY. Call one of these BEFORE downloading art or reaching for a cloud generator (ImageGen/VideoGen and any hosted API are not a route): text-to-image with z-image-turbo (:8687), background removal, image-to-3D (Pixal3D/TRELLIS.2 via ComfyUI :8188), whole-pack runs. Tools: asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status. Use it whenever a task needs a texture, sprite, background, key art or a 3D model - even when the user did not say 'generate'. One asset_generate_pack call per pack, never one call per asset. The 7200 s timeout covers a pack of several 3D models - a legitimately long silence, do not retry it. For Roblox: generated images are decals/UI, generated meshes are imported through Studio's Asset Manager."
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.0.0"
+      ],
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Structured step-by-step reasoning scratchpad - tool: sequentialthinking. Use it to plan a multi-step change, decompose a bug, or reason through an architecture decision where the order of steps matters and the plan must stay revisable mid-flight."
+    }
+  }
+}

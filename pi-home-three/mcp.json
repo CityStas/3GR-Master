@@ -1,0 +1,47 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "threejs-rag": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "threejs.mcp.rag_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Three.js r187 knowledge base - tools: threejs_rag_search, threejs_rag_status. Hybrid search (dense + BM25, RRF-fused) over the pinned r187 API reference, the r187 source tree with JSDoc, addon sources, cookbook, rules and anti-patterns, plus whatever Three.js project is indexed as source=project. Call threejs_rag_search BEFORE answering a Three.js API question or writing Three.js code: the answer is the pinned r187 text, not a model's memory of the library. If threejs_rag_status reports embedding_server.status other than ok, the search is lexical-only - say so instead of trusting the ranking."
+    },
+    "assets": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "threejs.mcp.assets_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 7200,
+      "description": "Local asset generation - the FIRST tier of ASSET-POLICY. Call one of these BEFORE downloading art or reaching for a cloud generator (ImageGen/VideoGen and any hosted API are not a route): text-to-image with z-image-turbo (:8687), background removal, image-to-3D (Pixal3D/TRELLIS.2 via ComfyUI :8188), whole-pack runs. Tools: asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status. Use it whenever a task needs a texture, sprite, background, key art or a 3D model - even when the user did not say 'generate'. One asset_generate_pack call per pack, never one call per asset. The 7200 s timeout covers a pack of several 3D models - a legitimately long silence, do not retry it. For Roblox: generated images are decals/UI, generated meshes are imported through Studio's Asset Manager."
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Live Chrome control and debugging over CDP - tools: navigate_page, take_snapshot, click, fill, evaluate_script, list_console_messages, list_network_requests, performance trace, screenshots. Call it when the task needs a real browser: verify a Three.js scene actually renders, reproduce a runtime error, read console output, measure LCP, or drive a page the user is not clicking for you. By default it launches its OWN Chrome with a dedicated profile under %USERPROFILE%/.cache/chrome-devtools-mcp and does not touch the user's browsing session; add --autoConnect (Chrome 144+) to attach to the running browser instead."
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.0.0"
+      ],
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Structured step-by-step reasoning scratchpad - tool: sequentialthinking. Use it to plan a multi-step change, decompose a bug, or reason through an architecture decision where the order of steps matters and the plan must stay revisable mid-flight."
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{"query": "HumanoidRigDescription LeftClavicleSize", "relevant": [{"id": "825a0906f07a02fedd9276c3f79ac98a9cc593a3"}], "note": "generated from engine_api:classes/HumanoidRigDescription.md"}
+{"query": "wallet-transactions Wallet tab information", "relevant": [{"id": "22fccfda788c1aea400cb295f3ba44722be1cdd4"}], "note": "generated from official_docs:production/monetization/wallet-transactions.md"}
+{"query": "PlayerDeviceTrustDecision Description", "relevant": [{"id": "40c3ffce5dc29a674c960d0c73d3aeacec4dddc1"}], "note": "generated from engine_api:enums/PlayerDeviceTrustDecision.md"}
+{"query": "overview", "relevant": [{"id": "1bd11ada50baf1de1aad24defe9f90acca9ebc5a"}], "note": "generated from engine_api:enums/VideoError.md"}
+{"query": "creator-store ProblemDetails", "relevant": [{"id": "8008280e95216c46b64ddb8c5d325399e05daf0a"}], "note": "generated from cloud_docs:reference/features/creator-store.md"}
+{"query": "Humanoid ApplyAvatarRulesAsync", "relevant": [{"id": "3ccf5a74c2a12d8c96181ac7abcae949de1aff15"}], "note": "generated from engine_api:classes/Humanoid.md"}
+{"query": "post-processing-effects Bloom", "relevant": [{"id": "d6a9ab413d19018ca1c8e469bce627f0ecac49df"}], "note": "generated from official_docs:environment/post-processing-effects.md"}
+{"query": "configs Refresh snapshots", "relevant": [{"id": "93116dcb843492873409ab00186e59cab41bb4be"}], "note": "generated from official_docs:production/configs.md"}
+{"query": "Players PlayerAdded", "relevant": [{"id": "15de4be7278cbf13ecb9c507db39d16dd05c0004"}], "note": "generated from engine_api:classes/Players.md"}
+{"query": "Sparkles SparkleColor", "relevant": [{"id": "268a7c983d22c55f6d6257e95abe2dc74c838016"}], "note": "generated from engine_api:classes/Sparkles.md"}
+{"query": "AvatarAccessoryRules WaistAccessoryOverride", "relevant": [{"id": "7cd283c453d4ab1b1724101a61917104602cb2e6"}], "note": "generated from engine_api:classes/AvatarAccessoryRules.md"}
+{"query": "type-coercion Time of day", "relevant": [{"id": "e279265c5352b7d46dc5150078baa740e8a9be91"}], "note": "generated from official_docs:luau/type-coercion.md"}
+{"query": "creating-a-gui Set up the GUI", "relevant": [{"id": "7f8244831011032aa83c9efbce46db00102609ea"}], "note": "generated from official_docs:education/battle-royale-series/creating-a-gui.md"}
+{"query": "analytics Text-valued metrics", "relevant": [{"id": "25224c0e66136705b5e39a7311653a11133dc36c"}], "note": "generated from official_docs:cloud/guides/analytics.md"}
+{"query": "v1 GET /v1/game-passes/{gamePassId}/icons", "relevant": [{"id": "1d5956bf87e7d5c95f500075438715beba24ca78"}], "note": "generated from official_docs:cloud/legacy/gameinternationalization/v1.md"}
+{"query": "template-files Template files", "relevant": [{"id": "66b6089b0b2474da9e6237f6e446f1076a01536e"}], "note": "generated from official_docs:art/characters/creating/template-files.md"}
+{"query": "improve MicroProfiler scopes", "relevant": [{"id": "dc5257fc5a8e9fcf9da9fd5a9b283595f3723ffd"}], "note": "generated from official_docs:performance-optimization/improve.md"}
+{"query": "KeyInterpolationMode Description", "relevant": [{"id": "c8fad0fb85f4fa762bc8174e50e4422151896b5b"}], "note": "generated from engine_api:enums/KeyInterpolationMode.md"}
+{"query": "use-parameters-and-events Use parameters and events to set up a trap", "relevant": [{"id": "b639c83e969388771dc4caaae6b79408e192ab6d"}], "note": "generated from official_docs:tutorials/fundamentals/coding-2/use-parameters-and-events.md"}
+{"query": "creators Marketplace licenses", "relevant": [{"id": "8919224341165fcf5920b9984129cd49c947ea8f"}], "note": "generated from official_docs:ip-licensing/creators.md"}
+{"query": "facs-poses-reference LeftBrowLowerer", "relevant": [{"id": "4127a8bf5c1dd90bb6b16c942cdff310a9c49bf3"}], "note": "generated from official_docs:avatar/dynamic-heads/facs-poses-reference.md"}
+{"query": "gameinternationalization Roblox.GameInternationalization.Api.AutomaticTranslationStatusTargetLanguage", "relevant": [{"id": "e8bf0f6cbe16a4d50bd2cf0fe116d4a58dee51c4"}], "note": "generated from cloud_docs:reference/domains/gameinternationalization.md"}
+{"query": "Property: AvatarBodyRules.LeftLegOverride", "relevant": [{"id": "ec1502b5bbe0431a4f6ba1c8549cacf563d2c8b9"}], "note": "generated from official_docs:reference/engine/classes/AvatarBodyRules.md"}
+{"query": "sculpting Sculpt the head", "relevant": [{"id": "570f368a506a5ea0108e5ba585cdb1bd9ed81750"}], "note": "generated from official_docs:art/characters/creating/sculpting.md"}
+{"query": "RemoteCommandService Description", "relevant": [{"id": "5ed9e0ca5359d740394c484918bdcd225b36e595"}], "note": "generated from engine_api:classes/RemoteCommandService.md"}
+{"query": "v1 PATCH /v1/groups/{groupId}/notification-preference", "relevant": [{"id": "470feba73c82446375e5fe3679612d79e0ab5ea9"}], "note": "generated from official_docs:cloud/legacy/groups/v1.md"}
+{"query": "nested-loops How nested loops run", "relevant": [{"id": "953ddf06e43bee14ec6cdf94d63cf293db52c3a7"}], "note": "generated from official_docs:tutorials/fundamentals/coding-4/nested-loops.md"}
+{"query": "device-trust Choose a policy", "relevant": [{"id": "d5879ac2dd5aec5d2d66f94e1973b53d52969287"}], "note": "generated from official_docs:scripting/security/device-trust.md"}
+{"query": "vector vector ceil", "relevant": [{"id": "2e2f7abd99928fff60398579b90496589b847c12"}], "note": "generated from engine_api:libraries/vector.md"}
+{"query": "ServerStorage Code Samples", "relevant": [{"id": "ce8f830c7fd382e6cebaf8fc1a3347524c2d5632"}], "note": "generated from engine_api:classes/ServerStorage.md"}
+{"query": "Humanoid WalkSpeed", "relevant": [{"id": "7727f9763796b692d32750998eab9e27759558b5"}], "note": "generated from engine_api:classes/Humanoid.md"}
+{"query": "experiments ExperimentStats", "relevant": [{"id": "9ecbcc8fb81b05637158ecdd9ebb83bd4b5e5d36"}], "note": "generated from cloud_docs:reference/features/experiments.md"}
+{"query": "MeshType Items", "relevant": [{"id": "c9dfd2cdc5bc2132f6b25320ed57125cd766072a"}], "note": "generated from engine_api:enums/MeshType.md"}
+{"query": "accountinformation POST /v1/email/verify", "relevant": [{"id": "ec86150e79130420432786dd284ec990f2bd21ef"}], "note": "generated from cloud_docs:reference/domains/accountinformation.md"}
+{"query": "advertising Manage a campaign", "relevant": [{"id": "89412333256cdf0cad9e5783162c5c720804467a"}], "note": "generated from official_docs:cloud/guides/advertising.md"}
+{"query": "MaterialService MudName", "relevant": [{"id": "d9d367806eed8a1e2f3436375a89933d9f541fd6"}], "note": "generated from engine_api:classes/MaterialService.md"}
+{"query": "planning-for-educational-settings Release to educators", "relevant": [{"id": "464e0156a5428f93205a32ae93710bd0777d4268"}], "note": "generated from official_docs:education/developer/planning-for-educational-settings.md"}
+{"query": "frustum Enable frustum streaming", "relevant": [{"id": "4ed7071c11728197b7ef83cc59f2f19f2c63de56"}], "note": "generated from official_docs:workspace/streaming/frustum.md"}
+{"query": "bindable Bindable events and callbacks", "relevant": [{"id": "25b63052a2dd55b748727cb4367632b482e1a488"}], "note": "generated from official_docs:scripting/events/bindable.md"}
+{"query": "functions Methods", "relevant": [{"id": "6b5365f7e229eca85be0a818da6d05908ea3e375"}], "note": "generated from official_docs:luau/functions.md"}
+{"query": "POST /cloud/v2/universes/{universe id}:translateText", "relevant": [{"id": "18094ed54ef036ace3b4cc30aae0aa4904ee6312"}], "note": "generated from cloud_docs:reference/features/generative-ai.md"}
+{"query": "HeapProfilerService ServerRequestDataAsync", "relevant": [{"id": "be6a115651fa3952f08607b483c80b02a3ca4c50"}], "note": "generated from engine_api:classes/HeapProfilerService.md"}
+{"query": "standout-games Why apply?", "relevant": [{"id": "f36d5ca90fd31686e0679d1f31bcf09a72794805"}], "note": "generated from official_docs:creator-programs/standout-games.md"}
+{"query": "RenderingCacheOptimizationMode Items", "relevant": [{"id": "e4fc2b58f969ff5c7bea0690d14e448e7d6b62d1"}], "note": "generated from engine_api:enums/RenderingCacheOptimizationMode.md"}
+{"query": "HopperBin Selected", "relevant": [{"id": "dc5120e01e188532fa19693d90280a0000c9b457"}], "note": "generated from engine_api:classes/HopperBin.md"}
+{"query": "techniques Instances sent remotely", "relevant": [{"id": "362ae84a7c6111b3ab83317a1a2083b2b92a6bd0"}], "note": "generated from official_docs:workspace/streaming/techniques.md"}
+{"query": "particle-emitters Flipbooks", "relevant": [{"id": "63b10aa7a4ec4ebeebb101abc2a50a951fb7ca0d"}], "note": "generated from official_docs:effects/particle-emitters.md"}
+{"query": "wallet FAQ", "relevant": [{"id": "ba46be7970fd505f9795ab7409fda71936e870f9"}], "note": "generated from official_docs:production/monetization/wallet.md"}
+{"query": "AdService UnregisterAdOpportunity", "relevant": [{"id": "a72b2a5faf14dda2c46c411cf2cc277fc39adc64"}], "note": "generated from engine_api:classes/AdService.md"}
+{"query": "groups Roblox.Groups.Api.GroupDetailResponse", "relevant": [{"id": "d1044e36f25ef950be0e5320a0f88f0265e45e6b"}], "note": "generated from cloud_docs:reference/domains/groups.md"}
+{"query": "play-sessions One place and version", "relevant": [{"id": "5bf3ed22a215bba16d982e2dbcd50ca288e16e3b"}], "note": "generated from official_docs:cloud/guides/play-sessions.md"}
+{"query": "places Places", "relevant": [{"id": "d4d92eda0f839b1611263dfb9327ffb3dac1d087"}], "note": "generated from cloud_docs:reference/features/places.md"}
+{"query": "DraggerCoordinateSpace Items", "relevant": [{"id": "9c738a2d4eae87eb34f5cb0d032317b6c55cf289"}], "note": "generated from engine_api:enums/DraggerCoordinateSpace.md"}
+{"query": "developer-awards Contact info", "relevant": [{"id": "f32224e40f1177a3fb08a62f5cd7ea98d5735c76"}], "note": "generated from official_docs:creator-programs/developer-awards.md"}
+{"query": "ads-manager Reporting views", "relevant": [{"id": "4d429e493649db2c848ff21da63a1444239d1551"}], "note": "generated from official_docs:production/promotion/ads-manager.md"}
+{"query": "UserInputService TouchSwipe", "relevant": [{"id": "74bf8cc59126bbceb6e7eda7ed2306c17a31de05"}], "note": "generated from engine_api:classes/UserInputService.md"}
+{"query": "explorer Drag select", "relevant": [{"id": "3e9c9632f96f9b01f5c33431245a9c2d5a93cb97"}], "note": "generated from official_docs:studio/explorer.md"}
+{"query": "Property: AnimationPlayer.AnimationContent", "relevant": [{"id": "a54849989d9f08e9e4bc53c486522f4fcef90e58"}], "note": "generated from official_docs:reference/engine/classes/AnimationPlayer.md"}
+{"query": "POST /cloud/v2/universes/{universe id}/data-stores/{data store id}/entries/{entry id}:increment", "relevant": [{"id": "bc824cc4c1eb45368d8f1e123c34523252b44cd2"}], "note": "generated from official_docs:reference/cloud/cloud.docs.md"}
+{"query": "GET /cloud/v2/universes/{universe id}/places/{place id}/instances/{instance id}:listChildren", "relevant": [{"id": "b0fe565711078320f406e8ba74fe563319b1f942"}], "note": "generated from official_docs:reference/cloud/cloud.docs.md"}
+{"query": "numbers Number classifications", "relevant": [{"id": "0884cd723ac95976344288360fbbe262de847a89"}], "note": "generated from official_docs:luau/numbers.md"}
+{"query": "plant-reference-project Entry points", "relevant": [{"id": "324c4da396068af639b6acb3c5c4c3ce783b5845"}], "note": "generated from official_docs:resources/plant-reference-project.md"}
+{"query": "MarketplaceService PromptBundlePurchaseFinished", "relevant": [{"id": "8f6409543bc4e00b06d3baea163420303ec7d4d0"}], "note": "generated from engine_api:classes/MarketplaceService.md"}
+{"query": "table table remove", "relevant": [{"id": "a44cff1919fdf2cdeb2f33a645a2d3a03573aded"}], "note": "generated from engine_api:libraries/table.md"}
+{"query": "commerce Endpoint index", "relevant": [{"id": "2dab1279d46d56a9c41c6a8bf149b7291bd13ebc"}], "note": "generated from cloud_docs:reference/features/commerce.md"}
+{"query": "creator-store PreviewAssetsModel", "relevant": [{"id": "8bf59928e5de978b967c0f594361cf8baac2d397"}], "note": "generated from cloud_docs:reference/features/creator-store.md"}
+{"query": "monetization Plugins and Models", "relevant": [{"id": "91dccf2ab6146a70d23960394ce9e805fb2166a5"}], "note": "generated from official_docs:production/monetization.md"}
+{"query": "Font Font fromEnum", "relevant": [{"id": "fa5aa9643017466434d9c82e2f5bebcde0b758a9"}], "note": "generated from engine_api:datatypes/Font.md"}
+{"query": "planning-for-educational-settings Identify user needs", "relevant": [{"id": "7bb97d9c99ce9bad9205978e164d12702464e716"}], "note": "generated from official_docs:education/developer/planning-for-educational-settings.md"}
+{"query": "Camera Interpolate", "relevant": [{"id": "a402091371d94ca52264ef8f63b16c112d708a34"}], "note": "generated from engine_api:classes/Camera.md"}
+{"query": "remove-extra-bones Remove extra bones", "relevant": [{"id": "7e62c995197ba605ee8f6d69817304477c0b769e"}], "note": "generated from official_docs:art/characters/creating/remove-extra-bones.md"}
+{"query": "v1 GET /v1/supported-languages/games/{gameId}", "relevant": [{"id": "ca9f53d1f8d18c96122e8c05f688b713d2f93915"}], "note": "generated from official_docs:cloud/legacy/gameinternationalization/v1.md"}
+{"query": "art Showcases", "relevant": [{"id": "b2cd3d5061fe0e8b1cc5290204ed6214f9bc6588"}], "note": "generated from official_docs:art.md"}
+{"query": "commerce-products Modify catalog items", "relevant": [{"id": "3f301fc3f6e4b3fc82f60fc368bbf7f8eb95f7b6"}], "note": "generated from official_docs:production/monetization/commerce-products.md"}
+{"query": "CFrame CFrame Position", "relevant": [{"id": "4fc2902c28e7adab3c3faebb7ee49076782f26e2"}], "note": "generated from engine_api:datatypes/CFrame.md"}
+{"query": "Vector3.Vector3 Floor", "relevant": [{"id": "d655fcefd869fb7d0924fe22be962dcb3eb6c7ec"}], "note": "generated from engine_api:datatypes/Vector3.md"}
+{"query": "rig-a-humanoid-model Rig a humanoid model", "relevant": [{"id": "562e71dc43bd8648fac53e07a1506daef654b8a6"}], "note": "generated from official_docs:art/modeling/rig-a-humanoid-model.md"}
+{"query": "engagement-rewards Get the package", "relevant": [{"id": "b340df1f2065e9271f40956769bedd8c12799e32"}], "note": "generated from official_docs:resources/feature-packages/engagement-rewards.md"}
+{"query": "strings Combine strings", "relevant": [{"id": "177f21d8ee0e82a0bee18e6105d28cbbec57002b"}], "note": "generated from official_docs:luau/strings.md"}
+{"query": "2026-07-20 Fixes", "relevant": [{"id": "4dbef87804ff9e0f2e5f1c7e76d5b47b3bc5c36f"}], "note": "generated from official_docs:updates/2026-07-20.md"}
+{"query": "build Describe your game", "relevant": [{"id": "5c64b095c914c71794cb67781fe4ddea772a5ccf"}], "note": "generated from official_docs:ai/build.md"}
+{"query": "functions-and-events Objectives and prerequisites", "relevant": [{"id": "b5c5ec3c06c7d2beb88f679a7a9af0ab7f0680fc"}], "note": "generated from official_docs:tutorials/fundamentals/coding-2/functions-and-events.md"}
+{"query": "AssetService CreateEditableImageAsync", "relevant": [{"id": "018b44ee7010be5f48bba01a35e98126aeb821a4"}], "note": "generated from engine_api:classes/AssetService.md"}
+{"query": "layered-clothing Skin", "relevant": [{"id": "3cf0678e92c674b3063dbcd059deecdbb0fb8cc5"}], "note": "generated from official_docs:resources/beyond-the-dark/layered-clothing.md"}
+{"query": "GuiService IsModalDialog", "relevant": [{"id": "af899869d29e30376de8403816727e2c1f10870b"}], "note": "generated from engine_api:classes/GuiService.md"}
+{"query": "accountsettings Roblox.AccountSettings.Api.Models.AccountsSettingsMetadataModel", "relevant": [{"id": "ad3b5cd854b8a571351d297e6a16ff3392edc134"}], "note": "generated from cloud_docs:reference/domains/accountsettings.md"}
+{"query": "ModelStreamingMode Description", "relevant": [{"id": "66bc855207768d56ac0969f77667bab0479126a5"}], "note": "generated from engine_api:enums/ModelStreamingMode.md"}
+{"query": "use-particles-for-explosions Color and transparency", "relevant": [{"id": "1889ae6212c3c311d4004f9e657adca71e3d0aa3"}], "note": "generated from official_docs:tutorials/use-case-tutorials/vfx/use-particles-for-explosions.md"}
+{"query": "v1 POST /v1/topic/get-topics", "relevant": [{"id": "6c6af2b60b3a2e820a85b32269ef3621e9137ebe"}], "note": "generated from official_docs:cloud/legacy/catalog/v1.md"}
+{"query": "deeplinks Requirements and guidelines", "relevant": [{"id": "b20a6261527821d1b01e3d1941954113b0735de6"}], "note": "generated from official_docs:production/promotion/deeplinks.md"}
+{"query": "Attachment WorldSecondaryAxis", "relevant": [{"id": "1c66a42dce755a6a38129f4b5a32b8033474ba6a"}], "note": "generated from engine_api:classes/Attachment.md"}
+{"query": "Stats GetTotalMemoryUsageMb", "relevant": [{"id": "e3599d5ab223a408d08e118178086b05df5a2514"}], "note": "generated from engine_api:classes/Stats.md"}
+{"query": "roblox-developer-3 Guided work - Create the world", "relevant": [{"id": "8b20c7c2b8a0c132f629a2bba3b5911a21ead5f0"}], "note": "generated from official_docs:education/lesson-plans/roblox-developer/roblox-developer-3.md"}
+{"query": "trails Create trails", "relevant": [{"id": "b3e5f9a4a4bae62d62383b10741ad034d115ceba"}], "note": "generated from official_docs:effects/trails.md"}
+{"query": "HumanoidRigDescription RightHipSize", "relevant": [{"id": "ad817b814f3d95a823b5b5fb4fed470d748c49c0"}], "note": "generated from engine_api:classes/HumanoidRigDescription.md"}
+{"query": "align-tool Relative To", "relevant": [{"id": "5be749501f306d65da236d9288aa504e9db355a8"}], "note": "generated from official_docs:studio/align-tool.md"}
+{"query": "TestRunResult Failed", "relevant": [{"id": "df3a3e7ca0347358c90ccd80c72146bbdebaeaae"}], "note": "generated from engine_api:classes/TestRunResult.md"}
+{"query": "itemconfiguration GET /v1/creations/get-assets", "relevant": [{"id": "55c514b1e4b10b1b9b7d1bfc6b674bc399ed5c6f"}], "note": "generated from cloud_docs:reference/domains/itemconfiguration.md"}
+{"query": "1-intro-to-roblox Software", "relevant": [{"id": "ca927dddf1f824a32da77f38cee395f23fabb8d3"}], "note": "generated from official_docs:education/educator-onboarding/1-intro-to-roblox.md"}
+{"query": "v2 Roblox.Api.Notifications.Models.NotificationUser", "relevant": [{"id": "b746f39aa614f9971fe60bc48179ff96a95f703f"}], "note": "generated from official_docs:cloud/legacy/notifications/v2.md"}
+{"query": "v1 Roblox.LocalizationTables.Api.Entry", "relevant": [{"id": "4c1bc4cbd0703631afa8f30145c91d5860d19a5d"}], "note": "generated from official_docs:cloud/legacy/localizationtables/v1.md"}
+{"query": "Animator Description", "relevant": [{"id": "1e282a1c052248408a4c9ad7b43357d7305f6d98"}], "note": "generated from engine_api:classes/Animator.md"}
+{"query": "HttpService Description", "relevant": [{"id": "44ee331d45405c40d3377f9c027d42c5b52d6603"}], "note": "generated from engine_api:classes/HttpService.md"}
+{"query": "RenderSettings RenderCSGTrianglesDebug", "relevant": [{"id": "392d74f82919ea01d7bd37c331fccb806efbea59"}], "note": "generated from engine_api:classes/RenderSettings.md"}
+{"query": "AudioReverb DryLevel", "relevant": [{"id": "6e066c257e44f5f7c1dd0e69fa433545a9340c52"}], "note": "generated from engine_api:classes/AudioReverb.md"}
+{"query": "PolicyService Description", "relevant": [{"id": "3518282557c0019240fd3b6891fcfc945103f4ca"}], "note": "generated from engine_api:classes/PolicyService.md"}
+{"query": "matchmaking GET /matchmaking-api/v1/matchmaking/universe/{universeId}/feature-flags", "relevant": [{"id": "a33acb1eb28ec596546dbd99ba00a73b83cdc3e8"}], "note": "generated from cloud_docs:reference/features/matchmaking.md"}
+{"query": "WrapTarget DebugMode", "relevant": [{"id": "d7e621a62bce2254712b7d424ed569f041249fb6"}], "note": "generated from engine_api:classes/WrapTarget.md"}
+{"query": "developer-products Personalize your in-game store", "relevant": [{"id": "6e7ac8ad6783170729559c3aede72748e9496935"}], "note": "generated from official_docs:production/monetization/developer-products.md"}
+{"query": "IXPLoadingStatus Items", "relevant": [{"id": "7809fb691e37164d4991d7fe6eda912683b5919d"}], "note": "generated from engine_api:enums/IXPLoadingStatus.md"}
+{"query": "twostepverification POST /v1/users/{userId}/challenges/sms/verify", "relevant": [{"id": "07f4410d5dff6970eb7f9e83faf3425f9eebac8c"}], "note": "generated from cloud_docs:reference/domains/twostepverification.md"}
+{"query": "HumanoidRigDescription ChestTposeAdjustment", "relevant": [{"id": "57f0a1aeb58e43d3f4e31135cf531378b327ee1a"}], "note": "generated from engine_api:classes/HumanoidRigDescription.md"}
+{"query": "selfie-mode Selfie Mode", "relevant": [{"id": "88e182b02c0f61760a88ed3dbd46968009adad67"}], "note": "generated from official_docs:resources/modules/selfie-mode.md"}
+{"query": "api Creator Store API", "relevant": [{"id": "a341cd62f91be80ba3279c236251bf3d7dd5c600"}], "note": "generated from official_docs:projects/assets/api.md"}
+{"query": "matchmaking POST /matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}/signals", "relevant": [{"id": "3f3bcfde2060e43e1ec414cb7012c46d76fc0ecf"}], "note": "generated from cloud_docs:reference/features/matchmaking.md"}
+{"query": "analytics GetBenchmarkScorecardResponse", "relevant": [{"id": "aeae04c8cf53a2dc5a84cfc9fb4a37953923c1d3"}], "note": "generated from cloud_docs:reference/features/analytics.md"}
+{"query": "develop Roblox.Develop.Api.UpdatePluginRequest", "relevant": [{"id": "2294c9f2f1ec04ef5a7f098250e5356bde249e8b"}], "note": "generated from cloud_docs:reference/domains/develop.md"}
+{"query": "PluginConnectionService Connected", "relevant": [{"id": "1aae5590863f1d66376f1ac83080c2dfac4e3c30"}], "note": "generated from engine_api:classes/PluginConnectionService.md"}
+{"query": "intro-to-digital-safety Intro to digital safety", "relevant": [{"id": "b3bd9a08434e29e3522a6e0c6efb1c3c667844cc"}], "note": "generated from official_docs:education/resources/intro-to-digital-safety.md"}
+{"query": "catalog POST /v1/catalog/items/details/complete", "relevant": [{"id": "058edb01720d8005af73fdc41af01ae55618ed99"}], "note": "generated from cloud_docs:reference/domains/catalog.md"}
+{"query": "prompt-engineering Building - Replace greyboxes with assets", "relevant": [{"id": "f3e57b8247df72a5ad7b1211f6ec7b46e282eafb"}], "note": "generated from official_docs:assistant/prompt-engineering.md"}
+{"query": "3D-drag-detectors Custom constraint function", "relevant": [{"id": "b7628be39bcc64f3879a0c548de367c25a7e4e75"}], "note": "generated from official_docs:ui/3D-drag-detectors.md"}
+{"query": "auth POST /v1/identity-verification/login", "relevant": [{"id": "7d506b5d574ad5bf645d6a5cff60b8528c54e785"}], "note": "generated from cloud_docs:reference/domains/auth.md"}
+{"query": "DragDetector DragStyle", "relevant": [{"id": "367aadca4415b3b873a0bea02ba34b152a9e24d3"}], "note": "generated from engine_api:classes/DragDetector.md"}
+{"query": "2-playing-on-roblox Create your account", "relevant": [{"id": "8f73fa177a46d1041bab4d9cb9b5d69e52da2aa7"}], "note": "generated from official_docs:education/educator-onboarding/2-playing-on-roblox.md"}
+{"query": "TerrainDetail MetalnessMapContent", "relevant": [{"id": "427a08ae96b81bd39d55e65880c6aa882acf7934"}], "note": "generated from engine_api:classes/TerrainDetail.md"}
+{"query": "BodyAngularVelocity AngularVelocity", "relevant": [{"id": "d859bc53d39f43a0f805ba0b67b8d5f129edd184"}], "note": "generated from engine_api:classes/BodyAngularVelocity.md"}
+{"query": "places GET /legacy-develop/v1/places/{placeId}/teamcreate/active session/members", "relevant": [{"id": "49728cea61d9a472b27b5d897713d62a578413ab"}], "note": "generated from cloud_docs:reference/features/places.md"}
+{"query": "strings Convert strings", "relevant": [{"id": "67865a64a87183a4da49de94c3b4fc6f046bf089"}], "note": "generated from official_docs:luau/strings.md"}
+{"query": "AvatarClothingRules ShortsAccessoryOverride", "relevant": [{"id": "84be539e43dc39f16310ce35c7c3316a8ac3c220"}], "note": "generated from engine_api:classes/AvatarClothingRules.md"}
+{"query": "v2 Roblox.AdConfiguration.Api.GetSponsoredGamesResponse", "relevant": [{"id": "e04b09ab5af5e140f7a6f0ff44598f51adf3a193"}], "note": "generated from official_docs:cloud/legacy/adconfiguration/v2.md"}
+{"query": "create-hud-meters Set edge padding", "relevant": [{"id": "1f479973282726821db11994c30376d9c0537972"}], "note": "generated from official_docs:tutorials/use-case-tutorials/ui/create-hud-meters.md"}
+{"query": "observability Access Observability", "relevant": [{"id": "2cf5a30654016b387a61626a0b748b1c51aabe24"}], "note": "generated from official_docs:production/analytics/observability.md"}
+{"query": "WrapLayer ReferenceMeshContent", "relevant": [{"id": "9550bec9b8fb00e3b40a3d2ce9b6efaf19317551"}], "note": "generated from engine_api:classes/WrapLayer.md"}
+{"query": "badges Roblox.Web.WebAPI.Models.ApiArrayResponse Roblox.GameInternationalization.Api.NameDescription", "relevant": [{"id": "f87d4f9c398685987ea81670974529b7897545ef"}], "note": "generated from cloud_docs:reference/features/badges.md"}
+{"query": "scene-analysis Enable Scene Analysis", "relevant": [{"id": "3685bcdbcf2d0a839ca2344088728744a413c8a3"}], "note": "generated from official_docs:performance-optimization/scene-analysis.md"}
+{"query": "v2 POST /v2/username", "relevant": [{"id": "6f55a62c4c234306928163c82552956bd24b1d77"}], "note": "generated from official_docs:cloud/legacy/auth/v2.md"}
+{"query": "Sky SunTextureContent", "relevant": [{"id": "57cf15fcdbb744ec897ea0d96b16d0afb9d75332"}], "note": "generated from engine_api:classes/Sky.md"}
+{"query": "Studio.Property Studio.Show Plugin GUI Service in Explorer", "relevant": [{"id": "b5ea6dd5fe341520835c65f77fad49d4d1251302"}], "note": "generated from engine_api:classes/Studio.md"}
+{"query": "group:read", "relevant": [{"id": "6535817aeece7e2b47b41f2d4774875d6ed8cabc"}], "note": "generated from official_docs:cloud/reference/scopes.md"}
+{"query": "Humanoid Ragdoll", "relevant": [{"id": "f65b2dabe51d40ee95128c8c46f5fd0c34e3706d"}], "note": "generated from engine_api:classes/Humanoid.md"}
+{"query": "assets AssetVersion", "relevant": [{"id": "65db9f163972626a0ca94a3dfe6053688c600e43"}], "note": "generated from cloud_docs:reference/features/assets.md"}
+{"query": "Studio.Property Studio.Main Volume", "relevant": [{"id": "9251d8eeea540fa11cc6507f3f71b715f7992f10"}], "note": "generated from engine_api:classes/Studio.md"}
+{"query": "Vector2int16 Vector2int16 new", "relevant": [{"id": "73458ccffaa6bf63821a9f3c4443469f8ff81ee5"}], "note": "generated from engine_api:datatypes/Vector2int16.md"}
+{"query": "adaptive-design Core principles", "relevant": [{"id": "9db740990ed226143fadfa481013e725200a8be9"}], "note": "generated from official_docs:production/publishing/adaptive-design.md"}
+{"query": "types Timestamp", "relevant": [{"id": "b019c571b35379386675f191982335f27ee9d42c"}], "note": "generated from official_docs:cloud/reference/types.md"}
+{"query": "inventory GET /v1/users/{userId}/places/inventory", "relevant": [{"id": "0469e02c4096115119048801f6e8d203278b31af"}], "note": "generated from cloud_docs:reference/domains/inventory.md"}
+{"query": "mobile Haptic feedback", "relevant": [{"id": "f344af6c967abf161d471a212f2d4e1e6211130d"}], "note": "generated from official_docs:input/mobile.md"}
+{"query": "game-passes Authentication", "relevant": [{"id": "da89f3afc638190745142f6f5e801dfec9ce3e13"}], "note": "generated from cloud_docs:reference/features/game-passes.md"}
+{"query": "ending-matches Use anonymous functions", "relevant": [{"id": "e9f65feb84a6d0fb6f8da190a5fe190f626feb73"}], "note": "generated from official_docs:education/battle-royale-series/ending-matches.md"}
+{"query": "HumanoidRigDescription RightToeBaseRangeMax", "relevant": [{"id": "4b634adecbf962d67676d309b7b2151cd2ae5578"}], "note": "generated from engine_api:classes/HumanoidRigDescription.md"}
+{"query": "Terrain FillWedge", "relevant": [{"id": "bebb7ebe85bc75f59f470246c4bcfca2c1216280"}], "note": "generated from engine_api:classes/Terrain.md"}
+{"query": "AnimationPlayer IsPlaying", "relevant": [{"id": "51024389ca475cf9e3761cd5b2a6390f83942df6"}], "note": "generated from engine_api:classes/AnimationPlayer.md"}
+{"query": "DateTime.DateTime ToIsoDate", "relevant": [{"id": "a2ca4d95551280c2ac4174f7a74768b571add6e8"}], "note": "generated from engine_api:datatypes/DateTime.md"}
+{"query": "accountsettings Roblox.AccountSettings.Api.UpdateEmailRequest", "relevant": [{"id": "3b8aeb3b08c1f901699669e8daaac881c64ebff9"}], "note": "generated from cloud_docs:reference/domains/accountsettings.md"}
+{"query": "ads POST /v1/ads-tracking/click", "relevant": [{"id": "10dc2605c73432b1bb96d21e8aa8bca648dbb3a6"}], "note": "generated from cloud_docs:reference/domains/ads.md"}
+{"query": "CurrencyType Description", "relevant": [{"id": "2f8d7c9171e0222692a0fb5d2805cac719a29b52"}], "note": "generated from engine_api:enums/CurrencyType.md"}
+{"query": "StudioDeviceSimulatorService SetOrientationAsync", "relevant": [{"id": "67bc3311000ee601718e2b80631bc29359640ba7"}], "note": "generated from engine_api:classes/StudioDeviceSimulatorService.md"}
+{"query": "NumberValue Value", "relevant": [{"id": "7d01443654b5b733fb3249bae3b0735454ea5cc2"}], "note": "generated from engine_api:classes/NumberValue.md"}
+{"query": "accounts PaymentProfile", "relevant": [{"id": "e105a644f5fa49a299364c3574cf2f67a6752630"}], "note": "generated from cloud_docs:reference/features/accounts.md"}
+{"query": "TextButton TextWrap", "relevant": [{"id": "189b76af788371ea424e948bdb6f76b939fc678e"}], "note": "generated from engine_api:classes/TextButton.md"}
+{"query": "DefaultScriptSyncFileType Items", "relevant": [{"id": "225467751c9c3a18a46f37f26f239ff4bea497d4"}], "note": "generated from engine_api:enums/DefaultScriptSyncFileType.md"}
+{"query": "best-practices Shard hot keys", "relevant": [{"id": "9e126309e68254af77bdf9b217ade46254f7a595"}], "note": "generated from official_docs:cloud-services/data-stores/best-practices.md"}
+{"query": "TextButton TextScaled", "relevant": [{"id": "1ab27f501f831812db6f7593dd830ff6424f6932"}], "note": "generated from engine_api:classes/TextButton.md"}
+{"query": "locations Example project structure", "relevant": [{"id": "e794acde5d7cb5a65fa6d9d84ce3991cfcbd408c"}], "note": "generated from official_docs:scripting/locations.md"}
+{"query": "UIPageLayout JumpTo", "relevant": [{"id": "603f0ab8441e28cf079e706e3ca3953dc5f775aa"}], "note": "generated from engine_api:classes/UIPageLayout.md"}
+{"query": "AvatarSettingsJumpMode Items", "relevant": [{"id": "165d3ab9de0a0169f15e4e9a69acad5a8e0b5ea3"}], "note": "generated from engine_api:enums/AvatarSettingsJumpMode.md"}
+{"query": "DevTouchCameraMovementMode Items", "relevant": [{"id": "9a4beea2f85cf90bcdd4c0659a15fe637d9e4cde"}], "note": "generated from engine_api:enums/DevTouchCameraMovementMode.md"}
+{"query": "Instance GetDebugId", "relevant": [{"id": "c75c17bbb11ba3d83810eb3d31560ba7f8935e20"}], "note": "generated from engine_api:classes/Instance.md"}
+{"query": "SalesTypeFilter Items", "relevant": [{"id": "ca514317dc1a99e46181a53b3684f73a25ff1462"}], "note": "generated from engine_api:enums/SalesTypeFilter.md"}
+{"query": "locale GET /v1/locales/user-localization-locus-supported-locales", "relevant": [{"id": "8179eb5b7c9bdf6963755426ecb24f0a6f2f5879"}], "note": "generated from cloud_docs:reference/domains/locale.md"}
+{"query": "TestFailure GetExpected", "relevant": [{"id": "dd9c22db2f52ccf0f93bb82590c09bf73f8a8266"}], "note": "generated from engine_api:classes/TestFailure.md"}
+{"query": "blender Fill", "relevant": [{"id": "8f32320eb9b92a22ea85524f90ea0f43e82faa61"}], "note": "generated from official_docs:art/blender.md"}
+{"query": "server-authority Server controls world-changing systems", "relevant": [{"id": "037b321b25c2cdc79c48c1b0e92b600742b0ca68"}], "note": "generated from official_docs:resources/boneheads/server-authority.md"}
+{"query": "leaderboards Hide the leaderboard", "relevant": [{"id": "66e1fc96dfdaa30fb956324a06bac8841a2ff140"}], "note": "generated from official_docs:players/leaderboards.md"}
+{"query": "groups Roblox.Groups.Api.GroupPolicyRequest", "relevant": [{"id": "7b6ee15e63352e7a06e8ce91c01169f68885f537"}], "note": "generated from cloud_docs:reference/features/groups.md"}
+{"query": "from-existing Setup model", "relevant": [{"id": "05aa08117342d4a5ad679acdcfa4d1b96e999fe5"}], "note": "generated from official_docs:art/accessories/from-existing.md"}
+{"query": "RopeConstraint WinchTarget", "relevant": [{"id": "80cbdd3b9ded9a2c7a6a597d9021ecf091a5d0e7"}], "note": "generated from engine_api:classes/RopeConstraint.md"}
+{"query": "RsvpStatus Description", "relevant": [{"id": "25f3818c4bbbbdbadd7c8a2a0242394daa3a0228"}], "note": "generated from engine_api:enums/RsvpStatus.md"}
+{"query": "getting-started-for-developers-education Resources and opportunities", "relevant": [{"id": "907f879616de8c4ce8526719034516eaf311f0fc"}], "note": "generated from official_docs:education/resources/getting-started-for-developers-education.md"}
+{"query": "customize-and-share Modify the Engine", "relevant": [{"id": "1e190d4725e144887df5b60a45a5956a0db530fd"}], "note": "generated from official_docs:education/build-it-play-it-galactic-speedway/customize-and-share.md"}
+{"query": "instance Obtain the universe and place ID", "relevant": [{"id": "19f8eeb912a6b44336b1269dabc50f164628b093"}], "note": "generated from official_docs:cloud/guides/instance.md"}
+{"query": "test-the-speeder Test the speeder", "relevant": [{"id": "9eb925d7a4a235d55b05187395d64826407eee86"}], "note": "generated from official_docs:education/build-it-play-it-galactic-speedway/test-the-speeder.md"}
+{"query": "SensorMode Description", "relevant": [{"id": "bebbfe81e565c7aea0b8735b8c49d9479a5c26f6"}], "note": "generated from engine_api:enums/SensorMode.md"}
+{"query": "monetize Turn your creativity into income on Roblox", "relevant": [{"id": "33c9d1c512490c2bd5db34e0406288757c2b6783"}], "note": "generated from official_docs:monetize.md"}
+{"query": "SandboxedInstanceMode Items", "relevant": [{"id": "1608224e98841ff9f1e8fb457a9d01e77e682260"}], "note": "generated from engine_api:enums/SandboxedInstanceMode.md"}
+{"query": "analytics BenchmarkTypeData", "relevant": [{"id": "c87f59635ddd544dbf03fc92429028827334c95e"}], "note": "generated from cloud_docs:reference/features/analytics.md"}
+{"query": "intro-to-for-loops Troubleshooting tips", "relevant": [{"id": "a93f441966df2d58c34b8fd6d06320079e3f3f8b"}], "note": "generated from official_docs:tutorials/fundamentals/coding-4/intro-to-for-loops.md"}
+{"query": "unreal Scripting", "relevant": [{"id": "b83424ceae04947a5967ff67ddceb74b2eb3b693"}], "note": "generated from official_docs:unreal.md"}
+{"query": "core-scripts Initial setup", "relevant": [{"id": "38b2b503bea63fbf3092c3fa1df7f9bac2b8413c"}], "note": "generated from official_docs:resources/battle-royale/core-scripts.md"}
+{"query": "DebuggerExceptionBreakMode Description", "relevant": [{"id": "98b4b338cfa81aa4e29d8ee5086f2f3f6ae1b245"}], "note": "generated from engine_api:enums/DebuggerExceptionBreakMode.md"}
+{"query": "Player MembershipType", "relevant": [{"id": "19fe71a169969ab9b143c244300a903784a652ce"}], "note": "generated from engine_api:classes/Player.md"}
+{"query": "AudioEmitter GetAudibilityFor", "relevant": [{"id": "d22727739386038b6fd30945cbd175aaafc126b9"}], "note": "generated from engine_api:classes/AudioEmitter.md"}
+{"query": "fitting-maps Fitting map values", "relevant": [{"id": "9661396ada278a7e4d0812cd14a55c7d00869f5c"}], "note": "generated from official_docs:avatar/layered-accessories/fitting-maps.md"}
+{"query": "being-a-digital-citizen Digital citizenship", "relevant": [{"id": "9d989e3df754a8028fef6cf90f9d40365df2a058"}], "note": "generated from official_docs:education/lesson-plans/digital-citizenship/being-a-digital-citizen.md"}
+{"query": "accounts CreatorAccountInfo", "relevant": [{"id": "36e88a68b24e8008c192abb0f7ed5a627204e998"}], "note": "generated from cloud_docs:reference/features/accounts.md"}
+{"query": "v1 GET /v1/game-localization-roles/roles/{role}/current-user", "relevant": [{"id": "089c3592be71cd1446f73a20cb9d2a9526c2d336"}], "note": "generated from official_docs:cloud/legacy/translationroles/v1.md"}
+{"query": "faq Frequently asked questions", "relevant": [{"id": "225e5d61f3cf403ad3d139eb19dbf61f339c49ff"}], "note": "generated from official_docs:ip-licensing/faq.md"}
+{"query": "analytics DashboardTableTab", "relevant": [{"id": "fd2f1063411a9f48fb3b2f1540cb2e551e1686d6"}], "note": "generated from cloud_docs:reference/features/analytics.md"}
+{"query": "modeling-best-practices Modeling best practices", "relevant": [{"id": "fcabe2a33b5d419a8cecba8891242dc672a9ee4b"}], "note": "generated from official_docs:art/characters/creating/modeling-best-practices.md"}
+{"query": "Plane Description", "relevant": [{"id": "4980fda1fe668b9b1ccceca882f2aad478094875"}], "note": "generated from engine_api:classes/Plane.md"}
+{"query": "creator-rewards Access reward data", "relevant": [{"id": "e327e0619c23dfccdefc8e2d8128e4b41c2adb90"}], "note": "generated from official_docs:creator-rewards.md"}
+{"query": "TextBox.Property TextBox.TextColor *(hidden)*", "relevant": [{"id": "e196ddae89b24d689905fa6befd81777dadd0f01"}], "note": "generated from engine_api:classes/TextBox.md"}
+{"query": "games Roblox.Games.Api.Models.Response.RefundPolicy", "relevant": [{"id": "94d381ce97139a7b7c5c5f6daa89460818ec5c38"}], "note": "generated from cloud_docs:reference/domains/games.md"}
+{"query": "07 DATA PERSISTENCE CLOUD UpdateAsync pattern", "relevant": [{"id": "54f52ee3bda322761d23716d30a53f3ab2bf2975"}], "note": "generated from curated_kb:07_DATA_PERSISTENCE_CLOUD.md"}
+{"query": "type-checking Inference modes", "relevant": [{"id": "efe3b8916ecfcf6abe677ee9d2d50f1ce989bfd6"}], "note": "generated from official_docs:luau/type-checking.md"}
+{"query": "BasePart.Property BasePart.BottomSurfaceInput *(hidden)*", "relevant": [{"id": "4012e86bf296357763e99afa71c701f4f933a644"}], "note": "generated from engine_api:classes/BasePart.md"}
+{"query": "specifications Face accessories", "relevant": [{"id": "5c0798ca131288d0ad55e0768652ba4daf4988f2"}], "note": "generated from official_docs:avatar/layered-accessories/specifications.md"}
+{"query": "AvatarAccessoryRules BackAccessoryOverride", "relevant": [{"id": "08e8dc0f2b5e0162b3c6c4908b993bede06d7c2c"}], "note": "generated from engine_api:classes/AvatarAccessoryRules.md"}
+{"query": "TrackerType Items", "relevant": [{"id": "b9f06884c8dad5c46111098761f0a5661f30999b"}], "note": "generated from engine_api:enums/TrackerType.md"}
+{"query": "vector-force Relativity", "relevant": [{"id": "c064685f9126366a844b0cc16718c7fc314eaa31"}], "note": "generated from official_docs:physics/constraints/vector-force.md"}
+{"query": "SkateboardPlatform Controller", "relevant": [{"id": "c11ff5aec037e063afcd7254efa11373c759ef68"}], "note": "generated from engine_api:classes/SkateboardPlatform.md"}
+{"query": "auth GET /v2/revert/account", "relevant": [{"id": "692262f105f8ccd26b1e89d40b200fa97f2f56c9"}], "note": "generated from cloud_docs:reference/domains/auth.md"}
+{"query": "create-leaderboard Display data in the custom leaderboard UI", "relevant": [{"id": "12852128a539f7cc653c7053c334963aa0a1ce7c"}], "note": "generated from official_docs:tutorials/use-case-tutorials/data-storage/create-leaderboard.md"}
+{"query": "v1 PATCH /v1/users/{userId}/display-names", "relevant": [{"id": "8171d0c7c39c2c4eca955d620ec331394ca1950a"}], "note": "generated from official_docs:cloud/legacy/users/v1.md"}
+{"query": "creator-hub Manage games, avatar items, and assets", "relevant": [{"id": "5a7d722db222e097cb17b7b8da19e3d7825b4814"}], "note": "generated from official_docs:creator-hub.md"}
+{"query": "avatar Roblox.Web.Responses.Avatar.ScaleModel", "relevant": [{"id": "4f8b7cabbab3eb0cf4dac47c33839233e96bdf5c"}], "note": "generated from cloud_docs:reference/domains/avatar.md"}
+{"query": "testing-modes Toggle client/server", "relevant": [{"id": "bdcc627faa1bf16d6407aa3398c2c5617cbea12c"}], "note": "generated from official_docs:studio/testing-modes.md"}
+{"query": "beams Beams", "relevant": [{"id": "4a05ad21e6c2893809c6a9cee5273c450a061938"}], "note": "generated from official_docs:effects/beams.md"}
+{"query": "auth GET /v1/usernames", "relevant": [{"id": "0a45b777e200d3cc4d1c98548d02d1f7e9059465"}], "note": "generated from cloud_docs:reference/domains/auth.md"}
+{"query": "experience-guidelines Free-form user creation", "relevant": [{"id": "00e12f04b9c4c4e6f77da0fe8258b982f13c332f"}], "note": "generated from official_docs:production/promotion/experience-guidelines.md"}
+{"query": "lighting Brightness", "relevant": [{"id": "f7ca0b20c6a1a212599b0c1080fa3108928ac704"}], "note": "generated from official_docs:environment/lighting.md"}
+{"query": "ContextActionPriority Items", "relevant": [{"id": "c1074648fe94e88135347279464deaca43165ba0"}], "note": "generated from engine_api:enums/ContextActionPriority.md"}
+{"query": "v4 Roblox.Api.Avatar.Models.V4.UpdateAvatarModelV4", "relevant": [{"id": "58b1a30bdc7930e642e9df28e7c9053f2f6a9ec3"}], "note": "generated from official_docs:cloud/legacy/avatar/v4.md"}
+{"query": "AssetService CreateMeshPartAsync", "relevant": [{"id": "fea9d16c6cda80387d76d929227dd183d50d7e2c"}], "note": "generated from engine_api:classes/AssetService.md"}
+{"query": "graph-editor-state-machine State machine node properties", "relevant": [{"id": "4866aa64b7a2c08cb0c6369149817461507028cd"}], "note": "generated from official_docs:animation/graph-editor-state-machine.md"}
+{"query": "11 RAG INGESTION 2. Initial source import", "relevant": [{"id": "5feca6a50ff889865f2335fb88333a1cbdb68675"}], "note": "generated from curated_kb:11_RAG_INGESTION.md"}
+{"query": "metrics Funnels", "relevant": [{"id": "8f8544e91f8d77004a8bef86b87daadfd566172b"}], "note": "generated from cloud_docs:guides/analytics/metrics.md"}
+{"query": "DeviceType Items", "relevant": [{"id": "a6f3bbbb330df6fb999e16d0471198b934f01065"}], "note": "generated from engine_api:enums/DeviceType.md"}
+{"query": "InputBinding Down", "relevant": [{"id": "30e1795486ba724de999d4fe53a214cfbc9863d1"}], "note": "generated from engine_api:classes/InputBinding.md"}
+{"query": "ImageButton ImageTransparency", "relevant": [{"id": "49d168215c23d80c7c23653a1cd116a5fb42cf4b"}], "note": "generated from engine_api:classes/ImageButton.md"}
+{"query": "Lighting ClockTime", "relevant": [{"id": "8967beb7c3aef4c4c015d6b0935003ff0a36bce3"}], "note": "generated from engine_api:classes/Lighting.md"}
+{"query": "acquisition Improve acquisition from external sources", "relevant": [{"id": "9dedca425b46de104853f01545ab9424c500a398"}], "note": "generated from official_docs:production/analytics/acquisition.md"}
+{"query": "v2 Roblox.ClientSettings.Api.Models.Response.UserChannelResponse", "relevant": [{"id": "648d7beaab6619cda6bcee3f93700ca848a6a410"}], "note": "generated from official_docs:cloud/legacy/clientsettings/v2.md"}
+{"query": "v1 ListDeveloperProductConfigsV2Response", "relevant": [{"id": "6eb66b76a7b6ef81054879cfd1a3e461d586db0f"}], "note": "generated from official_docs:reference/cloud/developer-products-api/v1.md"}
+{"query": "Studio AutoResumeSyncOnPlaceOpen", "relevant": [{"id": "df1c3a6d6578a4b66f061b3ce817f246eff50aa8"}], "note": "generated from engine_api:classes/Studio.md"}
+{"query": "5-next-steps Single session lessons", "relevant": [{"id": "584e76c78f5b626e64a3227f87e88c31abbf7921"}], "note": "generated from official_docs:education/educator-onboarding/5-next-steps.md"}
+{"query": "safety-council When can I expect to hear back after applying?", "relevant": [{"id": "833e4f53181230fd761c7f06eda3eba90b6d8008"}], "note": "generated from official_docs:creator-programs/safety-council.md"}
+{"query": "3D-drag-detectors Physics response", "relevant": [{"id": "f8dd419cd021b67430f44ec270caf6c262741beb"}], "note": "generated from official_docs:ui/3D-drag-detectors.md"}
+{"query": "greybox-a-playable-area Create an organization structure", "relevant": [{"id": "3c8da5465a4e468385361be9a29c40ea3e5b1010"}], "note": "generated from official_docs:tutorials/curriculums/core/building/greybox-a-playable-area.md"}
+{"query": "Player Team", "relevant": [{"id": "a0a4890b3c92315028ffd6fb150a14982b7c99e7"}], "note": "generated from engine_api:classes/Player.md"}
+{"query": "paid-access-robux Demo mode", "relevant": [{"id": "fb66b9166405e8e7408bcbb943406fc042b0da2b"}], "note": "generated from official_docs:production/monetization/paid-access-robux.md"}
+{"query": "ChatInputBarConfiguration FontFace", "relevant": [{"id": "44f9c305fe660e1c9476c91f9b843dcdadc4e876"}], "note": "generated from engine_api:classes/ChatInputBarConfiguration.md"}
+{"query": "specifications AvatarPartScaleType", "relevant": [{"id": "982bd946abeef754284e56c3101aa6b2c50a33e4"}], "note": "generated from official_docs:avatar/rigid-accessories/specifications.md"}
+{"query": "Instance FindFirstChildWhichIsA", "relevant": [{"id": "07528e4de868ef0426a722ff5c0f3627337ceba7"}], "note": "generated from engine_api:classes/Instance.md"}
+{"query": "bans-and-blocks UserRestrictionLog", "relevant": [{"id": "d2d727bf3caca729ba9d6460f3df05c816c78678"}], "note": "generated from cloud_docs:reference/features/bans-and-blocks.md"}
+{"query": "roblox-developer-3 Adventure game part 1", "relevant": [{"id": "07759276192dcd9e77a3144cd2b8afa40c8c2a6f"}], "note": "generated from official_docs:education/lesson-plans/roblox-developer/roblox-developer-3.md"}
+{"query": "UserGameSettings VREnabled", "relevant": [{"id": "f123d1a246ed67c5d001d2da6ec49160d67407cd"}], "note": "generated from engine_api:classes/UserGameSettings.md"}
+{"query": "experiments GetExperimentResponse", "relevant": [{"id": "4cfdac57401c03ebcb02347596417e1ac54127e7"}], "note": "generated from cloud_docs:reference/features/experiments.md"}
+{"query": "WorldRoot Shapecast", "relevant": [{"id": "53af0a792483229e9648025d03f0e438a2990fd7"}], "note": "generated from engine_api:classes/WorldRoot.md"}
+{"query": "experiments Create an experiment", "relevant": [{"id": "ce72230173e90c5c09e5c38370598b11e87351d5"}], "note": "generated from official_docs:cloud/guides/experiments.md"}
+{"query": "in-experience-text-chat Chat flowchart", "relevant": [{"id": "9aee4455d0fc616b69b003efdc2d5920ba465504"}], "note": "generated from official_docs:chat/in-experience-text-chat.md"}
+{"query": "auth Roblox.Authentication.Api.Models.PasswordStatusResponse", "relevant": [{"id": "f717369af9a5c063e70cf7db6dec13f9c31c93a0"}], "note": "generated from cloud_docs:reference/domains/auth.md"}
+{"query": "BrickColor BrickColor Name", "relevant": [{"id": "7f5f66d21046799d509f922c67340502f9581014"}], "note": "generated from engine_api:datatypes/BrickColor.md"}
+{"query": "sorted-map List items", "relevant": [{"id": "0cc1af16efc9fc85d5b22b6874a0663312a5c888"}], "note": "generated from official_docs:cloud/guides/memory-stores/sorted-map.md"}
+{"query": "HeightmapImporterService Description", "relevant": [{"id": "741a34078c7c5424fc59dc522348a1f4512358a4"}], "note": "generated from engine_api:classes/HeightmapImporterService.md"}
+{"query": "auth POST /v2/signup", "relevant": [{"id": "2d64f110d7ffc1b0d0d5a1e92640770a4871f90a"}], "note": "generated from cloud_docs:reference/domains/auth.md"}
+{"query": "Instance WaitForChild", "relevant": [{"id": "7a9ff38fdaf0e8c6203be7bd8cf69d605887bc10"}], "note": "generated from engine_api:classes/Instance.md"}
+{"query": "Accoutrement AttachmentPoint", "relevant": [{"id": "f19833f2857100fc9de4ee59344f8e54b1206591"}], "note": "generated from engine_api:classes/Accoutrement.md"}
+{"query": "v1 Roblox.LocalizationTables.Api.SetAutolocalizationSettingsForGameRequest", "relevant": [{"id": "4cc6112e1d8801927699c9fb21a1f8b19437250f"}], "note": "generated from official_docs:cloud/legacy/localizationtables/v1.md"}
+{"query": "CylindricalConstraint AngularActuatorType", "relevant": [{"id": "37adb489e29931432eb33edb7b6e513f91456dde"}], "note": "generated from engine_api:classes/CylindricalConstraint.md"}
+{"query": "v4 GET /v4/avatar", "relevant": [{"id": "5ea1ab251ccf775cc1f59a1353d875848b5e3da5"}], "note": "generated from official_docs:cloud/legacy/avatar/v4.md"}
+{"query": "WeldConstraintPreserve Items", "relevant": [{"id": "e623f89bba8a392b35074875a2640f3c5e9b7b23"}], "note": "generated from engine_api:enums/WeldConstraintPreserve.md"}
+{"query": "v2 Roblox.Catalog.Api.DiscountInformation", "relevant": [{"id": "df0c33d81f1f1b1ca8d338be4ee146b85ee0819f"}], "note": "generated from official_docs:cloud/legacy/catalog/v2.md"}
+{"query": "plant-reference-project Classes and singletons", "relevant": [{"id": "5c86146873f9e063a37b4a3fbd01679c8fe6fe8d"}], "note": "generated from official_docs:resources/plant-reference-project.md"}
+{"query": "v1 GET /game-passes/v1/universes/{universeId}/game-passes/{gamePassId}/creator", "relevant": [{"id": "b07998b1a452f873d68bdf8a30ad54fa0895d05a"}], "note": "generated from official_docs:reference/cloud/game-passes-http-service/v1.md"}
+{"query": "finishing-the-project Start player variables", "relevant": [{"id": "620e9928394cd5034424b1d30d96c6fc136886af"}], "note": "generated from official_docs:education/adventure-game-series/finishing-the-project.md"}
+{"query": "avatar Roblox.Api.Avatar.Models.GameStartInfoResponse", "relevant": [{"id": "0866003174b0743662eda9156161a9e58d1b0b3c"}], "note": "generated from cloud_docs:reference/domains/avatar.md"}
+{"query": "Constraint Active", "relevant": [{"id": "6b54acfd3fe20726aae79b91ef7328a6217c3cfc"}], "note": "generated from engine_api:classes/Constraint.md"}
+{"query": "AlignPosition RigidityEnabled", "relevant": [{"id": "20eb4450621ab809f01d192968691a1832e0e683"}], "note": "generated from engine_api:classes/AlignPosition.md"}
+{"query": "journey-events Configure a journey", "relevant": [{"id": "91c40587253c6252cc051ccc9e959fdc6913d78a"}], "note": "generated from official_docs:production/analytics/journey-events.md"}
+{"query": "inventory Check item ownership", "relevant": [{"id": "637924a60d84959c41644de338ec0b96bfeab2af"}], "note": "generated from official_docs:cloud/guides/inventory.md"}
+{"query": "experience-notifications Create a notification string", "relevant": [{"id": "e3474e916e44b77826800d79c823da0d4b36ed67"}], "note": "generated from official_docs:production/promotion/experience-notifications.md"}
+{"query": "InputObject Delta", "relevant": [{"id": "e03acacf6184f1e85ff75662b48f627c1a23277b"}], "note": "generated from engine_api:classes/InputObject.md"}
+{"query": "accounts Price", "relevant": [{"id": "35c6fb7471af903677bb79334033b0e1f4714675"}], "note": "generated from cloud_docs:reference/features/accounts.md"}
+{"query": "economy-events Track sinks", "relevant": [{"id": "c502b82c35e997db2f15c33f8d7d5f8fb5f12d2b"}], "note": "generated from official_docs:production/analytics/economy-events.md"}
+{"query": "Path ComputeAsync", "relevant": [{"id": "05d29ba7fba18e0c359fa9e8881c0a76e6557463"}], "note": "generated from engine_api:classes/Path.md"}
+{"query": "errors Open Cloud v2", "relevant": [{"id": "f619e9a24425a9d0e56cf2653d5af16f990211e4"}], "note": "generated from official_docs:cloud/reference/errors.md"}
+{"query": "locations Script locations", "relevant": [{"id": "1c5fb0e8f8a442012904cb1566b97d9c4215d0fa"}], "note": "generated from official_docs:scripting/locations.md"}
+{"query": "beams Curve", "relevant": [{"id": "a70d4c6afe80c840e2dda0d66e95d5a0d6f0af47"}], "note": "generated from official_docs:effects/beams.md"}
+{"query": "Mouse Button2Down", "relevant": [{"id": "67d4964a5e5a8b817d16a10964f59972e34d8a4b"}], "note": "generated from engine_api:classes/Mouse.md"}
+{"query": "creator-store Account requirements", "relevant": [{"id": "40ae5895a65474e3e9243e5c68782cf85fd91809"}], "note": "generated from official_docs:production/creator-store.md"}
+{"query": "04 LUAU LANGUAGE 10. Luau coding conventions", "relevant": [{"id": "efd7a80e59015546511b4d59449e7b7f9339adae"}], "note": "generated from curated_kb:04_LUAU_LANGUAGE.md"}
+{"query": "v1 Secret", "relevant": [{"id": "5119d0084e9b87157b8659e2d2c4dddc7971102d"}], "note": "generated from official_docs:reference/cloud/secrets-store-service/v1.md"}
+{"query": "buffer buffer writei8", "relevant": [{"id": "c9e70c7624d6a1d2aceff5874c337fd74b66ba8f"}], "note": "generated from engine_api:libraries/buffer.md"}
+{"query": "experiments List and inspect experiments", "relevant": [{"id": "a97a96f6a2aab7804f4eb6dd452c2a2a97dc9c67"}], "note": "generated from official_docs:cloud/guides/experiments.md"}
+{"query": "TextService GetTextSize", "relevant": [{"id": "da465269ace01ba91e4945bb612d446f12030870"}], "note": "generated from engine_api:classes/TextService.md"}
+{"query": "inventory DELETE /v1/collections/items/{itemType}/{itemTargetId}", "relevant": [{"id": "5be958f512d6be8d2fc05830c38a94eb1ba483fb"}], "note": "generated from cloud_docs:reference/domains/inventory.md"}
+{"query": "accountinformation Roblox.AccountInformation.Api.Models.VerifyEmailRequest", "relevant": [{"id": "02330c004933d43dfbdc6dcaadcffa93664a87e9"}], "note": "generated from cloud_docs:reference/domains/accountinformation.md"}
+{"query": "groups GET /v1/groups/{groupId}/users", "relevant": [{"id": "0ea5803866917d31a2edd773291f737d2843d215"}], "note": "generated from cloud_docs:reference/domains/groups.md"}
+{"query": "AnimationTrack KeyframeReached", "relevant": [{"id": "ddb79483b5cd45259ea8c54359f7e891d6b04ab9"}], "note": "generated from engine_api:classes/AnimationTrack.md"}
+{"query": "v1 POST /v1/avatar/set-body-colors *(deprecated)*", "relevant": [{"id": "02a53a2701267350c525d8fab1c7159338515b74"}], "note": "generated from official_docs:cloud/legacy/avatar/v1.md"}
+{"query": "game-design Design games on Roblox", "relevant": [{"id": "be03fd5c7721f9e91fde7f09cdf5fad4a045eec6"}], "note": "generated from official_docs:production/game-design.md"}
+{"query": "groups DELETE /v1/groups/{groupId}/social-links/{socialLinkId}", "relevant": [{"id": "72e836749ae8076b2ec1d1d9ae438f521d27a099"}], "note": "generated from cloud_docs:reference/domains/groups.md"}
+{"query": "localizationtables Roblox.LocalizationTables.Api.FailedEntryTranslationHistoryPaged", "relevant": [{"id": "2d224213e8ecfbdbad9b20325c7efd316889c500"}], "note": "generated from cloud_docs:reference/domains/localizationtables.md"}
+{"query": "publish-games-and-places Optional fees", "relevant": [{"id": "2557083ae7e54918d14bb4bf8a4ec2f3dc144554"}], "note": "generated from official_docs:production/publishing/publish-games-and-places.md"}
+{"query": "EncodingService CompressBuffer", "relevant": [{"id": "b6fb04a208086a61511848df1ea262967c9a6a5d"}], "note": "generated from engine_api:classes/EncodingService.md"}
+{"query": "explore-ui 3D viewport", "relevant": [{"id": "55021bb4dce11f2750aae614c97435cd1b693652"}], "note": "generated from official_docs:tutorials/curriculums/studio/explore-ui.md"}
+{"query": "TextGenerator SystemPrompt", "relevant": [{"id": "26926e2d7e45e27e4ff67361ea5641fa60cfdf07"}], "note": "generated from engine_api:classes/TextGenerator.md"}
+{"query": "CapturesPages Code Samples", "relevant": [{"id": "c8231ef1b668d6290bc1af7ece736d7d63dfebe0"}], "note": "generated from engine_api:classes/CapturesPages.md"}

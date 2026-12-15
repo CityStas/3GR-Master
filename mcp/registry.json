@@ -1,0 +1,180 @@
+{
+  "$comment": [
+    "ONE source of truth for every MCP server of 3GR_Master.",
+    "Render it everywhere with:  gs mcp-sync --apply --client all",
+    "  pi profiles + ~/.workbuddy-ai/mcp.json + ~/.pi/agent/mcp.json",
+    "  (extra clients live in mcp/clients.json).",
+    "Never hand-edit pi-home-*/mcp.json or ~/.workbuddy-ai/mcp.json for these servers",
+    "- the next sync overwrites them. Add a server HERE and it appears on every",
+    "surface at once.",
+    "",
+    "engines: which pi profile gets the server (threejs | godot | roblox | any).",
+    "The split is real only on the pi side: a pi-home-<engine> profile is a local model on a",
+    "small context, so it gets its engine's servers plus the shared asset pipeline and",
+    "nothing else. Every client without per-engine gating - WorkBuddy and the default",
+    "~/.pi/agent home - loads the full set",
+    "through `workbuddy.enabled` below, so a task can be moved between those mid-flight.",
+    "`chrome-devtools` is pinned to threejs: 26 browser tools are the single biggest block",
+    "and only a web build needs them. Flip it to `any` if a Godot web export",
+    "has to be driven from inside a pi session.",
+    "`godot-rag` is deliberately NOT a server here: the godot gateway mounts that same",
+    "module as a child process and re-exports godot_rag_search/status, so a separate entry",
+    "would only duplicate the tool names on every surface.",
+    "workbuddy.enabled: whether the client loads it in every session. All true: a cloud",
+    "model has no memory of the pinned engine docs, so the RAG search IS its reference, and",
+    "the project servers resolve the active project from data/active_project.txt themselves.",
+    "No server receives the active project through an env var - that snapshot goes stale the",
+    "moment the user switches projects.",
+    "",
+    "pi renders this `description` into the profile; WorkBuddy does not, so there the trigger",
+    "the model actually sees is each MCP tool's own docstring (tools/list). Both surfaces are",
+    "written imperatively - name the engine, list the tools, say when to call them - and both",
+    "keep the exact tool names, because that text is what makes a cloud model reach for the RAG",
+    "or the asset pipeline instead of answering from memory."
+  ],
+  "placeholders": {
+    "{repo}": "repository root",
+    "{python}": "the shared venv interpreter (.venv/Scripts/python.exe)",
+    "{studio_mcp}": "StudioMCP.exe of the installed Roblox Studio"
+  },
+  "servers": {
+    "threejs-rag": {
+      "command": "{python}",
+      "args": [
+        "-m",
+        "threejs.mcp.rag_mcp_server"
+      ],
+      "cwd": "{repo}",
+      "timeout": 300,
+      "exposure": "direct",
+      "engines": [
+        "threejs"
+      ],
+      "description": "Three.js r187 knowledge base - tools: threejs_rag_search, threejs_rag_status. Hybrid search (dense + BM25, RRF-fused) over the pinned r187 API reference, the r187 source tree with JSDoc, addon sources, cookbook, rules and anti-patterns, plus whatever Three.js project is indexed as source=project. Call threejs_rag_search BEFORE answering a Three.js API question or writing Three.js code: the answer is the pinned r187 text, not a model's memory of the library. If threejs_rag_status reports embedding_server.status other than ok, the search is lexical-only - say so instead of trusting the ranking.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "godot": {
+      "command": "{python}",
+      "args": [
+        "-m",
+        "gdmaster.mcp.policy_gateway"
+      ],
+      "cwd": "{repo}/godot",
+      "env": {
+        "GDM_HOME": "{repo}/godot"
+      },
+      "timeout": 900,
+      "exposure": "direct",
+      "engines": [
+        "godot"
+      ],
+      "description": "Godot project tools (narrow on purpose): read/write GDScript, scene create/add/remove node, project settings, headless lint, run/play/stop, plus the Godot RAG. Paths are sandboxed to the active project.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "rbx-rag": {
+      "command": "{python}",
+      "args": [
+        "-m",
+        "rbxmaster.mcp.rag_mcp_server"
+      ],
+      "cwd": "{repo}/roblox",
+      "timeout": 300,
+      "exposure": "direct",
+      "engines": [
+        "roblox"
+      ],
+      "description": "Roblox knowledge base - tools: rbx_rag_search, rbx_rag_status. Hybrid search (dense + BM25, RRF-fused) over the Creator Hub guides, the Engine API Reference (one chunk per class member, with Security/Thread Safety tags), the Open Cloud reference, the curated Russian starter kit, the cookbook, troubleshooting and anti-patterns, plus the active project's Luau as source=project. Call rbx_rag_search BEFORE answering a Roblox platform question or writing Luau - platform facts come from the base, not from memory.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "rbx-project": {
+      "command": "{python}",
+      "args": [
+        "-m",
+        "rbxmaster.mcp.project_mcp_server"
+      ],
+      "cwd": "{repo}/roblox",
+      "timeout": 600,
+      "exposure": "direct",
+      "engines": [
+        "roblox"
+      ],
+      "description": "Roblox project tools on disk: project info, list/read/write/edit files (sandboxed to the project root, timestamped backups), Luau search, Luau lint (unbalanced end, deprecated globals, Instance.new parent, method case, server-only services in a client script), place inspection (.rbxlx -> services, class counts, scripts), Studio status and open_place. The live DataModel is the Studio MCP server's job, not this one.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "roblox-studio": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "%LOCALAPPDATA%\\Roblox\\mcp.bat"
+      ],
+      "timeout": 600,
+      "exposure": "direct",
+      "engines": [
+        "roblox"
+      ],
+      "description": "The built-in Roblox Studio MCP server (StudioMCP.exe, started by %LOCALAPPDATA%\\Roblox\\mcp.bat over stdio - the exact launcher from create.roblox.com/docs/studio/mcp). It is the ONLY way to touch a live DataModel: script_read / multi_edit / script_search / script_grep, generate_mesh / generate_material / generate_procedural_model / wait_job_finished, search_asset / insert_asset / upload_image / store_image, search_game_tree / inspect_instance / subagent, execute_luau (Edit/Client/Server), get_studio_state / start_stop_play / get_console_output / screen_capture, character_navigation / user_keyboard_input / user_mouse_input, http_get / skill, and list_roblox_studios. Every call takes a studio_id - get it from list_roblox_studios, which matters when several Studio windows are open. Reports 0 tools until Studio is open with 'Enable Studio as MCP server' on (Assistant -> ... -> Manage MCP Servers); that is not a broken config.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "assets": {
+      "command": "{python}",
+      "args": [
+        "-m",
+        "threejs.mcp.assets_mcp_server"
+      ],
+      "cwd": "{repo}",
+      "timeout": 7200,
+      "exposure": "direct",
+      "engines": [
+        "threejs",
+        "godot",
+        "roblox"
+      ],
+      "description": "Local asset generation - the FIRST tier of ASSET-POLICY. Call one of these BEFORE downloading art or reaching for a cloud generator (ImageGen/VideoGen and any hosted API are not a route): text-to-image with z-image-turbo (:8687), background removal, image-to-3D (Pixal3D/TRELLIS.2 via ComfyUI :8188), whole-pack runs. Tools: asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status. Use it whenever a task needs a texture, sprite, background, key art or a 3D model - even when the user did not say 'generate'. One asset_generate_pack call per pack, never one call per asset. The 7200 s timeout covers a pack of several 3D models - a legitimately long silence, do not retry it. For Roblox: generated images are decals/UI, generated meshes are imported through Studio's Asset Manager.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "timeout": 300,
+      "exposure": "direct",
+      "engines": [
+        "threejs"
+      ],
+      "description": "Live Chrome control and debugging over CDP - tools: navigate_page, take_snapshot, click, fill, evaluate_script, list_console_messages, list_network_requests, performance trace, screenshots. Call it when the task needs a real browser: verify a Three.js scene actually renders, reproduce a runtime error, read console output, measure LCP, or drive a page the user is not clicking for you. By default it launches its OWN Chrome with a dedicated profile under %USERPROFILE%/.cache/chrome-devtools-mcp and does not touch the user's browsing session; add --autoConnect (Chrome 144+) to attach to the running browser instead.",
+      "workbuddy": {
+        "enabled": true
+      }
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.0.0"
+      ],
+      "timeout": 300,
+      "exposure": "direct",
+      "engines": [
+        "any"
+      ],
+      "description": "Structured step-by-step reasoning scratchpad - tool: sequentialthinking. Use it to plan a multi-step change, decompose a bug, or reason through an architecture decision where the order of steps matters and the plan must stay revisable mid-flight.",
+      "workbuddy": {
+        "enabled": true
+      }
+    }
+  }
+}

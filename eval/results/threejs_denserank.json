@@ -1,0 +1,60 @@
+{
+ "mode": "denserank",
+ "cases": 118,
+ "evaluated": 104,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.4262820512820513,
+   "ndcg": 0.46153846153846156,
+   "mrr": 0.46153846153846156,
+   "hit": 0.46153846153846156
+  },
+  "3": {
+   "recall": 0.6458333333333334,
+   "ndcg": 0.5659378803310922,
+   "mrr": 0.5560897435897436,
+   "hit": 0.6730769230769231
+  },
+  "5": {
+   "recall": 0.7227564102564104,
+   "ndcg": 0.5989028249481877,
+   "mrr": 0.5743589743589743,
+   "hit": 0.75
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 1466.48,
+  "p50": 1544.44,
+  "p95": 2515.61,
+  "max": 3282.47
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 104,
+  "hit_rate": 0.75
+ },
+ "negatives": {
+  "count": 14,
+  "leaked": 0,
+  "leak_rate": 0.0,
+  "mean_top1_score": -4.5307
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 190.57,
+ "warmup": true,
+ "engine": "threejs",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\threejs.jsonl",
+ "requested_mode": "denserank"
+}

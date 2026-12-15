@@ -1,0 +1,30 @@
+{
+  "$comment": [
+    "Extra MCP clients this repo can render a config for, besides the pi engine profiles",
+    "and WorkBuddy, which tools/mcp_sync.py always writes. Data, not code: adding a client",
+    "is one entry here, never a branch in tools/mcp_sync.py.",
+    "",
+    "root      : key path from the file root to the server map.",
+    "shape     : how one server entry is spelled. `argv` = {type,command,args,env}.",
+    "path_style: `workspace` keeps ${workspaceFolder} so the file is portable and can be",
+    "            committed; `absolute` bakes this machine's paths in and must stay local.",
+    "commit    : whether the rendered file belongs in git.",
+    "",
+    "Only pi-global is kept here: the default ~/.pi/agent home used when",
+    "PI_CODING_AGENT_DIR is unset. Other clients (Claude Code, Cursor, VS Code, opencode,",
+    "Cline) are not used by this repo and their configs/redirects were removed."
+  ],
+  "clients": {
+    "pi-global": {
+      "path": "C:/Users/tio/.pi/agent/mcp.json",
+      "root": [
+        "mcpServers"
+      ],
+      "shape": "pi",
+      "kind": "pi",
+      "path_style": "absolute",
+      "commit": false,
+      "docs": "default pi home used when PI_CODING_AGENT_DIR is unset"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "mode": "dense",
+ "cases": 101,
+ "evaluated": 89,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.46629213483146065,
+   "ndcg": 0.4943820224719101,
+   "mrr": 0.4943820224719101,
+   "hit": 0.4943820224719101
+  },
+  "3": {
+   "recall": 0.6797752808988764,
+   "ndcg": 0.5993501743553733,
+   "mrr": 0.5880149812734082,
+   "hit": 0.7078651685393258
+  },
+  "5": {
+   "recall": 0.7078651685393258,
+   "ndcg": 0.6116934420960034,
+   "mrr": 0.5936329588014981,
+   "hit": 0.7303370786516854
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 58.36,
+  "p50": 47.87,
+  "p95": 131.47,
+  "max": 339.77
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 89,
+  "hit_rate": 0.7303370786516854
+ },
+ "negatives": {
+  "count": 12,
+  "leaked": 1,
+  "leak_rate": 0.08333333333333333,
+  "mean_top1_score": 0.5099
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 6.21,
+ "warmup": true,
+ "engine": "godot",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\godot.jsonl",
+ "requested_mode": "dense"
+}

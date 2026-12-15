@@ -1,0 +1,300 @@
+{"query": "SSAARenderPass.html SSAARenderPass", "relevant": [{"id": "71c2f52ce33be0de0960ff776b5cdfe7a34c21dd"}], "note": "generated from official_docs:docs/pages/SSAARenderPass.html.md"}
+{"query": "WebGPUBackend needsRenderUpdate", "relevant": [{"id": "97fe71413126ab5530e6576c41d2a73bd5c3a308"}], "note": "generated from official_source:src/renderers/webgpu/WebGPUBackend.js"}
+{"query": "class", "relevant": [{"id": "5f42f87ca6e3f94cc50877701ddb18b16637ec4f"}], "note": "generated from official_source:src/core/GLBufferAttribute.js"}
+{"query": "AfterimagePass header", "relevant": [{"id": "1c6633d328b2dfedaaebf955b193677099ef72c7"}], "note": "generated from official_source:examples/jsm/postprocessing/AfterimagePass.js"}
+{"query": "prerequisites Use", "relevant": [{"id": "b3eff6fe814cab639cec755f5988f4e4f27ba80b"}], "note": "generated from official_docs:manual/pages/prerequisites.html"}
+{"query": "draco decoder kc", "relevant": [{"id": "7e8e5b19e0efb20b0987bf5854d4c79f2863d5f6"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "RGBELoader constructor", "relevant": [{"id": "57a598a4c29edcc2d94cb83fb946d77532fc8d29"}], "note": "generated from official_source:examples/jsm/loaders/RGBELoader.js"}
+{"query": "MaterialXDocument getCachedNode", "relevant": [{"id": "988a430a2fdbde124978cba3d0fc16f7902f80ef"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXDocument.js"}
+{"query": "SculptorMesh balanceOctree", "relevant": [{"id": "42f2af491b5f9047852ee0bc06f5da602cd6c578"}], "note": "generated from official_source:examples/jsm/misc/SculptorMesh.js"}
+{"query": "CSMShadowNode updateShadowBounds", "relevant": [{"id": "405acb8e0d0cddec1eb8231f6dd3a540655db3df"}], "note": "generated from official_source:examples/jsm/csm/CSMShadowNode.js"}
+{"query": "fflate module gunzipSync", "relevant": [{"id": "7a7ca6442aa2ca8794352be65643fdde1931654c"}], "note": "generated from official_source:examples/jsm/libs/fflate.module.js"}
+{"query": "SpotLightShadow.html .toJSON() : Object", "relevant": [{"id": "deff6e460ea4298c97cc0d75c7a389a826f65d07"}], "note": "generated from official_docs:docs/pages/SpotLightShadow.html.md"}
+{"query": "ShadowNode vsmPass", "relevant": [{"id": "3f9201abbd5e3523c92931114bbca785866f4e75"}], "note": "generated from official_source:src/nodes/lighting/ShadowNode.js"}
+{"query": "2d platformer troubleshooting Enemies stack on one coordinate, or walk off the ledge", "relevant": [{"id": "3524eeb0031acaf7a0b3184f4006ea649d231e7f"}], "note": "generated from troubleshooting:2d_platformer_troubleshooting.md"}
+{"query": "Raycaster header", "relevant": [{"id": "679a81dd0172ab520129a90fcf17f00bad75d6e4"}], "note": "generated from official_source:src/core/Raycaster.js"}
+{"query": "ReferenceNode getValueFromReference", "relevant": [{"id": "adfcf8c4fa128f662cf8861fa20f2bbf3550454e"}], "note": "generated from official_source:src/nodes/accessors/ReferenceNode.js"}
+{"query": "ColladaParser parseEffectExtra", "relevant": [{"id": "021692a98a6dbe2327fe855fd32d2e495ab60e84"}], "note": "generated from official_source:examples/jsm/loaders/collada/ColladaParser.js"}
+{"query": "draco decoder mi", "relevant": [{"id": "acdc5d94294f4eb48d362a0dc4c27055036bea1d"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "Object3DNode generateNodeType", "relevant": [{"id": "bfa39b59dabf2cf19e35c65e77f133bbaf7ceb67"}], "note": "generated from official_source:src/nodes/accessors/Object3DNode.js"}
+{"query": "CanvasTarget.html .getSize( target : Vector2 ) : Vector2", "relevant": [{"id": "20376fc6c7b7286ba6f39ea6aac8174f7684cdc4"}], "note": "generated from official_docs:docs/pages/CanvasTarget.html.md"}
+{"query": "Color getStyle", "relevant": [{"id": "017683bde19562fa6bd7f07ce4b81b58ba168c76"}], "note": "generated from official_source:src/math/Color.js"}
+{"query": "LensflareNode setSize", "relevant": [{"id": "fcdbb7e2c6864d3d7032f9fdcbe5679fafc9a453"}], "note": "generated from official_source:examples/jsm/tsl/display/LensflareNode.js"}
+{"query": "WebGPUAttributeUtils createAttribute", "relevant": [{"id": "bb2de0636a5ca2d8563f426a2f2650d51e963499"}], "note": "generated from official_source:src/renderers/webgpu/utils/WebGPUAttributeUtils.js"}
+{"query": "OutputStructNode header", "relevant": [{"id": "a973808af8a77e3bfbf4130f2317f60a940ff1ab"}], "note": "generated from official_source:src/nodes/core/OutputStructNode.js"}
+{"query": "NURBSSurface.html new NURBSSurface( degree1 : number, degree2 : number, knots1 : Array.<number>, knots2 : Array.<number>, controlPoints : Ar", "relevant": [{"id": "ad874f41af650d1fa498db59f7b624553fd22d90"}], "note": "generated from official_docs:docs/pages/NURBSSurface.html.md"}
+{"query": "draco decoder ai", "relevant": [{"id": "758789caebff69428a2c3c32afb503382b1c0eee"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "BinaryParser parse", "relevant": [{"id": "e49f8e88439d8d29227ecf197b9766dcf2c4b076"}], "note": "generated from official_source:examples/jsm/loaders/FBXLoader.js"}
+{"query": "TorusKnot.html .getPoint( t : number, optionalTarget : Vector3 ) : Vector3", "relevant": [{"id": "260bb0bc3d816f1e9adb35a5e50c24c1c3f6b9fb"}], "note": "generated from official_docs:docs/pages/TorusKnot.html.md"}
+{"query": "SSRPass set", "relevant": [{"id": "718c25c7cf785aff1cf324544a749d498516a743"}], "note": "generated from official_source:examples/jsm/postprocessing/SSRPass.js"}
+{"query": "Skinning getBoneTextureMatrices", "relevant": [{"id": "d5d952c0daa38ee3e4155cd11d733755ed000111"}], "note": "generated from official_source:src/nodes/accessors/Skinning.js"}
+{"query": "AnimationUtils sortedArray", "relevant": [{"id": "446662247f93b8c4b663f70a76e997258cdaaac6"}], "note": "generated from official_source:src/animation/AnimationUtils.js"}
+{"query": "Color.html .addColors( color1 : Color, color2 : Color ) : Color", "relevant": [{"id": "3e46bba65a9b9c14bf2410a2fbf55fd2c9fa577c"}], "note": "generated from official_docs:docs/pages/Color.html.md"}
+{"query": "WGSLNodeBuilder getWGSLComputeCode", "relevant": [{"id": "b8898d1bd5bd288d77fdeda4f0b66da4aa3d91b1"}], "note": "generated from official_source:src/renderers/webgpu/nodes/WGSLNodeBuilder.js"}
+{"query": "OperatorNode getOperatorMethod", "relevant": [{"id": "19e1d107a53f3b0966e4b63b9d2c00dcb88e1298"}], "note": "generated from official_source:src/nodes/math/OperatorNode.js"}
+{"query": "WebGLUniforms getSingularSetter", "relevant": [{"id": "b6a64efbbe212732c3f83ae6ff97255f70e4104c"}], "note": "generated from official_source:src/renderers/webgl/WebGLUniforms.js"}
+{"query": "WebGLTimestampQueryPool resolveQueriesAsync", "relevant": [{"id": "3192f9d81c6c5d20b61868172e5b5889b3de5a48"}], "note": "generated from official_source:src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js"}
+{"query": "draco decoder oa", "relevant": [{"id": "b9615e7624fb74f72f4d47e1b8c80043f98c32be"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "WebGLTextures setupDepthTexture", "relevant": [{"id": "bec85899ea2735674804617cae28c88e9e3c3131"}], "note": "generated from official_source:src/renderers/webgl/WebGLTextures.js"}
+{"query": "BufferAttribute constructor", "relevant": [{"id": "a4fbf6a0836459a27d8f37f0760e4f0bc6f2895d"}], "note": "generated from official_source:src/core/BufferAttribute.js"}
+{"query": "MRTNode setClearColor", "relevant": [{"id": "885a4c251bd87d1a90c2104374c11cfbf36d1c15"}], "note": "generated from official_source:src/nodes/core/MRTNode.js"}
+{"query": "WebGPUTextureUtils getTypedArrayType", "relevant": [{"id": "79eb86b7a3666e1939386a56f4a063409c7c1050"}], "note": "generated from official_source:src/renderers/webgpu/utils/WebGPUTextureUtils.js"}
+{"query": "shadowmap pars vertex glsl", "relevant": [{"id": "bf220d2c8daaedfd13366b50979f4adc6c214473"}], "note": "generated from official_source:src/renderers/shaders/ShaderChunk/shadowmap_pars_vertex.glsl.js"}
+{"query": "ReflectorForSSRPass.html .Options", "relevant": [{"id": "e61c07a826d93220aaca21fdee6522f5fbef07c6"}], "note": "generated from official_docs:docs/pages/ReflectorForSSRPass.html.md"}
+{"query": "draco decoder We", "relevant": [{"id": "0cad9f2c9fad89b119cb2d050a0066602bd384ca"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "EllipseCurve constructor", "relevant": [{"id": "b6be6d0f04641e74febec28a9227a45376523f94"}], "note": "generated from official_source:src/extras/curves/EllipseCurve.js"}
+{"query": "for generateVarStatement", "relevant": [{"id": "52194171c24be707b38f9654c108c5c450da2a0d"}], "note": "generated from official_source:src/nodes/core/NodeBuilder.js"}
+{"query": "RenderList finish", "relevant": [{"id": "1a3265d4ff9449662b212314b9bed4401946711f"}], "note": "generated from official_source:src/renderers/common/RenderList.js"}
+{"query": "Profiler setupResizing", "relevant": [{"id": "ef59656fa030240fba4cad523c821b05dbea95bd"}], "note": "generated from official_source:examples/jsm/inspector/ui/Profiler.js"}
+{"query": "OBJLoader.html Import", "relevant": [{"id": "2468ef00ed87af5cfb3c0364ebeafdd14f7bdd51"}], "note": "generated from official_docs:docs/pages/OBJLoader.html.md"}
+{"query": "global.html .lineDistance : VaryingNode.<float> (constant)", "relevant": [{"id": "c0aaf06bb6a1fb2082dacbd6e783d23d5a381e35"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "AnimationAction.html .crossFadeTo( fadeInAction : AnimationAction, duration : number, warp : boolean ) : AnimationAction", "relevant": [{"id": "1d19f7d2b4a449b59da51343fcd8fdbfe6da4f50"}], "note": "generated from official_docs:docs/pages/AnimationAction.html.md"}
+{"query": "OrbitControls reset", "relevant": [{"id": "dfdd768caddb7bef349bb45de372f50cf8be96fd"}], "note": "generated from official_source:examples/jsm/controls/OrbitControls.js"}
+{"query": "GPUBindGroupDescriptor constructor", "relevant": [{"id": "0ad732f8d323af84d9c5a6b2d64b0eaf112f564d"}], "note": "generated from official_source:src/renderers/webgpu/descriptors/GPUBindGroupDescriptor.js"}
+{"query": "InstancedMesh.html .setColorAt( index : number, color : Color ) : InstancedMesh", "relevant": [{"id": "871ac1c02a6a252f33402cbcab239db8b54c5bc0"}], "note": "generated from official_docs:docs/pages/InstancedMesh.html.md"}
+{"query": "TSL.html .cache( node : Node, parent : boolean ) : IsolateNode", "relevant": [{"id": "98fefd8eaaff4e139c50171b4aa9e04d82669286"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "Scene header", "relevant": [{"id": "4253068a847bfc80507dc633ba338871a1362b31"}], "note": "generated from official_source:src/scenes/Scene.js"}
+{"query": "ShaderPass.html Import", "relevant": [{"id": "8ecbc7a4ce502467e0378b745cda1a7b2cd9c154"}], "note": "generated from official_docs:docs/pages/ShaderPass.html.md"}
+{"query": "DataArrayTexture.html .addLayerUpdate( layerIndex : number )", "relevant": [{"id": "ca137fb2bdd6a881930cb5bc71ae5a371a1c2d3c"}], "note": "generated from official_docs:docs/pages/DataArrayTexture.html.md"}
+{"query": "ContextNode.html ContextNode", "relevant": [{"id": "12005de32072fc1d6b39a88f292d17448bfab142"}], "note": "generated from official_docs:docs/pages/ContextNode.html.md"}
+{"query": "NodeBuilder.html .getVectorSelect( condSnippet : string, ifSnippet : string, elseSnippet : string, type : string ) : string", "relevant": [{"id": "a386788e7f034437f7c2718b97e162efc1cfea66"}], "note": "generated from official_docs:docs/pages/NodeBuilder.html.md"}
+{"query": "MaterialXNodeLibrary mx noise materialx", "relevant": [{"id": "2fa0d3b731aabb684c1c354969843dc253946b45"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXNodeLibrary.js"}
+{"query": "WebGLUniforms setValueV4f", "relevant": [{"id": "d68db1d1367d63025e9e2ca3ddfe15fff872c43c"}], "note": "generated from official_source:src/renderers/webgl/WebGLUniforms.js"}
+{"query": "GLTFDracoMeshCompressionExtension decodePrimitive", "relevant": [{"id": "f1c965429952738235d05fe3756c7ba2023c14c0"}], "note": "generated from official_source:examples/jsm/loaders/GLTFLoader.js"}
+{"query": "draco decoder Fe", "relevant": [{"id": "3a83602300ef670079cc5a732151ede808f63928"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "Material.html .alphaHash : boolean", "relevant": [{"id": "d66348d4cff5d6f63b1636abe8befa49f431ff23"}], "note": "generated from official_docs:docs/pages/Material.html.md"}
+{"query": "global.html .AdditiveAnimationBlendMode : number (constant)", "relevant": [{"id": "ebf9ad13a668d7196e1bb169986ce0cc982fe103"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "RapierPhysics createInstancedBody", "relevant": [{"id": "47f8a72812844233bd44482d431efe02a0397acb"}], "note": "generated from official_source:examples/jsm/physics/RapierPhysics.js"}
+{"query": "uses setValue direct setNeedsUpdate", "relevant": [{"id": "36e95d3895385eb737988d3efcf6b899352125fe"}], "note": "generated from official_source:src/animation/PropertyBinding.js"}
+{"query": "TSL.html .lightProjectionUV( light : Light, position : Node.<vec3> ) : Node.<vec3>", "relevant": [{"id": "50a8ad1671cd03f7af2f60783636438dab4478fc"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "RecurrentDenoiseNode.html new RecurrentDenoiseNode( inputTexture : TextureNode, camera : Camera, options : RecurrentDenoiseNodeOptions )", "relevant": [{"id": "ef7562f674aa81088d99d4718f78cc4741983c98"}], "note": "generated from official_docs:docs/pages/RecurrentDenoiseNode.html.md"}
+{"query": "Vector3.html .fromBufferAttribute( attribute : BufferAttribute, index : number ) : Vector3", "relevant": [{"id": "cb7d507030c1ee5a7b31591531cdebb317efe73d"}], "note": "generated from official_docs:docs/pages/Vector3.html.md"}
+{"query": "GLTFExporter unregister", "relevant": [{"id": "9dc2035cd390377619b1cea8b7fafcc541ddab72"}], "note": "generated from official_source:examples/jsm/exporters/GLTFExporter.js"}
+{"query": "ValueColor getValue", "relevant": [{"id": "3da6d0b504c2294c387eea5d2bf1f8253297f3f9"}], "note": "generated from official_source:examples/jsm/inspector/ui/Values.js"}
+{"query": "LightProbeGridHelper update", "relevant": [{"id": "ac17680d5f237a0b236ba07ed308d33a5f1501f9"}], "note": "generated from official_source:examples/jsm/helpers/LightProbeGridHelper.js"}
+{"query": "Color.html .toJSON() : number", "relevant": [{"id": "b4f51cab3a68b7caab427d70be46f2b5ff20129f"}], "note": "generated from official_docs:docs/pages/Color.html.md"}
+{"query": "GodraysNode computeShadowCoord", "relevant": [{"id": "7b42776726185245b82a9ecd53756f07f7942aca"}], "note": "generated from official_source:examples/jsm/tsl/display/GodraysNode.js"}
+{"query": "XRManager updateUserCamera", "relevant": [{"id": "8fa5a61bf79aa43cbe051a6e9ce20537df9ec194"}], "note": "generated from official_source:src/renderers/common/XRManager.js"}
+{"query": "normal pars vertex glsl", "relevant": [{"id": "7d9878317000920e14c3f4e996a85f66540b08c8"}], "note": "generated from official_source:src/renderers/shaders/ShaderChunk/normal_pars_vertex.glsl.js"}
+{"query": "WebGLPrograms getUniforms", "relevant": [{"id": "78151628c8296e3ecd5c8c455b22c4462cbfbb16"}], "note": "generated from official_source:src/renderers/webgl/WebGLPrograms.js"}
+{"query": "Object3D.html .matrixAutoUpdate : boolean", "relevant": [{"id": "4bb357e3d3284ab6e24dcca4326d1104c32f4376"}], "note": "generated from official_docs:docs/pages/Object3D.html.md"}
+{"query": "TSL.html .pack4xI8( value : Node.<ivec4> ) : Node.<uint>", "relevant": [{"id": "0d6596d33511c9304a987c8692647178b2feadbc"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "SpotLightNode.html .update( frame : NodeFrame )", "relevant": [{"id": "340677dc8f5664872b0c97403985ef0a1d2a6870"}], "note": "generated from official_docs:docs/pages/SpotLightNode.html.md"}
+{"query": "Bitangent header", "relevant": [{"id": "4bf77b348f0a7b605ec69171df205ad3499132e2"}], "note": "generated from official_source:src/nodes/accessors/Bitangent.js"}
+{"query": "GLSLNodeBuilder generateTextureGather", "relevant": [{"id": "63ab1783731d255f0fdc1010ad1a8ce4740d95e9"}], "note": "generated from official_source:src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js"}
+{"query": "Backend.html .hasCompatibility( name : string ) : boolean (abstract)", "relevant": [{"id": "80758592075cfa9e7854ac1ba68df34bbf3fce14"}], "note": "generated from official_docs:docs/pages/Backend.html.md"}
+{"query": "PassNode setResolutionScale", "relevant": [{"id": "cb187300d8a21d9970f630fce3ad280faa0fb4a1"}], "note": "generated from official_source:src/nodes/display/PassNode.js"}
+{"query": "CubeTexture constructor", "relevant": [{"id": "fafd86421d022ca7fb7c6d3d10d93504b883504a"}], "note": "generated from official_source:src/textures/CubeTexture.js"}
+{"query": "WorkgroupInfoNode element", "relevant": [{"id": "c7a9b28d37d1ad3ab04b7a8aebd295e0478e5709"}], "note": "generated from official_source:src/nodes/gpgpu/WorkgroupInfoNode.js"}
+{"query": "RenderObject getMonitor", "relevant": [{"id": "5b19be4ecdc4ca7a44e894896874cc588ecb26ac"}], "note": "generated from official_source:src/renderers/common/RenderObject.js"}
+{"query": "TextureNode.html .setUpdateMatrix( value : boolean ) : TextureNode", "relevant": [{"id": "fb0ee31e286b687a731b8973e61ae83fe156ea84"}], "note": "generated from official_docs:docs/pages/TextureNode.html.md"}
+{"query": "ColorGrading removeCard", "relevant": [{"id": "032d9fd4afcf594b5e3c80d664df50631ecb936e"}], "note": "generated from official_source:examples/jsm/inspector/extensions/color-grading/ColorGrading.js"}
+{"query": "WebGLState activeTexture", "relevant": [{"id": "e6258781c8eeb6f8ad14ec8ebbf17567c9c58fa6"}], "note": "generated from official_source:src/renderers/webgl-fallback/utils/WebGLState.js"}
+{"query": "installation Production", "relevant": [{"id": "5aa593cbcb63de4a908eb7083d023be57f4aa8e8"}], "note": "generated from official_docs:manual/pages/installation.html"}
+{"query": "Materials header", "relevant": [{"id": "5394b433f285cdb6fae0f63f9fccaeebbd9d3384"}], "note": "generated from official_source:src/materials/Materials.js"}
+{"query": "chevrotain module min Mi", "relevant": [{"id": "08c4d1e132060de40bfffaa5ab3224d9371e7bf4"}], "note": "generated from official_source:examples/jsm/libs/chevrotain.module.min.js"}
+{"query": "NodeVarying.html .needsInterpolation : boolean", "relevant": [{"id": "4ed2c9756a8fd21da9bf0c9c6ae50261e0e277bd"}], "note": "generated from official_docs:docs/pages/NodeVarying.html.md"}
+{"query": "ReferenceBaseNode.html .setGroup( group : UniformGroupNode ) : ReferenceBaseNode", "relevant": [{"id": "2d3e6c83bbd6b5da7549b1fab224f5d88c672e70"}], "note": "generated from official_docs:docs/pages/ReferenceBaseNode.html.md"}
+{"query": "for copy", "relevant": [{"id": "7527013868213b8e5aa080564cb16d0630333999"}], "note": "generated from official_source:src/core/Object3D.js"}
+{"query": "LOD addLevel", "relevant": [{"id": "69bea122d32784c734ee95086884fbec077c671b"}], "note": "generated from official_source:src/objects/LOD.js"}
+{"query": "MaterialXNodeDefs getOutputType", "relevant": [{"id": "9f5d37763a19d1171049b606d7f0d88427542c89"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXNodeDefs.js"}
+{"query": "TSLGraphEditor getTSLFunction", "relevant": [{"id": "4832ced53a266213c809a8bd23eef2700f786c8e"}], "note": "generated from official_source:examples/jsm/inspector/extensions/tsl-graph/TSLGraphEditor.js"}
+{"query": "Animation start", "relevant": [{"id": "41785ddca46d1dd1e80ff9ced4b6af5966adbe10"}], "note": "generated from official_source:src/renderers/common/Animation.js"}
+{"query": "global.html .sortedArray( values : Array.<number>, stride : number, order : Array.<number> ) : Array.<number>", "relevant": [{"id": "3a4f9205fd8138bbd93006a07325dc411131d31c"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "SelectionHelper onSelectMove", "relevant": [{"id": "37e06b069f000e9348bf1af43312463c2069db1c"}], "note": "generated from official_source:examples/jsm/interactive/SelectionHelper.js"}
+{"query": "Material.html .stencilFunc : NeverStencilFunc | LessStencilFunc | EqualStencilFunc | LessEqualStencilFunc | GreaterStencilFunc | NotEqualSte", "relevant": [{"id": "6e0ce40c0b1c236dacc3d6b50eecfc5b3e9db0bf"}], "note": "generated from official_docs:docs/pages/Material.html.md"}
+{"query": "Object3D header", "relevant": [{"id": "a740a394c72d82b21aa03caa77b205f69e33a485"}], "note": "generated from official_source:src/core/Object3D.js"}
+{"query": "GTAONode header", "relevant": [{"id": "0d2cb672d183f27f59a99a62f42e0d276a6f2bbe"}], "note": "generated from official_source:examples/jsm/tsl/display/GTAONode.js"}
+{"query": "for isMatrix", "relevant": [{"id": "763ea05844f110b3091c4835fdee52bb143e6f1f"}], "note": "generated from official_source:src/nodes/core/NodeBuilder.js"}
+{"query": "Module.html Source", "relevant": [{"id": "bf7a7b8d245cf1fe80a0ca83c746d963965c489a"}], "note": "generated from official_docs:docs/pages/Module.html.md"}
+{"query": "TSL.html .fog( color : Node, factor : Node )", "relevant": [{"id": "4d3b3320f77a2649a3220c13f18aed1edfbc97b6"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "draco decoder Ce", "relevant": [{"id": "9648c53ac05d70502b889311d322dc91f85edbff"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "Vector3.html .setFromMatrixScale( m : Matrix4 ) : Vector3", "relevant": [{"id": "157e3007493fc382210e2d3a8b3e365fa3c47446"}], "note": "generated from official_docs:docs/pages/Vector3.html.md"}
+{"query": "FilmPass constructor", "relevant": [{"id": "7ed8b30bfd1d3326dd9b538b676531dc2e59be1a"}], "note": "generated from official_source:examples/jsm/postprocessing/FilmPass.js"}
+{"query": "MaterialXSurfaceMappings applyOpenPbrSurface", "relevant": [{"id": "7c0f8f5a659adfa920c281be2f597e2879ab0898"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXSurfaceMappings.js"}
+{"query": "TextureHelper.html TextureHelper", "relevant": [{"id": "d23d09a31f99fda712c4c33c05c02b9ecb68ea01"}], "note": "generated from official_docs:docs/pages/TextureHelper.html.md"}
+{"query": "Uniform constructor", "relevant": [{"id": "3c21e165370a95cb8902626e57ba6033d8a8377a"}], "note": "generated from official_source:src/core/Uniform.js"}
+{"query": "MeshletBatch pushCapturedItem", "relevant": [{"id": "9978236fe650cd405f41804bdd197e2b57dbda46"}], "note": "generated from official_source:examples/jsm/pipelines/MeshletDrawingPipeline.js"}
+{"query": "Quaternion copy", "relevant": [{"id": "397db97c71ead8ed705947446c0d77f835b9c2b7"}], "note": "generated from official_source:src/math/Quaternion.js"}
+{"query": "MaterialXUtils getComponentCountForType", "relevant": [{"id": "d902241f7681eaab9b968c1edae206c4be1ed012"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXUtils.js"}
+{"query": "Matrix4.html .makeShear( xy : number, xz : number, yx : number, yz : number, zx : number, zy : number ) : Matrix4", "relevant": [{"id": "906d73c199e5f2fc8b87582d5429e359785c48aa"}], "note": "generated from official_docs:docs/pages/Matrix4.html.md"}
+{"query": "GaussianSplat updateSort", "relevant": [{"id": "6a94a6585d8eb82504e8946a77c64aecf31275af"}], "note": "generated from official_source:examples/jsm/objects/GaussianSplat.js"}
+{"query": "SavePass dispose", "relevant": [{"id": "abe21ff4598f1783d6012f11fb11c955d235973d"}], "note": "generated from official_source:examples/jsm/postprocessing/SavePass.js"}
+{"query": "BufferGeometry applyQuaternion", "relevant": [{"id": "3b57a1b3d7a8667816a1ad7ffec16bf9799dd3a2"}], "note": "generated from official_source:src/core/BufferGeometry.js"}
+{"query": "TSL.html .uniformArray( values : Array.<any>, nodeType : string ) : UniformArrayNode", "relevant": [{"id": "c10e0fc9d43827dc5d41fb783481bb8bf401d361"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "InterleavedBuffer.html new InterleavedBuffer( array : TypedArray, stride : number )", "relevant": [{"id": "a42513720fd45281e4bb0246efcf9a8c6acbb690"}], "note": "generated from official_docs:docs/pages/InterleavedBuffer.html.md"}
+{"query": "TranspilerUtils toFloatType", "relevant": [{"id": "04032640d78a1db49694c6d3bbfe77981ebf3b5b"}], "note": "generated from official_source:examples/jsm/transpiler/TranspilerUtils.js"}
+{"query": "MeshletDrawingPipeline createMatrices", "relevant": [{"id": "ecf909c49783a70ee3951c4f64ff1dee76d587ec"}], "note": "generated from official_source:examples/jsm/pipelines/MeshletDrawingPipeline.js"}
+{"query": "draco decoder ve", "relevant": [{"id": "c168fd2be5909e3d9cd3c3418bd0a411442b7dc1"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "is intersectObjects", "relevant": [{"id": "23934f31c6c8dcc709e020043e26619fb807eba3"}], "note": "generated from official_source:src/core/Raycaster.js"}
+{"query": "Matrix3.html .rotate( theta : number ) : Matrix3", "relevant": [{"id": "dfe3b5c5054bd49415b7b24380a1183fcfe09da0"}], "note": "generated from official_docs:docs/pages/Matrix3.html.md"}
+{"query": "SimplifyModifier modify", "relevant": [{"id": "bdd84e92535e94d07e9069631009a4e0ab0dfa78"}], "note": "generated from official_source:examples/jsm/modifiers/SimplifyModifier.js"}
+{"query": "Triangle.html .getInterpolation( point : Vector3, v1 : Vector3, v2 : Vector3, v3 : Vector3, target : Vector3 ) : Vector3", "relevant": [{"id": "28e0529892cba2bd4023e6fe5516bfcf40cd4d03"}], "note": "generated from official_docs:docs/pages/Triangle.html.md"}
+{"query": "draco decoder emscripten realloc buffer", "relevant": [{"id": "109aaca6ec78c7d10ef9f54e82b9ccc623aea1b4"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "Vector3 setComponent", "relevant": [{"id": "d08045385c652be2cca24cbeaf4db0241ceda79b"}], "note": "generated from official_source:src/math/Vector3.js"}
+{"query": "V GGX SmithCorrelated Anisotropic header", "relevant": [{"id": "64752dcde00fb4d153d00e6ba231cc9b7b2397f3"}], "note": "generated from official_source:src/nodes/functions/BSDF/V_GGX_SmithCorrelated_Anisotropic.js"}
+{"query": "tips Making the Canvas Transparent", "relevant": [{"id": "7c500bd857799e4c767989efdb3b4a91e11086c7"}], "note": "generated from official_docs:manual/pages/tips.html"}
+{"query": "LightProbeGridWebGL updateBoundingBox", "relevant": [{"id": "c4668a616f5bf699576c6f5819e792500555d7b3"}], "note": "generated from official_source:examples/jsm/lighting/LightProbeGridWebGL.js"}
+{"query": "SculptorMesh initTopology", "relevant": [{"id": "3e376c432b24d10d03e8e26dcd23e73442dc259c"}], "note": "generated from official_source:examples/jsm/misc/SculptorMesh.js"}
+{"query": "EXRExporter supportedDT", "relevant": [{"id": "72cfe10a0f018ca1af80cc5adf170f985a4ab207"}], "note": "generated from official_source:examples/jsm/exporters/EXRExporter.js"}
+{"query": "InteractiveGroup disconnect", "relevant": [{"id": "38fd5c3b2c2c8e9177634a35c2c994df3b55ea5b"}], "note": "generated from official_source:examples/jsm/interactive/InteractiveGroup.js"}
+{"query": "TileShadowNode.html new TileShadowNode( light : Light, options : Object )", "relevant": [{"id": "d94b616e5320b4d1849cbbfa450dd39e92baf007"}], "note": "generated from official_docs:docs/pages/TileShadowNode.html.md"}
+{"query": "AmmoPhysics.html AmmoPhysics", "relevant": [{"id": "120d250f66eac55ebeb1c352336268323089edff"}], "note": "generated from official_docs:docs/pages/AmmoPhysics.html.md"}
+{"query": "ColladaComposer prepareAnimationData", "relevant": [{"id": "55d4b26e0bf55f78cab0cc717fff124e6cbf5f18"}], "note": "generated from official_source:examples/jsm/loaders/collada/ColladaComposer.js"}
+{"query": "LightProbeGridHelper dispose", "relevant": [{"id": "6f37e32cab66d2212e9c330927d623908bd2c604"}], "note": "generated from official_source:examples/jsm/helpers/LightProbeGridHelper.js"}
+{"query": "Volume.html Import", "relevant": [{"id": "4adfda1ef8bdbb1c8a4aed127e6f06b090e4a022"}], "note": "generated from official_docs:docs/pages/Volume.html.md"}
+{"query": "Object3D.html .rotateY( angle : number ) : Object3D", "relevant": [{"id": "9cf8d7ab9f79c89553a9ca894fa2397f9b319e60"}], "note": "generated from official_docs:docs/pages/Object3D.html.md"}
+{"query": "chevrotain module min An", "relevant": [{"id": "6ee5f12d1fcd3b90554f75d19a56a1a4b5057aec"}], "note": "generated from official_source:examples/jsm/libs/chevrotain.module.min.js"}
+{"query": "HemisphereLightNode update", "relevant": [{"id": "723c34ac762db0a8b069b346e99f68f8a60a529e"}], "note": "generated from official_source:src/nodes/lighting/HemisphereLightNode.js"}
+{"query": "RectAreaLight.html .power : number", "relevant": [{"id": "d11d3d17fea64375cf5da378e6740d6af98e4f97"}], "note": "generated from official_docs:docs/pages/RectAreaLight.html.md"}
+{"query": "draco decoder createWasm", "relevant": [{"id": "0a7222566753c6c904eae9cadd19920877f8a678"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "Line.html .morphTargetDictionary : Object.<string, number> | undefined", "relevant": [{"id": "8a587034f27fb603a8a8249d61c3dcd49ebb6404"}], "note": "generated from official_docs:docs/pages/Line.html.md"}
+{"query": "MD2CharacterComplex enableShadows", "relevant": [{"id": "05ae2c8532e04bb8968879c8c005b824acb2afd5"}], "note": "generated from official_source:examples/jsm/misc/MD2CharacterComplex.js"}
+{"query": "global.html .createBatchingMatrixNode( matricesTexture : Texture, id : Node.<uint> ) : Node.<mat4>", "relevant": [{"id": "b435b0481b097111f9b05fecbe6ea9d0e8ae689c"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "PointLightDataNode.html Source", "relevant": [{"id": "8938f272fbcb0a71023b5c9e0b0087a6700445ae"}], "note": "generated from official_docs:docs/pages/PointLightDataNode.html.md"}
+{"query": "draco decoder bf", "relevant": [{"id": "8f293b6ea8a8ae9761d97dfec5284a3ac512be9c"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "draco decoder Xb", "relevant": [{"id": "8aca6597d3b405e4e6813acf57818f3f8bb77bb2"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "Mesh computeIntersections", "relevant": [{"id": "909a109971de0ee15bb9e6bb0b10a87f18af1f34"}], "note": "generated from official_source:src/objects/Mesh.js"}
+{"query": "basis transcoder floatReadValueFromPointer", "relevant": [{"id": "5389014087ad7931ab20cca278f90fbe92fd2c6a"}], "note": "generated from official_source:examples/jsm/libs/basis/basis_transcoder.js"}
+{"query": "debugging-javascript Debugging JavaScript", "relevant": [{"id": "bc0b741d3c236ffab659b465586dbcbb8b1a82fd"}], "note": "generated from official_docs:manual/pages/debugging-javascript.html"}
+{"query": "Quaternion fromBufferAttribute", "relevant": [{"id": "f0721fcd33c9bc86ae7560cb029b54701caeb4d5"}], "note": "generated from official_source:src/math/Quaternion.js"}
+{"query": "SubBuildNode.html new SubBuildNode( node : Node, name : string, nodeType : string )", "relevant": [{"id": "4f85d21aa15fcfe97344236c39787c017346083d"}], "note": "generated from official_docs:docs/pages/SubBuildNode.html.md"}
+{"query": "GTAONode.html GTAONode", "relevant": [{"id": "4ec73e084104621115644af3b741e576ec1d7477"}], "note": "generated from official_docs:docs/pages/GTAONode.html.md"}
+{"query": "draco decoder wf", "relevant": [{"id": "0e6c5ec7d9b3e061380fcb7c180d72681a932dc5"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "ShadowMesh.html Import", "relevant": [{"id": "a9dd3b638cb8d56e53a564e62239e3dcf555b1a5"}], "note": "generated from official_docs:docs/pages/ShadowMesh.html.md"}
+{"query": "GPUComputePassDescriptor reset", "relevant": [{"id": "f9aefa3cf89a64b4eeac13fc0ac7e152c0ce6d41"}], "note": "generated from official_source:src/renderers/webgpu/descriptors/GPUComputePassDescriptor.js"}
+{"query": "module-VoronoiNoise.html .voronoi2d( p : Node.<vec2>, time : Node.<float> ) : Node.<float>", "relevant": [{"id": "62376a3c1cde2cf1ae12c90c8e5ad129e4ec1236"}], "note": "generated from official_docs:docs/pages/module-VoronoiNoise.html.md"}
+{"query": "AnimationMixer removeInactiveBindingsForAction", "relevant": [{"id": "72d1b93bad1906ed1b306886334e45081cdf3653"}], "note": "generated from official_source:src/animation/AnimationMixer.js"}
+{"query": "module-FilmShader.html .FilmShader : ShaderMaterial~Shader (inner, constant)", "relevant": [{"id": "18d61c021cb458ffeb3c73ef3639ef504b56292b"}], "note": "generated from official_docs:docs/pages/module-FilmShader.html.md"}
+{"query": "EllipseCurve.html .xRadius : number", "relevant": [{"id": "0e5fbe1048f88978b50ea8ed7c9fb90555e4dc0d"}], "note": "generated from official_docs:docs/pages/EllipseCurve.html.md"}
+{"query": "WebGLBindingStates saveCache", "relevant": [{"id": "34dfc861816862466c20753ea7f4cc0e81479606"}], "note": "generated from official_source:src/renderers/webgl/WebGLBindingStates.js"}
+{"query": "JoltPhysics setupCollisionFiltering", "relevant": [{"id": "a58f001a24c5047b6a79cbe259cc6c6cde95936b"}], "note": "generated from official_source:examples/jsm/physics/JoltPhysics.js"}
+{"query": "load-obj Loading a .OBJ File", "relevant": [{"id": "d978a7d9b83cc7366b6f381762d7428c37b86aff"}], "note": "generated from official_docs:manual/pages/load-obj.html"}
+{"query": "VXGISceneCollector processMesh", "relevant": [{"id": "e0a2007817f8e426852a3562fd4d5895f8c4b7cf"}], "note": "generated from official_source:examples/jsm/lighting/vxgi/VXGISceneCollector.js"}
+{"query": "CodeNode generate", "relevant": [{"id": "d359cb248e1f51e85b86c97badaf8a0f9dfa4011"}], "note": "generated from official_source:src/nodes/code/CodeNode.js"}
+{"query": "draco decoder Nh", "relevant": [{"id": "ce4bbf91e64010f382d986f94bd68c9279101145"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "TransformControlsRoot constructor", "relevant": [{"id": "c40d352e9acc1f3593dbcd54cabb79a1b9a5e049"}], "note": "generated from official_source:examples/jsm/controls/TransformControls.js"}
+{"query": "chevrotain module min e", "relevant": [{"id": "b5f861878ced72c36ad1113359ad3706171df58b"}], "note": "generated from official_source:examples/jsm/libs/chevrotain.module.min.js"}
+{"query": "GLSLNodeBuilder enableSubGroups", "relevant": [{"id": "4a7018da51f76a0954e0153fb6ce0e04e92fc9f1"}], "note": "generated from official_source:src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js"}
+{"query": "GLSLNodeBuilder.html .generateTextureBias( texture : Texture, textureProperty : string, uvSnippet : string, biasSnippet : string, depthSnipp", "relevant": [{"id": "826432864e91ed5d75ac109350cac6c218a880be"}], "note": "generated from official_docs:docs/pages/GLSLNodeBuilder.html.md"}
+{"query": "InterleavedBufferAttribute setW", "relevant": [{"id": "8ddfc2981df1292f31d92cc3079287502c27ec94"}], "note": "generated from official_source:src/core/InterleavedBufferAttribute.js"}
+{"query": "utif module a7", "relevant": [{"id": "33b40c869cb38e2a29d30af7b504e6049592863b"}], "note": "generated from official_source:examples/jsm/libs/utif.module.js"}
+{"query": "SculptorTools toolCrease", "relevant": [{"id": "12227ccd6ad4091ce4baf6bf76e0a3309906010e"}], "note": "generated from official_source:examples/jsm/misc/SculptorTools.js"}
+{"query": "EXRExporter wenc16", "relevant": [{"id": "3ed1272c9bb1508078baceb0e1b92a7f51c91db4"}], "note": "generated from official_source:examples/jsm/exporters/EXRExporter.js"}
+{"query": "MD2Character setAnimation", "relevant": [{"id": "454f15af60f2f9f8687118c466b3b0c846d3f699"}], "note": "generated from official_source:examples/jsm/misc/MD2Character.js"}
+{"query": "LineBasicMaterial header", "relevant": [{"id": "d3b13751c4c4e3ba7044bd8b4161fdb658af25a1"}], "note": "generated from official_source:src/materials/LineBasicMaterial.js"}
+{"query": "draco decoder Hh", "relevant": [{"id": "91a3b2a74e78e7bd045f55d69b0128fc2c0417a3"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "PerspectiveCamera.html .getEffectiveFOV() : number", "relevant": [{"id": "9abc9fa317899e081eb1b420819e196a0b88e172"}], "note": "generated from official_docs:docs/pages/PerspectiveCamera.html.md"}
+{"query": "Shape.html .getPointsHoles( divisions : number ) : Array.<Array.<Vector2>>", "relevant": [{"id": "cc71fe4d502cecddf809b374d90125d310b9801c"}], "note": "generated from official_docs:docs/pages/Shape.html.md"}
+{"query": "StackTrace getError", "relevant": [{"id": "d7e5dc329a5065e48c855d044b7ca23159de75b7"}], "note": "generated from official_source:src/nodes/core/StackTrace.js"}
+{"query": "AnimationClip.html .blendMode : NormalAnimationBlendMode | AdditiveAnimationBlendMode", "relevant": [{"id": "b41f5c8b1cff61d52bdf0f4a06475d18382c5ed0"}], "note": "generated from official_docs:docs/pages/AnimationClip.html.md"}
+{"query": "LightProbeGrid constructor", "relevant": [{"id": "3c5f7a809018690fa9fdd273d581034bc5fdc20b"}], "note": "generated from official_source:examples/jsm/lighting/LightProbeGrid.js"}
+{"query": "LensflareMesh.html Code Example", "relevant": [{"id": "ffd9348468208c758fba0306c01fd0b1fc42f28b"}], "note": "generated from official_docs:docs/pages/LensflareMesh.html.md"}
+{"query": "Vector4.html .addVectors( a : Vector4, b : Vector4 ) : Vector4", "relevant": [{"id": "1cec43a686555d1f414bb79b78c1649030a44e21"}], "note": "generated from official_docs:docs/pages/Vector4.html.md"}
+{"query": "draco decoder Cg", "relevant": [{"id": "7799a9ae661bdcacd4a8d6e2f4e285c3c3f168e6"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "RenderTarget.html .copy( source : RenderTarget ) : RenderTarget", "relevant": [{"id": "edda8ea2cf7b6c2d3b93f6c2b312e12fa5c5cfa2"}], "note": "generated from official_docs:docs/pages/RenderTarget.html.md"}
+{"query": "TextureNode generateSnippet", "relevant": [{"id": "908922de871d08f0b9d75cbe2b18e32f1a9dccac"}], "note": "generated from official_source:src/nodes/accessors/TextureNode.js"}
+{"query": "Camera header", "relevant": [{"id": "e7fc1efd090d059919cf63b1b5ede841e0032989"}], "note": "generated from official_source:src/nodes/accessors/Camera.js"}
+{"query": "BufferGeometryUtils calculateMorphedAttributeData", "relevant": [{"id": "d6dc7bcfff34da080ef2bf2573cf60f4894b44e6"}], "note": "generated from official_source:examples/jsm/utils/BufferGeometryUtils.js"}
+{"query": "2d platformer anti patterns Process", "relevant": [{"id": "758e455651ab8b1318ffb5345ff3f2fb918f4c64"}], "note": "generated from anti_patterns:2d_platformer_anti_patterns.md"}
+{"query": "ComputeStats constructor", "relevant": [{"id": "15ea088b2d1e4db24d1594d5e5ff0681937da5f4"}], "note": "generated from official_source:examples/jsm/inspector/RendererInspector.js"}
+{"query": "USDZExporter.html .parseAsync( scene : Object3D, options : USDZExporter~Options ) : Promise.<ArrayBuffer> (async)", "relevant": [{"id": "836a74def5c68b5a6ed72527d14cdc50889f589f"}], "note": "generated from official_docs:docs/pages/USDZExporter.html.md"}
+{"query": "EXRExporter compressRLE", "relevant": [{"id": "6c52436a17e7ec6d5ab1a80a7079f6cb50e84622"}], "note": "generated from official_source:examples/jsm/exporters/EXRExporter.js"}
+{"query": "RenderList reversePainterSortStable", "relevant": [{"id": "7d4d0f103cf771fc4931333e5fde3c808e55a687"}], "note": "generated from official_source:src/renderers/common/RenderList.js"}
+{"query": "utif module a0", "relevant": [{"id": "4f738bcb651cc1ca4c036aafe006a70f6448372e"}], "note": "generated from official_source:examples/jsm/libs/utif.module.js"}
+{"query": "LightProbeHelper dispose", "relevant": [{"id": "945deea6f33ad8003eb30743d9865ae55c43168a"}], "note": "generated from official_source:examples/jsm/helpers/LightProbeHelperGPU.js"}
+{"query": "MTLLoader.html Code Example", "relevant": [{"id": "0f832674b86a0ec86cdb5f18ceccc9eadc28a2fa"}], "note": "generated from official_docs:docs/pages/MTLLoader.html.md"}
+{"query": "chevrotain module min Lo", "relevant": [{"id": "0f49876d661680c3e5ef69f1fa939c6dbae062ca"}], "note": "generated from official_source:examples/jsm/libs/chevrotain.module.min.js"}
+{"query": "AudioLoader header", "relevant": [{"id": "9a8eddb0e2ec8b0e50ef8b9f5364b8533bbf7f6a"}], "note": "generated from official_source:src/loaders/AudioLoader.js"}
+{"query": "module-ColorSpaces.html .ColorSpaceImpl", "relevant": [{"id": "0f55b42dcd43f8748e25c81067b379aa849ba0b7"}], "note": "generated from official_docs:docs/pages/module-ColorSpaces.html.md"}
+{"query": "CarGenerator roundedRect", "relevant": [{"id": "de5e760285d489c8ec2edecbbb583eb75af84a87"}], "note": "generated from official_source:examples/jsm/generators/city/CarGenerator.js"}
+{"query": "HDRLoader.html .parse( buffer : ArrayBuffer ) : DataTextureLoader~TexData", "relevant": [{"id": "2dc671f579541c966eed593116f72d6acb1f0516"}], "note": "generated from official_docs:docs/pages/HDRLoader.html.md"}
+{"query": "GaussianSplat createGeometry", "relevant": [{"id": "ed2e771f5cdaeb224e606d306147ea8c32206e35"}], "note": "generated from official_source:examples/jsm/objects/GaussianSplat.js"}
+{"query": "BatchedMesh.html .setInstanceCount( maxInstanceCount : number )", "relevant": [{"id": "2c1cda5de6ef99ab1f0c7390845d2818ba0128fd"}], "note": "generated from official_docs:docs/pages/BatchedMesh.html.md"}
+{"query": "Tokenizer skip", "relevant": [{"id": "0a77459892e3531c52aa120dc95c1e24cdc292d7"}], "note": "generated from official_source:examples/jsm/transpiler/GLSLDecoder.js"}
+{"query": "NURBSSurface.html Import", "relevant": [{"id": "d2403d188528b0be520df69ca631bd3688cbaf51"}], "note": "generated from official_docs:docs/pages/NURBSSurface.html.md"}
+{"query": "FramebufferTexture.html .minFilter : NearestFilter | NearestMipmapNearestFilter | NearestMipmapLinearFilter | LinearFilter | LinearMipmapNea", "relevant": [{"id": "5cd3f72392dc15a3ca52bdf9bfe6252214bdd928"}], "note": "generated from official_docs:docs/pages/FramebufferTexture.html.md"}
+{"query": "MeshToonMaterial.html .displacementMap : Texture", "relevant": [{"id": "4c54b4efc3bbdcfe19fb7b6489911abb0d4e0306"}], "note": "generated from official_docs:docs/pages/MeshToonMaterial.html.md"}
+{"query": "basis transcoder UTF8ToString", "relevant": [{"id": "ffb749ba992fc27ab97e447d0046634af1d7db4f"}], "note": "generated from official_source:examples/jsm/libs/basis/basis_transcoder.js"}
+{"query": "ColladaParser getElementsByTagName", "relevant": [{"id": "b33e1641d7d42e61f4a1b501e49c7636f3f2837b"}], "note": "generated from official_source:examples/jsm/loaders/collada/ColladaParser.js"}
+{"query": "TileShadowNode updateLightDirection", "relevant": [{"id": "2250fae7151f37ca351e1c50e36e6dcb6efcefa8"}], "note": "generated from official_source:examples/jsm/tsl/shadows/TileShadowNode.js"}
+{"query": "global.html .renderObjectFunction( object : Object3D, scene : Scene, camera : Camera, geometry : BufferGeometry, material : Material, group ", "relevant": [{"id": "683a202e51d3b99144d603939fb4e110a7bebae8"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "FBXTreeParser parseMaterials", "relevant": [{"id": "8f19482db0a6806112286ddad024b0981fea32ea"}], "note": "generated from official_source:examples/jsm/loaders/FBXLoader.js"}
+{"query": "for generate", "relevant": [{"id": "2f0643a2e7e8a28b4b62f8c8de5d5ae8d522fdd5"}], "note": "generated from official_source:src/nodes/core/AttributeNode.js"}
+{"query": "TrackballControls checkDistances", "relevant": [{"id": "91b9be02926753c1a6ebb3c1b87a89c69fc98eef"}], "note": "generated from official_source:examples/jsm/controls/TrackballControls.js"}
+{"query": "LDrawLoader.html .setFileMap( fileMap : Object.<string, string> ) : LDrawLoader", "relevant": [{"id": "354f29f2214719764f7015a21a9c6f6ed46c37e1"}], "note": "generated from official_docs:docs/pages/LDrawLoader.html.md"}
+{"query": "OperatorNode constructor", "relevant": [{"id": "7333c5cda3ca5a78110bb2dfa647c2fc05789c3d"}], "note": "generated from official_source:src/nodes/math/OperatorNode.js"}
+{"query": "SatVibranceModule header", "relevant": [{"id": "87049c1223d0ac49b87f6796ddf9775cd0ed5d72"}], "note": "generated from official_source:examples/jsm/inspector/extensions/color-grading/modules/SatVibranceModule.js"}
+{"query": "TSL.html .subgroupAny( e : boolean ) : bool", "relevant": [{"id": "29f172d7434e5ccf490b8f86ea73e71ef1470b5b"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "Vector4.html .getComponent( index : number ) : number", "relevant": [{"id": "f82b2d649c8961699151e34bce88ee82df9d5417"}], "note": "generated from official_docs:docs/pages/Vector4.html.md"}
+{"query": "llms-full GLSL to TSL Mapping", "relevant": [{"id": "0dc8864208297217559298dd4feb5e51540a7563"}], "note": "generated from official_docs:docs/llms-full.txt"}
+{"query": "Matrix4 makePerspective", "relevant": [{"id": "57c428cebacc8f532d702f0a2697c359548df3e5"}], "note": "generated from official_source:src/math/Matrix4.js"}
+{"query": "BleachBypass header", "relevant": [{"id": "0ef45bacc71b6a1fec901f3b58212d99f59f7870"}], "note": "generated from official_source:examples/jsm/tsl/display/BleachBypass.js"}
+{"query": "JoinNode.html .generateNodeType( builder : NodeBuilder ) : string", "relevant": [{"id": "c33a8ce59d955cfd653ac07fc2b0fb25b4a62e07"}], "note": "generated from official_docs:docs/pages/JoinNode.html.md"}
+{"query": "unwrapUVs hasOverlap", "relevant": [{"id": "32b93379be7a14694be3f50551a74ebf2dedd674"}], "note": "generated from official_source:examples/jsm/utils/unwrapUVs.js"}
+{"query": "ReflectorBaseNode updateReference", "relevant": [{"id": "cd07f9f81ab07ea732e54d1f0cedf8961a3e895e"}], "note": "generated from official_source:src/nodes/utils/ReflectorNode.js"}
+{"query": "GLTFMaterialsTransmissionExtension extendMaterialParams", "relevant": [{"id": "9766c442cfd25d8830c2d580508af093f23fa4c4"}], "note": "generated from official_source:examples/jsm/loaders/GLTFLoader.js"}
+{"query": "chevrotain module min Dr", "relevant": [{"id": "0951ad98cfdc57630d7506bb641d4b740e04a472"}], "note": "generated from official_source:examples/jsm/libs/chevrotain.module.min.js"}
+{"query": "OITPassNode setup", "relevant": [{"id": "1cb65890484e54ef04da7a0f4d197d551924f81e"}], "note": "generated from official_source:examples/jsm/tsl/display/OITPassNode.js"}
+{"query": "BufferAttribute setX", "relevant": [{"id": "4a5d8067b3c75137040f3959484985064807abb4"}], "note": "generated from official_source:src/core/BufferAttribute.js"}
+{"query": "is bezierCurveTo", "relevant": [{"id": "282b4f41c0a11af66d4c1b2ffb1a77f7c3d52689"}], "note": "generated from official_source:src/extras/core/ShapePath.js"}
+{"query": "CodeNode.html CodeNode", "relevant": [{"id": "09e57a07d2ece1d3619a3095b09343567148a5aa"}], "note": "generated from official_docs:docs/pages/CodeNode.html.md"}
+{"query": "ClusteredLightsNode.html .getClusterLightCount( zSliceNode : Node.<int> ) : Node.<int>", "relevant": [{"id": "0a99e29de4fa2ad8a3c663177cd9aff0208820a8"}], "note": "generated from official_docs:docs/pages/ClusteredLightsNode.html.md"}
+{"query": "TextureNode.html .generateSnippet( builder : NodeBuilder, textureProperty : string, uvSnippet : string, levelSnippet : string, biasSnippet :", "relevant": [{"id": "37035665efef4f5dca0483749b1887e36653deec"}], "note": "generated from official_docs:docs/pages/TextureNode.html.md"}
+{"query": "Vector3.html .unproject( camera : Camera ) : Vector3", "relevant": [{"id": "a96048b09adf4a6c5f600147cd1e0c3d49f90715"}], "note": "generated from official_docs:docs/pages/Vector3.html.md"}
+{"query": "Backend header", "relevant": [{"id": "e527e94a9284ca6b812765e67fd3b577dadc7467"}], "note": "generated from official_source:src/renderers/common/Backend.js"}
+{"query": "Color.html .getStyle( colorSpace : string ) : string", "relevant": [{"id": "ae14b2afdddcb0f9c69339f456aa0b9a259b8c67"}], "note": "generated from official_docs:docs/pages/Color.html.md"}
+{"query": "LightProbeGridWebGL ensureScene", "relevant": [{"id": "49840df6ca201af3c189890b7ed0132267b3595c"}], "note": "generated from official_source:examples/jsm/lighting/LightProbeGridWebGL.js"}
+{"query": "global.html .createEvent( type : string, callback : function ) : EventNode", "relevant": [{"id": "3f57d6c541ab6b674dca25265624c3f571831f98"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "PoissonDenoiseShader generateDenoiseSamples", "relevant": [{"id": "efaaa1220d1d97e34cd53b6c00725e6a4bbbcbb6"}], "note": "generated from official_source:examples/jsm/shaders/PoissonDenoiseShader.js"}
+{"query": "GLSLNodeBuilder getSubgroupSize", "relevant": [{"id": "411ba4c2d9a0b9e658eddd33edcd80f4a04ec46a"}], "note": "generated from official_source:src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js"}
+{"query": "morphinstance vertex glsl", "relevant": [{"id": "5ecd2cd8df72e8bc2a41edbe243f3af3cb9cf2cf"}], "note": "generated from official_source:src/renderers/shaders/ShaderChunk/morphinstance_vertex.glsl.js"}
+{"query": "draco decoder Mg", "relevant": [{"id": "7b0afef7776c6bde1a595541e54e9db7f1eb8e66"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}
+{"query": "WebGLUniforms setValueV1i", "relevant": [{"id": "97d6bf29903b6db588b23916c4a73cd81f17f414"}], "note": "generated from official_source:src/renderers/webgl/WebGLUniforms.js"}
+{"query": "TSL.html .morphReference( mesh : Mesh )", "relevant": [{"id": "baae5f46de8ccf44a6b4a0cd6ed3d0d0d2308266"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "AfterimagePass.html new AfterimagePass( damp : number )", "relevant": [{"id": "1540b6cc93a7ef2d93fe7a2123134c7f3cd84aaf"}], "note": "generated from official_docs:docs/pages/AfterimagePass.html.md"}
+{"query": "TubePainter updateEndCap", "relevant": [{"id": "db9cce52a560aa3fd44cdaa9600c1a58e509d407"}], "note": "generated from official_source:examples/jsm/misc/TubePainter.js"}
+{"query": "MaterialXSurfaceMappings toAttenuationDistance", "relevant": [{"id": "851af0da1746e01e8c867ec42aa6f3838ace7821"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXSurfaceMappings.js"}
+{"query": "Quaternion.html .toJSON() : Array.<number>", "relevant": [{"id": "7cdfae12fbf917509a6cf4fe178d41ad281b6061"}], "note": "generated from official_docs:docs/pages/Quaternion.html.md"}
+{"query": "USDLoader.html .load( url : string, onLoad : function, onProgress : onProgressCallback, onError : onErrorCallback )", "relevant": [{"id": "1aa149b5e67507932b55493eb7d12902cb484f4c"}], "note": "generated from official_docs:docs/pages/USDLoader.html.md"}
+{"query": "property", "relevant": [{"id": "452bc867d5b719bc5dcc6739791e81541320dffa"}], "note": "generated from official_docs:docs/search.json"}
+{"query": "ArrayElementNode.html new ArrayElementNode( node : Node, indexNode : Node )", "relevant": [{"id": "959f8a2bbba45b4d80e841bbc343db2421d11dd7"}], "note": "generated from official_docs:docs/pages/ArrayElementNode.html.md"}
+{"query": "GeometryParser parseGroups", "relevant": [{"id": "39e6dddf54fae540e04332e8525a244a55f01b89"}], "note": "generated from official_source:examples/jsm/loaders/LWOLoader.js"}
+{"query": "Object3D.html .getObjectById( id : number ) : Object3D | undefined", "relevant": [{"id": "501b706a7fb43beb90300b9c84cdba85d67b1793"}], "note": "generated from official_docs:docs/pages/Object3D.html.md"}
+{"query": "JoinNode generate", "relevant": [{"id": "ca0210a468adc0d89d09852c2615336b6b2bfd2b"}], "note": "generated from official_source:src/nodes/utils/JoinNode.js"}
+{"query": "GaussianSplatUtils createSphericalHarmonicsAttribute", "relevant": [{"id": "bfd1325d7a947db2b5f2af23898b4702a2ad2d9f"}], "note": "generated from official_source:examples/jsm/utils/GaussianSplatUtils.js"}
+{"query": "PLYLoader load", "relevant": [{"id": "2b5cb67d0026d3695a3ed345d4e72dcdf40a4821"}], "note": "generated from official_source:examples/jsm/loaders/PLYLoader.js"}
+{"query": "ArcballControls calculateAngularSpeed", "relevant": [{"id": "0f2b4b75cf6773a6904688241e6fb63e6c1cbaa8"}], "note": "generated from official_source:examples/jsm/controls/ArcballControls.js"}
+{"query": "USDZExporter buildAnimationTracks", "relevant": [{"id": "cc98dc10dd1ebbe6b66880efb88b72964e81ca0a"}], "note": "generated from official_source:examples/jsm/exporters/USDZExporter.js"}
+{"query": "ConvexHull constructor", "relevant": [{"id": "33d63d625f8973cb128e5b02a11010e340efe1f5"}], "note": "generated from official_source:examples/jsm/math/ConvexHull.js"}
+{"query": "MaterialXArchive createArchiveResolver", "relevant": [{"id": "4c680466b7418474024b3969840f3cb065fac44d"}], "note": "generated from official_source:examples/jsm/loaders/materialx/MaterialXArchive.js"}
+{"query": "TrackballControls.html new TrackballControls( object : Object3D, domElement : HTMLElement )", "relevant": [{"id": "0415639ac101a6d1242bf7fb543bc49e3b37e91b"}], "note": "generated from official_docs:docs/pages/TrackballControls.html.md"}
+{"query": "global.html .getNodeDefNames( category : string ) : Array.<string>", "relevant": [{"id": "dc991d9925c55badfb7cc96653964a6839658d98"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "normal fragment maps glsl", "relevant": [{"id": "277f1dc61d882f531b788363264dfd6451db0e2d"}], "note": "generated from official_source:src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js"}
+{"query": "should getTexture", "relevant": [{"id": "7eec5ddc97aa2dc54a8e7f2d6a42cb35ba8eca5b"}], "note": "generated from official_source:src/nodes/accessors/MaterialNode.js"}
+{"query": "TSL.html .subgroupBroadcast( e : number, id : number ) : number", "relevant": [{"id": "591566edb769bfa25003ad2d482e119cdf80088f"}], "note": "generated from official_docs:docs/pages/TSL.html.md"}
+{"query": "Matrix4 setPosition", "relevant": [{"id": "045840ab0cd8f4fca021d24ea08e9548782cc2b7"}], "note": "generated from official_source:src/math/Matrix4.js"}
+{"query": "Graph update", "relevant": [{"id": "51a8c9259ef0083f4bea2cfc14417773ee64edaa"}], "note": "generated from official_source:examples/jsm/inspector/ui/Graph.js"}
+{"query": "Ray.html .equals( ray : Ray ) : boolean", "relevant": [{"id": "cc3a6964b6e1085f97910f3116d52cb9d1c44a19"}], "note": "generated from official_docs:docs/pages/Ray.html.md"}
+{"query": "Timer header", "relevant": [{"id": "2ccf5b8f00d80c2cb6eb9491dcc861d4ee3c812c"}], "note": "generated from official_source:src/nodes/utils/Timer.js"}
+{"query": "ColladaComposer buildDeferredPivotAnimationTracks", "relevant": [{"id": "904936620d36cd1878bae912820426416fd09c32"}], "note": "generated from official_source:examples/jsm/loaders/collada/ColladaComposer.js"}
+{"query": "global.html .morphBase : UniformNode.<float> (constant)", "relevant": [{"id": "5adbc8395ae9691a39e6d2b9c6cf0fdbf9a5f6c1"}], "note": "generated from official_docs:docs/pages/global.html.md"}
+{"query": "VertexTangentsHelper.html VertexTangentsHelper", "relevant": [{"id": "859fd18d5ba26eda18be33bb70852cbe6c89d700"}], "note": "generated from official_docs:docs/pages/VertexTangentsHelper.html.md"}
+{"query": "CubeTexturePass.html Import", "relevant": [{"id": "fd34f02a8f5df8696b36ebd359871f142f006b27"}], "note": "generated from official_docs:docs/pages/CubeTexturePass.html.md"}
+{"query": "represents updateVector4", "relevant": [{"id": "39b459291676238141faf8e1527c5f2e03916450"}], "note": "generated from official_source:src/renderers/common/UniformsGroup.js"}
+{"query": "TSLGraphEditor getGraph", "relevant": [{"id": "38ded1df4cfdde9996a316b103b9c95b13eda8e9"}], "note": "generated from official_source:examples/jsm/inspector/extensions/tsl-graph/TSLGraphEditor.js"}
+{"query": "NodeBuilder.html .declareBeforeBlock( node : Node ) : StackNode | undefined", "relevant": [{"id": "1c1fb0303c87aa4399438d07889beec48a914b60"}], "note": "generated from official_docs:docs/pages/NodeBuilder.html.md"}
+{"query": "for getWorldPosition", "relevant": [{"id": "c9ce3b7e2b0548ff3b684c80db847673ada22ea3"}], "note": "generated from official_source:src/core/Object3D.js"}
+{"query": "RenderTarget.html .storeMultisampledStencilBuffer : boolean", "relevant": [{"id": "78e3c6731d0ec4d8d2e056b0d25087aeba7226f8"}], "note": "generated from official_docs:docs/pages/RenderTarget.html.md"}
+{"query": "CSM updateShadowBounds", "relevant": [{"id": "e12d0d0152d3f9156c059b96633fbf6c432bb314"}], "note": "generated from official_source:examples/jsm/csm/CSM.js"}
+{"query": "SharpenNode dispose", "relevant": [{"id": "8d9a9cf03d05aa88c529f621837810ea35d5ee08"}], "note": "generated from official_source:examples/jsm/tsl/display/SharpenNode.js"}
+{"query": "EventNode OnMaterialUpdate", "relevant": [{"id": "e6d4cb5607003e876a2bc292ebd412c91fa386af"}], "note": "generated from official_source:src/nodes/utils/EventNode.js"}
+{"query": "PackFloatNode header", "relevant": [{"id": "06d0fd2a963c56bb5b6e4baa3bfab4bcda01f65a"}], "note": "generated from official_source:src/nodes/math/PackFloatNode.js"}
+{"query": "BinaryReader constructor", "relevant": [{"id": "2d111579659db7494086a8739c035901acacda67"}], "note": "generated from official_source:examples/jsm/loaders/usd/USDCParser.js"}
+{"query": "earcut middleInside", "relevant": [{"id": "85f8af2a46548bb7fc244ab2d69e53ff10d87b1d"}], "note": "generated from official_source:src/extras/lib/earcut.js"}
+{"query": "draco decoder ii", "relevant": [{"id": "9ed93c92a6d3a32e7b75f6e5a3b55288bfa5e9dd"}], "note": "generated from official_source:examples/jsm/libs/draco/gltf/draco_decoder.js"}
+{"query": "EffectComposer.html Import", "relevant": [{"id": "63227617a902af39f1dab1bd0c068540304d269a"}], "note": "generated from official_docs:docs/pages/EffectComposer.html.md"}
+{"query": "llms-full Atomic", "relevant": [{"id": "4817f27bfdeeb7056e13b5042e4fe7dfbdb58aed"}], "note": "generated from official_docs:docs/llms-full.txt"}
+{"query": "of getTimestamp", "relevant": [{"id": "68e9f9d0b758e8f1efac5b660763be9132fb2f5e"}], "note": "generated from official_source:src/renderers/common/TimestampQueryPool.js"}
+{"query": "WebGLState setLineWidth", "relevant": [{"id": "6d5e03e4333428b443fb502bb10da55fcca2d8a1"}], "note": "generated from official_source:src/renderers/webgl-fallback/utils/WebGLState.js"}
+{"query": "draco decoder Eh", "relevant": [{"id": "a733a15df0100b82aa5b2df18185b97628112367"}], "note": "generated from official_source:examples/jsm/libs/draco/draco_decoder.js"}

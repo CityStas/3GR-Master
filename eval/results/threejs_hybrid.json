@@ -1,0 +1,60 @@
+{
+ "mode": "hybrid",
+ "cases": 118,
+ "evaluated": 104,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.4166666666666667,
+   "ndcg": 0.4519230769230769,
+   "mrr": 0.4519230769230769,
+   "hit": 0.4519230769230769
+  },
+  "3": {
+   "recall": 0.655448717948718,
+   "ndcg": 0.5665388096584558,
+   "mrr": 0.5512820512820513,
+   "hit": 0.6826923076923077
+  },
+  "5": {
+   "recall": 0.7371794871794872,
+   "ndcg": 0.6005213633488821,
+   "mrr": 0.5685897435897436,
+   "hit": 0.7596153846153846
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 791.29,
+  "p50": 830.17,
+  "p95": 1319.24,
+  "max": 1825.08
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 104,
+  "hit_rate": 0.7596153846153846
+ },
+ "negatives": {
+  "count": 14,
+  "leaked": 0,
+  "leak_rate": 0.0,
+  "mean_top1_score": -4.6973
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 100.25,
+ "warmup": true,
+ "engine": "threejs",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\threejs.jsonl",
+ "requested_mode": "hybrid"
+}

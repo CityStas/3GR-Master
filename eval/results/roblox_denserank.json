@@ -1,0 +1,60 @@
+{
+ "mode": "denserank",
+ "cases": 111,
+ "evaluated": 97,
+ "empty_relevant": 0,
+ "errors": [],
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "metrics": {
+  "1": {
+   "recall": 0.39524503212311374,
+   "ndcg": 0.422680412371134,
+   "mrr": 0.422680412371134,
+   "hit": 0.422680412371134
+  },
+  "3": {
+   "recall": 0.5482780516958016,
+   "ndcg": 0.5032859290622692,
+   "mrr": 0.5,
+   "hit": 0.5876288659793815
+  },
+  "5": {
+   "recall": 0.6085275661138503,
+   "ndcg": 0.528207504797129,
+   "mrr": 0.5108247422680412,
+   "hit": 0.6391752577319587
+  }
+ },
+ "saturated_k": [],
+ "latency_ms": {
+  "mean": 1637.72,
+  "p50": 1695.74,
+  "p95": 2371.36,
+  "max": 2567.53
+ },
+ "prompt_budget": {
+  "max_total_chars": 14000,
+  "per_chunk_chars": 2600,
+  "evaluated": 97,
+  "hit_rate": 0.6391752577319587
+ },
+ "negatives": {
+  "count": 14,
+  "leaked": 0,
+  "leak_rate": 0.0,
+  "mean_top1_score": -4.1134
+ },
+ "degraded": {
+  "dense_failures": 0,
+  "rerank_failures": 0
+ },
+ "seconds": 186.75,
+ "warmup": true,
+ "engine": "roblox",
+ "dataset": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\eval\\rag\\roblox.jsonl",
+ "requested_mode": "denserank"
+}
