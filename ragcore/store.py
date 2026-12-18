@@ -169,6 +169,12 @@ class IndexStore:
         self._lock = threading.RLock()
         self._vec_cache: np.ndarray | None = None
         self._ids_cache: list[str] | None = None
+        # Signature of the DB files the cached matrix was read from. A separate process
+        # (`index.cmd`, the MCP server's own project sync) writes in WAL mode, so the
+        # main file's mtime alone does not move until a checkpoint - the -wal file is
+        # part of the signature. Without this a long-lived MCP server kept answering
+        # dense searches from a matrix that predates the re-index.
+        self._vec_sig = None
         self._cols = columns(profile)
         self.BM25_WEIGHTS = profile.bm25_weights
         self._conn = open_connection(self.db_path, profile)
@@ -181,6 +187,7 @@ class IndexStore:
         with self._lock:
             self._vec_cache = None
             self._ids_cache = None
+            self._vec_sig = None
 
     def preload(self) -> None:
         """Pull the vector matrix into RAM now instead of on the first dense search.
@@ -290,11 +297,41 @@ class IndexStore:
                 rows = self._conn.execute("SELECT DISTINCT path FROM chunks")
             return [r["path"] for r in rows]
 
+    # -- meta --------------------------------------------------------------
+    def meta_get(self, key: str, default=None):
+        """Read one `meta` value (e.g. `project_root` recorded by the project indexer)."""
+        with self._lock:
+            row = self._conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+        return row["value"] if row else default
+
+    def meta_set(self, key: str, value) -> None:
+        with self._lock:
+            self._conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES (?,?)",
+                               (key, str(value)))
+            self._conn.commit()
+
     # -- vectors -----------------------------------------------------------
+    def _db_signature(self):
+        """`(mtime_ns, size)` of the DB and its WAL, enough to spot an external writer."""
+        sig = []
+        for p in (self.db_path, Path(str(self.db_path) + "-wal")):
+            try:
+                st = p.stat()
+                sig.append((st.st_mtime_ns, st.st_size))
+            except OSError:
+                sig.append(None)
+        return tuple(sig)
+
     def _load_vectors(self):
+        sig = self._db_signature()
         with self._lock:
             if self._vec_cache is not None:
-                return self._vec_cache, self._ids_cache
+                if self._vec_sig == sig:
+                    return self._vec_cache, self._ids_cache
+                # Another connection (indexer, project sync, `index.cmd`) wrote since
+                # this matrix was read; reload instead of answering from stale vectors.
+                self._vec_cache = None
+                self._ids_cache = None
             rows = list(self._conn.execute("SELECT id,vec FROM chunks WHERE vec IS NOT NULL ORDER BY rowid"))
         if not rows:
             # Deliberately NOT cached: `gs *-index --vectors` fills the table from another
@@ -312,6 +349,7 @@ class IndexStore:
         np.divide(mat, norms, out=mat, where=norms > 0)
         self._vec_cache = mat
         self._ids_cache = ids
+        self._vec_sig = sig
         return mat, ids
 
     def dense_search(self, qv, top_k: int = 20, filters: dict | None = None) -> list[tuple[str, float]]:
@@ -380,7 +418,7 @@ class IndexStore:
                     out[r["id"]] = _row_to_chunk(r, self.profile)
         return out
 
-    def chunks_without_vectors(self, limit: int = 0) -> list[tuple[str, str]]:
+    def chunks_without_vectors(self, limit: int = 0, source: str | None = None) -> list[tuple[str, str]]:
         """`(id, text)` for every chunk whose `vec` is NULL, oldest rowid first.
 
         These are the chunks stored while the embedding server was down (`_flush` falls
@@ -388,11 +426,16 @@ class IndexStore:
         lexical-only forever, because a re-index sees an unchanged mtime+sha and skips
         the file - so `dense_search` silently never returns them.
         """
-        sql = "SELECT id, text FROM chunks WHERE vec IS NULL ORDER BY rowid"
+        sql = "SELECT id, text FROM chunks WHERE vec IS NULL"
+        params: list = []
+        if source:
+            sql += " AND source=?"
+            params.append(source)
+        sql += " ORDER BY rowid"
         if limit:
             sql += f" LIMIT {int(limit)}"
         with self._lock:
-            return [(r["id"], r["text"]) for r in self._conn.execute(sql)]
+            return [(r["id"], r["text"]) for r in self._conn.execute(sql, params)]
 
     def set_vectors(self, ids: list[str], vectors: np.ndarray) -> int:
         """Fill in `vec` for existing chunks. Text and FTS rows are left untouched."""

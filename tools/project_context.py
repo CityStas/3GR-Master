@@ -174,10 +174,12 @@ def main(argv: list[str]) -> int:
             print(f'set "GS_PROJECT={info["project"]}"')
             print(f'set "GS_ENGINE={info["engine"]}"')
             print(f'set "GS_ENGINE_SOURCE={info["engine_source"]}"')
+            print(f'set "GS_PROFILE={info["profile"]}"')
         else:
             print('set "GS_PROJECT="')
             print('set "GS_ENGINE="')
             print('set "GS_ENGINE_SOURCE="')
+            print('set "GS_PROFILE="')
     else:
         # JSON is the default, not an opt-in: the callers that need a shell snippet are
         # the exception, and a resolver that prints nothing unless asked is a trap.

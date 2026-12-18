@@ -199,6 +199,30 @@ def profile_for(engine: str | None) -> Path:
     return REPO / PROFILE_BY_ENGINE[normalise_engine(engine)]
 
 
+def resolve_project_dir(marker: Path, cwd: Path, engine: str) -> Path:
+    """Which directory is "the project" - the one the pointer and the MCP servers use.
+
+    `engine.json` can sit on the project (`projects/roblox/skateshop/engine.json`)
+    or on the engine folder (`projects/roblox/engine.json`). In the second case the
+    project is the FIRST folder under `projects/<engine>/` on the way down to cwd -
+    not the engine folder (which is a container of projects) and not cwd (which may
+    be `.../ds_port/src/`). Without this the pointer named `projects/roblox` and
+    every project MCP server resolved the wrong tree.
+    """
+    if marker is None:
+        return Path(cwd).resolve()
+    marker = Path(marker).resolve()
+    cwd = Path(cwd).resolve()
+    engine_parent = (REPO / "projects" / engine_folder(engine)).resolve()
+    if marker != engine_parent:
+        return marker
+    try:
+        rel = cwd.relative_to(engine_parent)
+    except ValueError:
+        return marker
+    return engine_parent / rel.parts[0] if rel.parts else marker
+
+
 def repo_rel(path: Path | str) -> str:
     """Path as the pointer file stores it: relative to the repo root, POSIX slashes."""
     p = Path(path).resolve()

@@ -223,6 +223,18 @@ class Indexer:
                 removed = self.store.delete_paths(gone)
                 rep.pruned = len(gone)
                 self._log(f"  - pruned {len(gone)} file(s) no longer in {source} ({removed} chunks)")
+        # Remember WHICH project the `project` source belongs to. Every engine DB keeps
+        # its own project chunks, and `data/active_project.txt` can point at another
+        # project (or another engine) at any time - without this stamp a stale project
+        # corpus is indistinguishable from the active one. Written only when it changes:
+        # an unconditional write would bump the DB mtime on every sync and force the
+        # long-lived MCP server to reload its vector matrix for nothing.
+        if source == "project" and rep.scanned:
+            root_s = str(Path(root).resolve())
+            if self.store.meta_get("project_root") != root_s:
+                self.store.meta_set("project_root", root_s)
+            if self.store.meta_get("project_engine") != self.profile.name:
+                self.store.meta_set("project_engine", self.profile.name)
         rep.seconds = time.time() - t0
         return rep
 

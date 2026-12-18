@@ -31,6 +31,8 @@ Do not mix engines in one answer. If the engine is missing or unclear, stop and 
 - In WorkBuddy the RAG is an MCP tool and it is enabled for all three engines - the same
   index answers a cloud model and the local one. If a `*_rag_search` tool is missing from
   the session, say so instead of answering from memory.
+- If `threejs_rag_search` returns a `degraded` list (embedding server or reranker down),
+  say so in the answer - a lexical-only ranking is not the full hybrid result.
 
 When changing code:
 1. inspect current imports and package version;
@@ -49,14 +51,25 @@ the path first (`ls`), because a path is not evidence it exists. There is no bri
 and no brief filename convention: never assume a task file exists (see "Which game you
 are in" below).
 
-The MCP servers are a knowledge base, not a filesystem. `threejs-rag` indexes only the
-pinned Three.js corpus (official docs, the r187 source tree, addons, cookbook) and
-`assets` only generates artefacts. Neither can read arbitrary local files and neither
-exposes MCP resources. So:
+The MCP servers are a knowledge base, not a filesystem. `threejs-rag` indexes the
+pinned Three.js corpus (official docs, the r187 source tree, addons, cookbook) plus the
+active project (`source="project"`), which the launcher and the MCP server itself
+re-index incrementally whenever the project is opened or changed - `threejs_rag_status`
+shows `project.in_sync`. `assets` only generates artefacts. Neither server can read
+arbitrary local files and neither exposes MCP resources. So:
 
 - never search RAG for a local path - it will return unrelated Three.js documentation;
 - never ask the user to paste a file that is already on disk - open it with `read`;
 - if a path does not resolve, say which path you tried, not that you lack the capability.
+
+**Images and the 4 MB request cap.** Cloud providers on a free account (Token Harbor)
+reject any request whose whole history + tools + base64 attachments exceed 4 MB with
+HTTP 413. Every `read` of a PNG puts its base64 into the history permanently, and a
+compaction keeps recent turns, so a few full-size screenshots can brick the session.
+`read` is fine for one or two small images (pi downscales to `inputLimits`), but for
+generated textures/sprites do not read them one by one just to look: inspect with a
+short Python/PIL script (size, mode, alpha bbox, mean colour) or read a downscaled
+JPEG preview, and check at most one contact sheet per pack.
 
 The working directory is the repository root, not the game directory. Reach a game with
 a relative path (`projects/three/<name>/...`) or with the absolute path the user supplied.

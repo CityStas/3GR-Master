@@ -20,29 +20,49 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from mcp.server.fastmcp import FastMCP  # noqa: E402
 
 from rbxmaster import config  # noqa: E402
+from rbxmaster.rag.profile import PROFILE  # noqa: E402
 from rbxmaster.rag.retriever import Retriever  # noqa: E402
 from rbxmaster.rag.store import IndexStore  # noqa: E402
+from ragcore import project_sync, services  # noqa: E402
 
 mcp = FastMCP("rbx-rag")
 _retriever: Retriever | None = None
+_LOCK = threading.RLock()
+_PREP_LOCK = threading.RLock()
 
 
 def _get() -> Retriever:
     global _retriever
-    if _retriever is None:
-        _retriever = Retriever()
-    return _retriever
+    with _LOCK:
+        if _retriever is None:
+            _retriever = Retriever()
+        return _retriever
+
+
+def _prepare(ret: Retriever) -> None:
+    """Start the shared servers and keep source=project on the active Roblox project."""
+    with _PREP_LOCK:
+        try:
+            services.ensure_services(PROFILE.config)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            project_sync.ensure_project_indexed(PROFILE, store=ret.store, embedder=ret.embedder)
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def _preload() -> None:
-    """Warm the vector matrix on a daemon thread while the agent is still booting.
+    """Bring servers up, sync the active project, then warm the vector matrix.
 
-    `_load_vectors()` reads the whole embedding matrix off disk; that cost otherwise lands
-    on whichever `rbx_rag_search` the user runs first. Swallowing the error is correct: this
-    is an optimisation, and `dense_search` reloads lazily and falls back to lexical.
+    All of it runs on a daemon thread while the agent is still booting. Swallowing the
+    error is correct: this is an optimisation, and `dense_search` reloads lazily and
+    falls back to lexical.
     """
     try:
-        _get().store.preload()
+        ret = _get()
+        _prepare(ret)
+        ret.store.preload()
     except Exception:  # noqa: BLE001
         pass
 
@@ -78,6 +98,7 @@ def rbx_rag_search(query: str, top_k: int = 8, source: str = "", path_prefix: st
     if context:
         filters["context"] = context
     ret = _get()
+    _prepare(ret)
     before = (ret.dense_failures, ret.rerank_failures)
     hits = ret.search(query, top_k, filters or None)
     payload = {"query": query, "count": len(hits),
@@ -99,11 +120,14 @@ def rbx_rag_search(query: str, top_k: int = 8, source: str = "", path_prefix: st
 def rbx_rag_status() -> str:
     """Report the Roblox RAG index statistics, the embedding server health and the corpus
     size on disk (so "the answer was thin" can be told apart from "the corpus is missing")."""
-    store = IndexStore()
     ret = _get()
+    _prepare(ret)
     payload = {
-        "index": store.stats(),
+        "index": ret.store.stats(),
         "embedding_server": {"url": ret.embedder.base_url, **ret.embedder.health()},
+        "reranker_server": ({"url": ret.reranker.base_url, **ret.reranker.health()}
+                            if ret.reranker else {"status": "disabled"}),
+        "project": project_sync.project_status(PROFILE, store=ret.store),
         # Non-zero means every answer so far was lexical-only, because `search()` keeps
         # answering after the dense half dies. Without this the degradation is invisible.
         "dense_failures": ret.dense_failures,
@@ -114,7 +138,6 @@ def rbx_rag_status() -> str:
         "studio_build": config.STUDIO_BUILD or None,
         "corpus_files": config.corpus_stats(),
     }
-    store.close()
     return json.dumps(payload, ensure_ascii=False, indent=1)
 
 

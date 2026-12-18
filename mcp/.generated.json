@@ -36,5 +36,25 @@
     "roblox-studio",
     "sequential-thinking",
     "threejs-rag"
+  ],
+  "client-cline-cursor": [
+    "assets",
+    "chrome-devtools",
+    "godot",
+    "rbx-project",
+    "rbx-rag",
+    "roblox-studio",
+    "sequential-thinking",
+    "threejs-rag"
+  ],
+  "client-cline-vscode": [
+    "assets",
+    "chrome-devtools",
+    "godot",
+    "rbx-project",
+    "rbx-rag",
+    "roblox-studio",
+    "sequential-thinking",
+    "threejs-rag"
   ]
 }

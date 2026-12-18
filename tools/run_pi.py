@@ -93,6 +93,23 @@ def main() -> int:
             pass
     profile = PROFILE_BY_ENGINE.get(engine.lower(), DEFAULT_PROFILE)
 
+    # Keep the active-project pointer in step: the RAG and project MCP servers read it,
+    # not THREE_PROJECT (which only the pi process itself sees).
+    try:
+        (ROOT / "data" / "active_project.txt").write_text(rel, encoding="utf-8")
+    except OSError:
+        pass
+
+    # Start the shared RAG servers if down and index this project into its engine DB.
+    try:
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "rag_sync.py"),
+             "--engine", engine, "--project", rel, "--quiet"],
+            cwd=str(ROOT), timeout=180,
+        )
+    except Exception as exc:  # noqa: BLE001 - a RAG warning must not block the run
+        print(f"[run_pi] rag_sync WARN: {type(exc).__name__}: {exc}", file=sys.stderr)
+
     prompt = args.prompt
     if args.prompt_file:
         prompt = Path(args.prompt_file).read_text(encoding="utf-8")

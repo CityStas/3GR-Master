@@ -43,24 +43,30 @@ if /i "%~1"=="--router-models" (
 )
 
 set "ENGINE="
-if exist "engine.json" (
-  rem --- No quotes around %PY%: cmd's for/f backtick parser treats the first quote
-  rem --- as the command boundary and hands python.exe only the word "import".
-  for /f "usebackq delims=" %%E in (`%PY% -c "import json;print(json.load(open('engine.json',encoding='utf-8-sig')).get('engine',''))"`) do set "ENGINE=%%E"
-)
+rem --- Resolve engine from cwd and any parent engine.json (project folder or the
+rem --- projects\<engine>\ marker). GS_PROFILE is the absolute pi-home-<engine> dir.
+set "GS_PROFILE="
+for /f "usebackq delims=" %%L in (`%PY% "%GS_ROOT%tools\project_context.py" "%CD%" --shell`) do call %%L
+set "ENGINE=%GS_ENGINE%"
 if not defined ENGINE (
-  echo [WARN] no engine.json in "%CD%" - falling back to the Three.js profile.
+  echo [WARN] no engine.json up to the repository root - falling back to the Three.js profile.
   echo        Create it first:  echo {"engine":"threejs"}^> engine.json
   set "ENGINE=threejs"
 )
 
-if /i "%ENGINE%"=="godot" (
+if defined GS_PROFILE (
+  set "PI_CODING_AGENT_DIR=%GS_PROFILE%"
+) else if /i "%ENGINE%"=="godot" (
   set "PI_CODING_AGENT_DIR=%GS_ROOT%pi-home-godot"
 ) else if /i "%ENGINE%"=="roblox" (
   set "PI_CODING_AGENT_DIR=%GS_ROOT%pi-home-roblox"
 ) else (
   set "PI_CODING_AGENT_DIR=%GS_ROOT%pi-home-three"
 )
+
+rem --- Keep the active-project pointer and the RAG runtime in step with this folder:
+rem --- embed/rerank servers up, project incrementally indexed in this engine's DB.
+"%PY%" "%GS_ROOT%tools\rag_sync.py" --engine %ENGINE% --project "%CD%" --quiet
 
 rem --- Router first: it is the only mode with RAG (:8081/:8083) and 64K contexts.
 set "ROUTER=0"

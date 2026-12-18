@@ -86,6 +86,14 @@ goto :collect_args
 :args_done
 
 echo.
+echo --- RAG runtime (embed/rerank servers + active project index) ---
+rem --- The RAG degrades silently when :8081/:8083 are down (lexical-only, no rerank)
+rem --- and when the active project was never indexed (source=project is empty).
+rem --- rag_sync starts the two shared servers if needed and incrementally indexes
+rem --- the project into its engine's DB; failures only warn, they do not block pi.
+"%PY%" "%GS_ROOT%tools\rag_sync.py"
+
+echo.
 echo --- environment check ---
 rem --- --quick: полный doctor ходит в ComfyUI :8188, поднимает Blender и ждёт
 rem --- `agent-reach doctor` до 90 с. Это диагностика, а не условие запуска: на

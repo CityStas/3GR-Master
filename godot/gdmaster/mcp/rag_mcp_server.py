@@ -8,25 +8,44 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from mcp.server.fastmcp import FastMCP  # noqa: E402
 
+from gdmaster.rag.profile import PROFILE  # noqa: E402
 from gdmaster.rag.retriever import Retriever, format_context  # noqa: E402
 from gdmaster.rag.store import IndexStore  # noqa: E402
+from ragcore import project_sync, services  # noqa: E402
 
 mcp = FastMCP("godot-rag")
 
 _retriever: Retriever | None = None
+_LOCK = threading.RLock()
+_PREP_LOCK = threading.RLock()
 
 
 def _get() -> Retriever:
     global _retriever
-    if _retriever is None:
-        _retriever = Retriever()
-    return _retriever
+    with _LOCK:
+        if _retriever is None:
+            _retriever = Retriever()
+        return _retriever
+
+
+def _prepare(ret: Retriever) -> None:
+    """Start the shared servers and keep source=project on the active Godot project."""
+    with _PREP_LOCK:
+        try:
+            services.ensure_services(PROFILE.config)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            project_sync.ensure_project_indexed(PROFILE, store=ret.store, embedder=ret.embedder)
+        except Exception:  # noqa: BLE001
+            pass
 
 
 @mcp.tool()
@@ -53,6 +72,7 @@ def godot_rag_search(query: str, top_k: int = 8, source: str = "", path_prefix: 
     if path_prefix:
         filters["path_prefix"] = path_prefix.replace("res://", "")
     ret = _get()
+    _prepare(ret)
     before = (ret.dense_failures, ret.rerank_failures)
     hits = ret.search(query, top_k=top_k, filters=filters or None)
     if not hits:
@@ -84,20 +104,31 @@ def godot_rag_status() -> str:
 
     Вызывай, если godot_rag_search возвращает пусто или данные выглядят устаревшими.
     """
-    store = IndexStore()
-    stats = store.stats()
-    emb = _get().embedder.health()
+    ret = _get()
+    _prepare(ret)
     payload = {
-        "index": stats,
-        "embedding_server": {"url": _get().embedder.base_url, **emb},
+        "index": ret.store.stats(),
+        "embedding_server": {"url": ret.embedder.base_url, **ret.embedder.health()},
+        "reranker_server": ({"url": ret.reranker.base_url, **ret.reranker.health()}
+                            if ret.reranker else {"status": "disabled"}),
+        "project": project_sync.project_status(PROFILE, store=ret.store),
         "hint": "Если embedding_server.status != ok — запусти serve-embed.cmd и "
                 "переиндексируй (index.cmd).",
     }
-    store.close()
     return json.dumps(payload, ensure_ascii=False, indent=1)
 
 
+def _warm() -> None:
+    try:
+        ret = _get()
+        _prepare(ret)
+        ret.store.preload()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main() -> None:
+    threading.Thread(target=_warm, name="rag-prepare", daemon=True).start()
     mcp.run(transport="stdio")
 
 

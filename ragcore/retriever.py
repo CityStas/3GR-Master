@@ -6,6 +6,7 @@ the fused score so hand-written knowledge and the active project outrank bulk do
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .profile import RagProfile
 
@@ -64,7 +65,68 @@ class Retriever:
         self.rerank_failures = 0
         self.last_rerank_error: str | None = None
 
+    def _project_visible(self):
+        """Is the `project` source allowed to answer for the current session?
+
+        `True` = yes, `False` = no, `None` = cannot tell (test/fake store without meta).
+        The engine DBs are separate, so a Godot DB keeps its last Godot project even
+        when the active project is a Three.js one. Serving those chunks as "the current
+        project" is worse than serving none, so:
+          * no live pointer -> hide project;
+          * active project belongs to another engine -> hide project;
+          * DB records `project_root` and it differs from the active project -> hide it
+            (the auto-sync will replace it; until then it is another project's code).
+        """
+        meta_get = getattr(self.store, "meta_get", None)
+        if not callable(meta_get):
+            return None
+        try:
+            from . import project_sync
+            active = project_sync.active_project()
+        except Exception:  # noqa: BLE001
+            return None
+        if not active or not active.get("exists"):
+            return False
+        if active.get("engine") != self.profile.name:
+            return False
+        indexed = meta_get("project_root")
+        if indexed:
+            try:
+                if Path(indexed).resolve() != Path(active["path"]).resolve():
+                    return False
+            except OSError:
+                pass
+        return True
+
+    def _apply_project_filter(self, filters):
+        """Drop `source=project` from the filters when the project source is stale.
+
+        Returns the (possibly new) filters dict, or `False` when the caller explicitly
+        asked for `source=project` and that source must not answer (-> empty result).
+        """
+        if self._project_visible() is not False:
+            return filters if filters is not None else None
+        f = dict(filters or {})
+        src = f.get("source")
+        if src == "project":
+            return False
+        if src:
+            if isinstance(src, (list, tuple, set)):
+                vals = [s for s in src if s != "project"]
+                if not vals:
+                    return False
+                f["source"] = vals
+            return f
+        allowed = sorted(set(self.profile.source_dirs) - {"project"})
+        if not allowed:
+            return False
+        f["source"] = allowed
+        return f
+
     def search(self, query, top_k=None, filters=None, dense_k=None, lexical_k=None, alpha=1.0):
+        filters = self._apply_project_filter(filters)
+        if filters is False:
+            return []
         cfg = self.config
         top_k = top_k or cfg.FINAL_TOP_K
         dense_k = dense_k or cfg.DENSE_TOP_K
@@ -132,6 +194,9 @@ class Retriever:
         cfg = self.config
         top_k = top_k or cfg.FINAL_TOP_K
         dense_k = dense_k or cfg.RERANK_TOP_K
+        filters = self._apply_project_filter(filters)
+        if filters is False:
+            return []
         dense = []
         try:
             dense = self.store.dense_search(self.embedder.embed_query(query), dense_k, filters)

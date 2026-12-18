@@ -137,12 +137,30 @@ def check_index() -> list[tuple[str, str, str]]:
         return rows
     try:
         from threejs.rag.store import IndexStore
+        from threejs.rag.profile import PROFILE
+        from ragcore import project_sync
 
-        st = IndexStore().stats()
-        mark = OK if st["chunks"] > 500 else WARN
-        rows.append((mark, "index", f"{st['chunks']} chunks, {st['with_vectors']} vectors, "
-                                   f"{st['files']} files, {config.LEXICAL_DB.stat().st_size / 1048576:.1f} MB"))
-        rows.append((OK, "index sources", json.dumps(st["by_source"], ensure_ascii=False)))
+        store = IndexStore()
+        try:
+            st = store.stats()
+            mark = OK if st["chunks"] > 500 else WARN
+            rows.append((mark, "index", f"{st['chunks']} chunks, {st['with_vectors']} vectors, "
+                                       f"{st['files']} files, {config.LEXICAL_DB.stat().st_size / 1048576:.1f} MB"))
+            rows.append((OK, "index sources", json.dumps(st["by_source"], ensure_ascii=False)))
+            ps = project_sync.project_status(PROFILE, store=store)
+        finally:
+            store.close()
+        active = ps.get("active_project")
+        if active and active.get("exists"):
+            if active.get("engine") != "threejs":
+                rows.append((OK, "project RAG", f"active project is {active.get('engine')} "
+                                                f"({active.get('rel')}) - not a three.js project"))
+            elif ps.get("in_sync"):
+                rows.append((OK, "project RAG", f"{active.get('rel')} in sync "
+                                                f"({ps.get('project_chunks', 0)} chunks)"))
+            else:
+                rows.append((WARN, "project RAG", f"{active.get('rel')} not indexed "
+                                                  f"({ps.get('hidden_reason') or 'run rag_sync'})"))
     except Exception as e:  # noqa: BLE001
         rows.append((BAD, "index", f"{type(e).__name__}: {e}"))
     return rows

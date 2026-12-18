@@ -9,10 +9,19 @@
     "path_style: `workspace` keeps ${workspaceFolder} so the file is portable and can be",
     "            committed; `absolute` bakes this machine's paths in and must stay local.",
     "commit    : whether the rendered file belongs in git.",
+    "auto      : render this client on a plain `mcp_sync.py --apply` (no --client needed),",
+    "            so a repo move or a registry edit cannot leave it pointing at an old path.",
+    "create    : whether to create the file when it does not exist. `false` for editor",
+    "            extensions - do not create an AppData tree for an editor that is not installed.",
     "",
-    "Only pi-global is kept here: the default ~/.pi/agent home used when",
-    "PI_CODING_AGENT_DIR is unset. Other clients (Claude Code, Cursor, VS Code, opencode,",
-    "Cline) are not used by this repo and their configs/redirects were removed."
+    "Cline: both the Cursor and the VS Code extension keep the same",
+    "saoudrizwan.claude-dev/settings/cline_mcp_settings.json; it has no `cwd` field, so the",
+    "module root travels in PYTHONPATH (same as WorkBuddy). Cline is rendered from the",
+    "ambient set (workbuddy.enabled servers); servers added by hand in the Cline UI (n8n,",
+    "playwright, unity, ...) are preserved because the manifest owns only what it wrote.",
+    "",
+    "pi-global stays opt-in (--client pi-global): it is the default ~/.pi/agent home used",
+    "when PI_CODING_AGENT_DIR is unset, outside the repo."
   ],
   "clients": {
     "pi-global": {
@@ -25,6 +34,30 @@
       "path_style": "absolute",
       "commit": false,
       "docs": "default pi home used when PI_CODING_AGENT_DIR is unset"
+    },
+    "cline-cursor": {
+      "path": "C:/Users/tio/AppData/Roaming/Cursor/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+      "root": [
+        "mcpServers"
+      ],
+      "shape": "argv",
+      "path_style": "absolute",
+      "commit": false,
+      "auto": true,
+      "create": false,
+      "docs": "Cline extension inside Cursor"
+    },
+    "cline-vscode": {
+      "path": "C:/Users/tio/AppData/Roaming/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+      "root": [
+        "mcpServers"
+      ],
+      "shape": "argv",
+      "path_style": "absolute",
+      "commit": false,
+      "auto": true,
+      "create": false,
+      "docs": "Cline extension inside VS Code"
     }
   }
 }

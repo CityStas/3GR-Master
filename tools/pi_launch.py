@@ -46,10 +46,10 @@ sys.path.insert(0, str(REPO))
 
 from project_layout import (  # noqa: E402
     normalise_engine,
-    engine_folder,
     nearest_engine,
     profile_for,
     repo_rel,
+    resolve_project_dir,
 )
 
 #: Real pi entry point. `pi.cmd` in the pi install is a shim (see cmd\pi-shim.cmd),
@@ -76,28 +76,6 @@ def port_open(port: int, host: str = "127.0.0.1", timeout: float = 0.4) -> bool:
         return s.connect_ex((host, port)) == 0
     finally:
         s.close()
-
-
-def resolve_project_dir(marker: Path | None, cwd: Path, engine: str) -> Path:
-    """Which directory is "the project" - the one the pointer and the MCP servers use.
-
-    `engine.json` can sit on the project (`projects/roblox/skateshop/engine.json`)
-    or on the engine folder (`projects/roblox/engine.json`). In the second case the
-    project is the FIRST folder under `projects/roblox/` on the way down to cwd -
-    not the engine folder (which is a container of projects) and not cwd (which may
-    be `.../ds_port/src/`). Without this the pointer named `projects/roblox` and
-    every project MCP server resolved the wrong tree.
-    """
-    if marker is None:
-        return cwd
-    engine_parent = REPO / "projects" / engine_folder(engine)
-    if marker.resolve() != engine_parent.resolve():
-        return marker
-    try:
-        rel = cwd.resolve().relative_to(engine_parent)
-    except ValueError:
-        return marker
-    return engine_parent / rel.parts[0] if rel.parts else marker
 
 
 def plan(cwd: Path, passthrough_args: list[str]) -> dict:
@@ -221,6 +199,35 @@ def write_pointer(info: dict) -> None:
         print(f"[pi] WARN: cannot write {target}: {exc}", file=sys.stderr)
 
 
+def ensure_rag_runtime(info: dict) -> None:
+    """Start :8081/:8083 if down and index the active project into its engine DB.
+
+    The MCP servers do this too, but they start inside pi after the first message is
+    already on its way; doing it here means the very first search is hybrid and already
+    sees the project's files. Any failure is a warning, never a blocked launch.
+    """
+    if not info.get("apply"):
+        return
+    try:
+        from ragcore import project_sync, services
+        res = services.ensure_services(timeout=60.0)
+        emb = res["embed"]
+        if not emb["ok"]:
+            print(f"[pi] rag WARN: embed :8081 unavailable ({emb.get('error')}) - "
+                  f"search will be lexical-only", file=sys.stderr)
+        eng = info.get("engine") or "threejs"
+        profile = project_sync.load_profile(eng)
+        out = project_sync.ensure_project_indexed(profile, interval=0.0)
+        status = out.get("status")
+        if status == "indexed":
+            print(f"[pi] rag: project {out.get('project_rel')} indexed "
+                  f"({out.get('chunks', 0)} new chunks, {out.get('vectors_added', 0)} vectors repaired)")
+        elif status == "error":
+            print(f"[pi] rag WARN: project sync failed: {out.get('error')}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[pi] rag WARN: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+
 def as_cmd(env: dict[str, str]) -> str:
     """`set` lines safe for cmd.exe: `set "K=V"` tolerates spaces, `&`, `^`."""
     lines = ["@echo off"]
@@ -263,9 +270,11 @@ def main(argv: list[str]) -> int:
         if info["apply"]:
             print(f"[pi] engine={info['engine']}  profile={Path(info['profile']).name}  "
                   f"project={info['project_rel']}")
+        ensure_rag_runtime(info)
         return 0
 
     # Direct mode (tests, or `python tools/pi_launch.py`): run pi ourselves.
+    ensure_rag_runtime(info)
     args = [os.environ.get("COMSPEC", "cmd.exe"), "/c", "node", str(PI_LAUNCHER)]
     if info["model"]:
         args += ["--model", info["model"]]

@@ -39,10 +39,12 @@ you are not in a Godot project.
   of Godot is a mix of versions. `godot_rag_status` reports the index and the embedding
   server.
 - The active project's own scripts and scenes come first: `read`/`ls` them before adding a
-  node, signal or autoload that may already exist.
+  node, signal or autoload that may already exist. They are also indexed automatically
+  as `source="project"` for `godot_rag_search` (status: `godot_rag_status`).
 - In WorkBuddy the RAG is an MCP tool and it is enabled for all three engines - the same
   index answers a cloud model and the local one. If a `*_rag_search` tool is missing from
-  the session, say so instead of answering from memory.
+  the session, say so instead of answering from memory. If a search returns `degraded`,
+  mention it instead of trusting the lexical-only ranking.
 
 ## Godot project rules
 

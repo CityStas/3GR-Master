@@ -38,8 +38,10 @@ A fact about the **open project** comes from the live DataModel, never from docu
 A fact about **the platform** comes from the RAG, never from memory.
 
 In WorkBuddy the RAG is an MCP tool and it is enabled for all three engines - the same index
-answers a cloud model and the local one. If a `*_rag_search` tool is missing from the session,
-say so instead of answering from memory.
+answers a cloud model and the local one. The active project's Luau is indexed automatically
+as `source="project"` (`rbx_rag_status` shows `project.in_sync`). If a `*_rag_search` tool
+is missing from the session, say so instead of answering from memory; if a search returns
+`degraded`, mention it instead of trusting the lexical-only ranking.
 
 ## Script types and where they live
 

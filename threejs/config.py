@@ -314,4 +314,9 @@ PROJECT_SKIP_DIRS = {
     ".git", "node_modules", "dist", "build", ".vite", ".cache", ".turbo",
     "coverage", ".next", ".nuxt", ".output", "vendor", "downloads",
     "models", "data", "logs", ".three-rag", ".pi", "__pycache__", ".venv",
+    # A reference copy of an external game (kidmenator/web_skate_repare) is not
+    # the project's own source: its minified site/assets bundles produced 6393
+    # of 6424 project chunks and, at source priority 1.0, outranked both the
+    # official r187 corpus and the project's own plan.md/spec.md.
+    "web_skate_repare",
 }

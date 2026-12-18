@@ -332,8 +332,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--print", dest="show", choices=ENGINES, default="",
                     help="print one pi profile and exit")
     ap.add_argument("--client", action="append", default=[], metavar="NAME[,NAME]",
-                    help="also render repo-local configs for these MCP clients - see "
-                         "mcp/clients.json. `--client all` renders every one.")
+                    help="also render configs for these MCP clients - see mcp/clients.json. "
+                         "`--client all` renders every one. Without --client, clients marked "
+                         "`auto` there (Cline in Cursor/VS Code) are rendered on a normal run.")
     ap.add_argument("--print-client", metavar="NAME", default="",
                     help="print one client's config block and exit - the way to configure "
                          "a client that is not listed in mcp/clients.json")
@@ -418,6 +419,10 @@ def main(argv: list[str]) -> int:
         wanted += [s.strip() for s in spec.split(",") if s.strip()]
     if "all" in wanted:
         wanted = sorted(clients)
+    if not wanted and not a.only:
+        # Auto clients (Cline in Cursor / VS Code) are refreshed on every plain run, so a
+        # repo rename or a registry edit cannot leave them pointing at a dead path.
+        wanted = sorted(name for name, cdef in clients.items() if cdef.get("auto"))
     for cname in dict.fromkeys(wanted):
         cdef = clients.get(cname)
         if not cdef:
@@ -426,6 +431,10 @@ def main(argv: list[str]) -> int:
             return 2
         style = cdef.get("path_style", "absolute")
         path = ROOT / cdef["path"]
+        if not path.exists() and not cdef.get("create", True):
+            print(f"  {cname}: skipped - {path} does not exist "
+                  f"(client not installed, or set create=true in mcp/clients.json)")
+            continue
         if cdef.get("kind") == "pi":
             # A pi home that lives outside the repo - the default ~/.pi/agent, which a bare
             # `pi` uses when PI_CODING_AGENT_DIR is not set by agent.cmd. It has no
