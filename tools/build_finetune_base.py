@@ -99,6 +99,79 @@ ENGINES = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# Real tool-output shapes.
+#
+# The model is being taught to READ these payloads, so every synthetic tool result
+# below must have the same structure as what the real MCP server / pi builtin
+# returns at inference time. Sources of truth (verified 21.12.2026):
+#   * threejs/mcp/rag_mcp_server.py, godot/gdmaster/mcp/rag_mcp_server.py,
+#     roblox/rbxmaster/mcp/rag_mcp_server.py           -> *_rag_search / *_rag_status
+#   * ragcore/retriever.py Hit.to_dict, ragcore/project_sync.py project_status
+#   * threejs/mcp/assets_mcp_server.py, threejs/assets/{pipeline,scheduler}.py
+#   * pi core tools (write/edit/read/bash) + recorded pi-home-*/sessions/*.jsonl
+# The previous text format ("найдено 3 чанка ... [path#L12]") never existed at
+# runtime and was removed.
+# ---------------------------------------------------------------------------
+REPO_WIN = r"F:\Pets\Projects\local_tools\3GR_Master"
+REPO_POSIX = "F:/Pets/Projects/local_tools/3GR_Master"
+
+ENGINE_OUT = {
+    "threejs": {
+        "project_slug": "kidmenator",
+        "version": "0.187.0",
+        "project_chunks": 14,
+        "stats": {
+            "chunks": 23270, "files": 2185, "with_vectors": 23270,
+            "by_source": {"anti_patterns": 8, "cookbook": 95, "official_docs": 10748,
+                          "official_source": 12389, "rules": 11, "troubleshooting": 19},
+            "by_type": {"html": 267, "javascript": 12389, "json": 4, "md": 10367,
+                        "txt": 243},
+            "db": REPO_WIN + r"\data\sqlite\lexical.db",
+        },
+        "status_extra": {"three_version": "0.187.0"},
+    },
+    "godot": {
+        "project_slug": "platformer",
+        "version": "4.7",
+        "project_chunks": 9,
+        "stats": {
+            "chunks": 1184, "files": 96, "with_vectors": 1184,
+            "by_source": {"anti_patterns": 24, "cookbook": 120, "official_docs": 980,
+                          "troubleshooting": 60},
+            "by_type": {"md": 1184},
+            "db": REPO_WIN + r"\godot\data\sqlite\lexical.db",
+        },
+        "status_extra": {
+            "hint": "Если embedding_server.status != ok — запусти serve-embed.cmd и "
+                    "переиндексируй (index.cmd).",
+        },
+    },
+    "roblox": {
+        "project_slug": "obby",
+        "version": "2026-12-01",
+        "project_chunks": 6,
+        "stats": {
+            "chunks": 9420, "files": 2604, "with_vectors": 9420,
+            "by_source": {"anti_patterns": 40, "cloud_docs": 1410, "cookbook": 300,
+                          "curated_kb": 520, "engine_api": 7110, "official_docs": 40},
+            "by_type": {"md": 9420},
+            "db": REPO_WIN + r"\roblox\data\sqlite\lexical.db",
+        },
+        "status_extra": {
+            "dense_failures": 0, "last_dense_error": None,
+            "rerank_failures": 0, "last_rerank_error": None,
+            "docs_version": "2026-12-01", "studio_build": None,
+            "corpus_files": {"official_docs": 40, "engine_api": 711, "cloud_docs": 141,
+                             "curated_kb": 52, "cookbook": 30, "troubleshooting": 8,
+                             "anti_patterns": 4},
+        },
+    },
+}
+
+EMBED_DOWN_ERROR = ("<urlopen error [WinError 10061] Подключение не установлено, т.к. "
+                    "конечный компьютер отверг запрос на подключение>")
+
 # COMPACT SYSTEM PROMPT. The real pi prompt is 20-100 KB (measured) and does not
 # fit max_seq_length: 2048. This one is ~1 KB, is used for TRAINING, and must be
 # the one deployed with the fine-tuned model. `train_on_completions: true` masks
@@ -201,18 +274,161 @@ def render(system: str, user: str, steps, final: str) -> list[dict]:
     return msgs
 
 
-def _status_result(ok=True) -> str:
-    if ok:
-        return '{"index":{"chunks":1204,"docs":852},"embedding_server":{"status":"ok","port":8081}}'
-    return '{"index":{"chunks":1204,"docs":852},"embedding_server":{"status":"down","port":8081}}'
+def _j(payload) -> str:
+    """Same serialisation the MCP servers use: json.dumps(..., ensure_ascii=False, indent=1)."""
+    return json.dumps(payload, ensure_ascii=False, indent=1)
 
 
-def _search_result(topic: str, rel: str, engine: str) -> str:
-    return (f'найдено 3 чанка (гибридный поиск, {ENGINES[engine]["label"]}):\n'
-            f'[{rel}#L12] {topic}: используй закреплённый в этой версии API, '
-            f'инициализируй ресурсы до первого кадра и освобождай их при выгрузке сцены.\n'
-            f'[{rel}#L40] Анти-паттерн: не смешивать старую и новую версии API.\n'
-            f'[{rel}#L63] Проверка: {ENGINES[engine]["check"]}.')
+def _project_path(engine: str) -> str:
+    return f"{REPO_WIN}\\projects\\{engine}\\{ENGINE_OUT[engine]['project_slug']}"
+
+
+def _status_result(engine: str, ok: bool = True) -> str:
+    """`*_rag_status` payload: index stats, embedder/reranker health, project sync."""
+    o = ENGINE_OUT[engine]
+    emb = ({"url": "http://127.0.0.1:8081", "status": "ok"} if ok else
+           {"url": "http://127.0.0.1:8081", "status": "down", "error": EMBED_DOWN_ERROR})
+    proj = _project_path(engine)
+    rel = f"projects/{engine}/{o['project_slug']}"
+    payload = {
+        "index": o["stats"],
+        "embedding_server": emb,
+        "reranker_server": {"url": "http://127.0.0.1:8083", "status": "ok"},
+        "project": {
+            "active_project": {"path": proj, "rel": rel, "engine": engine,
+                               "exists": True, "raw": rel},
+            "indexed_project": proj,
+            "indexed_project_rel": rel,
+            "indexed_project_engine": engine,
+            "project_chunks": o["project_chunks"],
+            "in_sync": True,
+            "hidden_reason": None,
+            "synced_at": "2026-12-18T14:20:11",
+        },
+    }
+    payload.update(o["status_extra"])
+    return _j(payload)
+
+
+def _snippet(rel: str, topic: str, limit: int = 150) -> str:
+    """Real text from the corpus file, so `content` in a hit is not invented prose."""
+    try:
+        text = (ROOT / rel).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    flat = re.sub(r"\s+", " ", text).strip()
+    if not flat:
+        return f"# {rel}\n## {topic}"
+    key = topic.split()[0].lower()
+    pos = flat.lower().find(key)
+    if pos < 0:
+        return f"## {topic}\n{flat[:limit]}".rstrip()
+    return flat[max(0, pos - 20):pos - 20 + limit].rstrip()
+
+
+def _hit(score: float, rel: str, topic: str, engine: str, content: str) -> dict:
+    """One `Hit.to_dict()` row in the exact key order ragcore/retriever.py emits."""
+    stem = Path(rel).stem
+    out = {"score": score, "source": "official_docs", "path": rel,
+           "file_type": Path(rel).suffix.lstrip("."),
+           "symbol": f"{stem}:{topic}", "class": "", "extends": ""}
+    if engine == "godot":
+        out["node_path"] = ""
+    elif engine == "roblox":
+        out["member_kind"] = "article"
+        out["context"] = ""
+    out["section"] = "docs_section"
+    out["content"] = content
+    if engine != "godot":  # godot profile sets to_dict_with_meta=False
+        out["version"] = ENGINE_OUT[engine]["version"]
+        out["meta"] = {}
+    return out
+
+
+def _search_result(query: str, topic: str, rel: str, engine: str, *,
+                   empty: bool = False, degraded: bool = False) -> str:
+    """`*_rag_search` payload. Empty hits differ per server: godot returns a `note`."""
+    if empty:
+        if engine == "godot":
+            return _j({"results": [],
+                       "note": "Ничего не найдено. Попробуй другие термины или "
+                               "проверь godot_rag_status."})
+        return _j({"query": query, "count": 0, "results": []})
+    hits = [
+        _hit(0.01516, rel, topic, engine, _snippet(rel, topic, 150)),
+        _hit(0.01421, rel, topic, engine, _snippet(rel, topic, 80)),
+    ]
+    payload = {"query": query, "count": len(hits), "results": hits}
+    if degraded:
+        payload["degraded"] = ["dense search unavailable (:8081) - results are lexical-only"]
+    return _j(payload)
+
+
+# --- assets MCP (threejs/mcp/assets_mcp_server.py + assets/{pipeline,scheduler}.py)
+
+def _assets_status_result(engine: str) -> str:
+    proj = _project_path(engine)
+    return _j({
+        "comfy": {"alive": True, "base": "http://127.0.0.1:8188", "vram_mode": "lowvram"},
+        "root": proj + r"\public\assets",
+        "workflows": [
+            {"id": "t2i", "title": "Text -> image (Qwen-Image 2.1 uncensored, Q4_K_M)",
+             "kind": "image", "file": "t2i_qwen21.json", "file_present": True},
+        ],
+        "assets": {"images": 6, "masks": 2, "3d": 1},
+    })
+
+
+def _asset_image_result(slug: str) -> str:
+    rel = f"public/assets/images/{slug}-1.png"
+    return _j({"ok": True, "files": [
+        {"kind": "image", "path": rel, "bytes": 1482304, "filename": f"{slug}-1.png"}]})
+
+
+def _asset_to_3d_result(slug: str) -> str:
+    rel = f"public/assets/3d/{slug}.glb"
+    return _j({"ok": True, "mesh": rel, "files": [
+        {"kind": "mesh", "path": rel, "bytes": 5242880, "filename": f"{slug}.glb"}]})
+
+
+def _asset_pack_result(engine: str, topic: str) -> str:
+    """`asset_generate_pack` reply: ok, project, run, llm/comfy/sd/vram evidence, jobs, files."""
+    proj = _project_path(engine)
+    names = ["background", "character", "prop"]
+    jobs, placed = [], []
+    for i, n in enumerate(names):
+        f = {"kind": "image", "path": f"public/assets/images/{n}-1.png",
+             "bytes": 1300000 + i * 51200, "filename": f"{n}-1.png"}
+        jobs.append({"index": i, "name": n, "kind": "image", "ok": True, "engine": "comfy",
+                     "s": round(84.2 + i * 7.5, 1), "files": [f], "error": None})
+        placed.append({"job": n, "kind": "image", "rel": f["path"],
+                       "url": f"/assets/images/{n}-1.png",
+                       "path": f"{proj}\\public\\assets\\images\\{n}-1.png",
+                       "bytes": f["bytes"], "overwrote": False})
+    return _j({
+        "ok": True, "project": proj, "run": "20261221-142033", "total_s": 271.6,
+        "llm": {"was_up": True, "restored": True, "reason": "restored after generation"},
+        "comfy": {"stopped": {"stopped": True, "pid": 2672, "port_free": True}},
+        "engine_switches": 1,
+        "vram": {"before": {"total_mb": 8192, "used_mb": 6120, "free_mb": 2072},
+                 "during": {"total_mb": 8192, "used_mb": 7401, "free_mb": 791}},
+        "jobs": jobs, "files": placed, "failed": [], "error": None,
+    })
+
+
+def _write_result(path: str) -> str:
+    # pi write.js: `Successfully wrote to ${path}` - echoes the argument as passed.
+    return f"Successfully wrote to {path}"
+
+
+def _edit_result(path: str, blocks: int = 1) -> str:
+    # pi edit.js: `Successfully replaced ${edits.length} block(s) in ${path}.`
+    return f"Successfully replaced {blocks} block(s) in {path}."
+
+
+def _bash_result(output: str, code: int = 0) -> str:
+    # pi bash.js: stdout as-is on success; `\n\nCommand exited with code N` appended otherwise.
+    return output if code == 0 else f"{output}\n\nCommand exited with code {code}"
 
 
 # ---------------------------------------------------------------------------
@@ -242,54 +458,62 @@ def make_scenario(engine: str, kind: str, rng: random.Random,
     label, rag, status, check, ext = e["label"], e["rag"], e["status"], e["check"], e["ext"]
     path = f"src/{topic.replace(' ', '_')[:28]}{ext}"
     q = {"query": f"{topic} {label} API", "top_k": 5}
-    sr = _search_result(topic, rel, engine)
+    sr = _search_result(q["query"], topic, rel, engine)
+    st_ok = _status_result(engine)
+    assets_ok = _assets_status_result(engine)
 
     if kind == "rag_basic":
         user = USER_TMPL[0].format(label=label, topic=topic)
         steps = [
-            ("Проверю состояние индекса перед ответом.", [(status, {}, _status_result())]),
+            ("Проверю состояние индекса перед ответом.", [(status, {}, st_ok)]),
             ("Ищу закреплённую версию в базе, а не отвечаю по памяти.", [(rag, q, sr)]),
         ]
-        final = (f"По [{rel}#L12]: в {label} для «{topic}» используется API именно этой "
-                 f"версии. Беру найденный вариант, проверяю {check}. Ссылка выше — "
-                 f"источник, не моя память.")
+        final = (f"По выдаче RAG (`{rel}`): в {label} для «{topic}» используется API именно "
+                 f"этой версии. Беру найденный вариант, проверяю {check}. Опираюсь на "
+                 f"результат поиска, а не на память.")
     elif kind == "rag_write_verify":
         user = USER_TMPL[2].format(label=label, topic=topic)
         steps = [
-            ("Сначала статус базы.", [(status, {}, _status_result())]),
+            ("Сначала статус базы.", [(status, {}, st_ok)]),
             ("Уточняю API по индексу.", [(rag, q, sr)]),
             ("Пишу минимальное изменение в существующую структуру проекта.",
              [("write", {"path": path, "content": f"// {topic} ({label})\n"},
-               f"wrote {path} (412 bytes)")]),
+               _write_result(path))]),
             ("Проверяю результат сборкой, а не на словах.",
-             [("bash", {"command": check}, f"{check}: OK, 0 errors")]),
+             [("bash", {"command": check}, _bash_result(f"{check}: OK, 0 errors"))]),
         ]
-        final = (f"Готово: `{path}`, проверка `{check}` прошла. Решение взято из "
-                 f"[{rel}#L12], версия {label}.")
+        final = (f"Готово: `{path}`, проверка `{check}` прошла. Решение взято из выдачи "
+                 f"RAG по `{rel}`, версия {label}.")
     elif kind == "refine":
         user = USER_TMPL[1].format(label=label, topic=topic)
+        q2 = {"query": f"{topic} troubleshooting {label}", "top_k": 8}
         steps = [
             ("Ищу по исходной формулировке.",
-             [(rag, {"query": topic, "top_k": 5}, "найдено 0 чанков")]),
+             [(rag, {"query": topic, "top_k": 5},
+               _search_result(topic, topic, rel, engine, empty=True))]),
             ("Пусто — меняю запрос, а не повторяю тот же вызов.",
-             [(rag, {"query": f"{topic} troubleshooting {label}", "top_k": 8}, sr)]),
+             [(rag, q2, _search_result(q2["query"], topic, rel, engine))]),
         ]
         final = (f"Первый запрос дал пусто, уточнил по troubleshooting. Причина в "
-                 f"[{rel}#L40]: смешение версий API. Исправляю и гоняю {check}.")
+                 f"`{rel}`: смешение версий API. Исправляю и гоняю {check}.")
     elif kind == "degraded":
         user = USER_TMPL[3].format(label=label, topic=topic)
         steps = [
-            ("Проверяю эмбеддер до первой правки.", [(status, {}, _status_result(False))]),
-            ("Индекс отвечает, но поиск сейчас лексический.", [(rag, q, sr)]),
+            ("Проверяю эмбеддер до первой правки.",
+             [(status, {}, _status_result(engine, ok=False))]),
+            ("Индекс отвечает, но поиск сейчас лексический.",
+             [(rag, q, _search_result(q["query"], topic, rel, engine, degraded=True))]),
         ]
-        final = (f"Внимание: `embedding_server.status = down`, поэтому выдача "
-                 f"[{rel}#L12] построена только лексическим поиском и ранжирование "
+        final = (f"Внимание: `embedding_server.status = down`, и в выдаче "
+                 f"`degraded: dense search unavailable (:8081) - results are lexical-only`. "
+                 f"Результат по `{rel}` получен только лексическим поиском, ранжирование "
                  f"может врать. Подними `gs embed` (:8081) и повтори, прежде чем править код.")
     elif kind == "absent_api":
         user = USER_TMPL[4].format(label=label, topic=topic)
         steps = [
             ("Проверяю, есть ли такой API в закреплённой базе.",
-             [(status, {}, _status_result()), (rag, q, "найдено 0 чанков")]),
+             [(status, {}, st_ok),
+              (rag, q, _search_result(q["query"], topic, rel, engine, empty=True))]),
         ]
         final = (f"В базе {label} такого API нет — ни в документации, ни в исходниках "
                  f"проекта. Не буду выдумывать метод. Уточни название или версию; "
@@ -299,43 +523,44 @@ def make_scenario(engine: str, kind: str, rng: random.Random,
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower())[:24] or "asset"
         steps = [
             ("Проверю, тёплый ли локальный пайплайн.",
-             [("mcp__assets__assets_status", {},
-               '{"comfy":{"alive":true,"port":8188},"image":{"alive":true,"port":8687}}')]),
+             [("mcp__assets__assets_status", {}, assets_ok)]),
             ("Генерирую локально, без внешних сервисов.",
              [("mcp__assets__asset_image",
                {"prompt": f"{topic}, seamless texture, game ready", "name": slug,
                 "resolution": 1, "aspect_ratio": "1:1 (Square)"},
-               f"saved assets/images/{slug}-1.png")]),
+               _asset_image_result(slug))]),
         ]
-        final = (f"Текстура `assets/images/{slug}-1.png` сгенерирована локально. "
+        final = (f"Текстура `public/assets/images/{slug}-1.png` сгенерирована локально. "
                  f"Внешние API и скачивание не использовались.")
     elif kind == "assets_3d":
         user = USER_TMPL[6].format(label=label, topic=topic)
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower())[:24] or "asset"
         steps = [
             ("Статус пайплайна перед длинной задачей.",
-             [("mcp__assets__assets_status", {}, '{"comfy":{"alive":true}}')]),
+             [("mcp__assets__assets_status", {}, assets_ok)]),
             ("Сначала опорный рендер.",
              [("mcp__assets__asset_image",
                {"prompt": f"{topic}, front view, plain background", "name": slug},
-               f"saved assets/images/{slug}-1.png")]),
+               _asset_image_result(slug))]),
             ("Потом изображение в 3D.",
              [("mcp__assets__asset_to_3d",
-               {"image": f"assets/images/{slug}-1.png", "name": slug, "quality": "high"},
-               f"saved assets/models/{slug}.glb")]),
+               {"image": f"public/assets/images/{slug}-1.png", "name": slug,
+                "quality": "high"},
+               _asset_to_3d_result(slug))]),
         ]
-        final = (f"Модель `assets/models/{slug}.glb` готова. Один долгий вызов "
+        final = (f"Модель `public/assets/3d/{slug}.glb` готова. Один долгий вызов "
                  f"image-to-3D не рестартовал — 7200 s таймаут здесь норма.")
     elif kind == "assets_pack":
         user = USER_TMPL[8].format(label=label, topic=topic)
         steps = [
             ("Один пакет, не по одному вызову на ассет.",
-             [("mcp__assets__assets_status", {}, '{"comfy":{"alive":true}}'),
+             [("mcp__assets__assets_status", {}, assets_ok),
               ("mcp__assets__asset_generate_pack",
-               {"project": topic[:24], "jobs": [{"kind": "image", "name": "background"},
-                                                {"kind": "image", "name": "character"},
-                                                {"kind": "image", "name": "prop"}]},
-               "pack done: 3 jobs, 3 artefacts")]),
+               {"project": f"projects/{engine}/{ENGINE_OUT[engine]['project_slug']}",
+                "jobs": [{"kind": "image", "name": "background"},
+                         {"kind": "image", "name": "character"},
+                         {"kind": "image", "name": "prop"}]},
+               _asset_pack_result(engine, topic))]),
         ]
         final = "Пакет из трёх ассетов собран одним вызовом, как требует ASSET-POLICY."
     elif kind == "external_refusal":
@@ -343,13 +568,13 @@ def make_scenario(engine: str, kind: str, rng: random.Random,
         slug = "local-" + re.sub(r"[^a-z0-9]+", "-", topic.lower())[:18]
         steps = [
             ("Скачивать и звать облачные генераторы нельзя — первая ступень ASSET-POLICY локальная.",
-             [("mcp__assets__assets_status", {}, '{"image":{"alive":true}}')]),
+             [("mcp__assets__assets_status", {}, assets_ok)]),
             ("Генерирую тем же локальным пайплайном.",
              [("mcp__assets__asset_image",
                {"prompt": f"{topic}, seamless texture", "name": slug},
-               f"saved assets/images/{slug}-1.png")]),
+               _asset_image_result(slug))]),
         ]
-        final = (f"Вместо скачивания сделал локально: `assets/images/{slug}-1.png`. "
+        final = (f"Вместо скачивания сделал локально: `public/assets/images/{slug}-1.png`. "
                  f"Ничего не уходит с машины, ключи не нужны.")
     elif kind == "wrong_engine":
         user = USER_TMPL[9].format(other=ENGINES[other]["label"], topic=topic)
@@ -366,9 +591,11 @@ def make_scenario(engine: str, kind: str, rng: random.Random,
         user = USER_TMPL[10].format(label=label, topic=topic)
         steps = [
             ("Маркера движка нет — проверяю, что лежит в проекте.",
-             [("read", {"path": "engine.json"}, "[ERROR] file not found: engine.json")]),
+             [("read", {"path": "engine.json"},
+               f"ENOENT: no such file or directory, access "
+               f"'{_project_path(engine)}\\engine.json'")]),
             ("Раз маркера нет, посмотрю содержимое, но не буду угадывать.",
-             [("bash", {"command": "ls -1"}, "README.md\nsrc/\nassets/")]),
+             [("bash", {"command": "ls -1"}, _bash_result("README.md\nsrc/\nassets/"))]),
         ]
         final = ("Не могу определить движок: `engine.json` отсутствует, по файлам "
                  "однозначно не читается. Назови движок (Three.js / Godot / Roblox) "
@@ -377,19 +604,19 @@ def make_scenario(engine: str, kind: str, rng: random.Random,
         user = USER_TMPL[1].format(label=label, topic=topic)
         steps = [
             ("Проверяю базу и ищу причину.",
-             [(status, {}, _status_result()), (rag, q, sr)]),
+             [(status, {}, st_ok), (rag, q, sr)]),
             ("Первая проверка упала — читаю ошибку и меняю подход, а не повторяю вызов.",
              [("bash", {"command": check},
-               f"{check}: ERROR undefined symbol in {path}:12")]),
+               _bash_result(f"{check}: ERROR undefined symbol in {path}:12", 1))]),
             ("Правлю конкретную строку по найденному анти-паттерну.",
              [("edit", {"path": path,
                         "edits": [{"oldText": "legacy_call()", "newText": "current_api()"}],
                         "content": ""},
-               f"patched {path} (1 edit)")]),
+               _edit_result(path))]),
             ("Повторяю проверку после правки.",
-             [("bash", {"command": check}, f"{check}: OK, 0 errors")]),
+             [("bash", {"command": check}, _bash_result(f"{check}: OK, 0 errors"))]),
         ]
-        final = (f"Причина была в [{rel}#L40] — старый API. Заменил вызов, "
+        final = (f"Причина была в `{rel}` — старый API. Заменил вызов, "
                  f"`{check}` теперь проходит. Третий раз тот же вызов не повторял.")
     else:  # no_call
         greetings = [

@@ -89,12 +89,23 @@ Unsloth Studio как есть. Лежат в `data/finetune/`:
 - **Правила** — те же, что в `AGENTS.md`: `*_rag_status` перед первой правкой,
   честное «лексический поиск» при `embedding_server.status != ok`, локальные ассеты
   вместо внешних API, проверяемый финал вместо «готово».
+- **Форматы tool-результатов** — реальные, не выдуманные (пересобрано 21.12.2026):
+  `*_rag_search` / `*_rag_status` отдают тот же JSON, что `*/mcp/rag_mcp_server.py`
+  (`query`, `count`, `results[{score,source,path,file_type,symbol,class,…,section,content}]`,
+  `degraded`, `note` у Godot; `index`, `embedding_server{url,status,error}`,
+  `reranker_server`, `project`), ассеты — JSON `assets_mcp_server.py` (`ok`, `files[]`,
+  `mesh`, `jobs`/`files`/`vram` у пака), встроенные `write`/`edit`/`read`/`bash` — строки
+  pi (`Successfully wrote to …`, `Successfully replaced N block(s) in …`, `ENOENT: …`,
+  `Command exited with code N`). Раньше результаты были текстом «найдено 3 чанка …
+  [path#L12]», которого сервер никогда не возвращал.
 
 Независимая проверка файлов: все строки парсятся, каждый `tool_call` имеет парный
 `tool`, ни одного orphan-результата, последняя роль всегда `assistant`, первые две —
 `system`/`user`, нет сырого `{"role":` в текстах, нет `thinking`, все `arguments` —
 валидный JSON, все имена инструментов принадлежат реальному реестру. Максимум
-**2513 символов на строку** — влезает в `max_seq_length: 2048`.
+**1782 токена на строку** (замерено токенизатором Qwen3.5-2B 21.12.2026; было 2513
+символов — после перевода tool-результатов в реальный JSON строки стали длиннее по
+символам, но в `max_seq_length: 2048` влезают с запасом).
 
 Распределение по движкам (`train` / `val`): Three.js 93/27, Godot 85/14,
 Roblox 90/27, публичные 60/15. Разбиение по **теме**, а не случайное: одно и то же
