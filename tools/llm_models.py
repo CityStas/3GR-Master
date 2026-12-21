@@ -188,6 +188,27 @@ def ctx_for(meta: dict, budget_mb: int, cap: int) -> tuple[int, str]:
     return ctx, note
 
 
+def _lora_path(value: object) -> str:
+    """Resolve an override's `lora` value to the forward-slash path llama-server wants.
+
+    Relative paths are relative to the models root (where the overrides file lives),
+    not to the current directory. An absent file is NOT emitted: a stale preset key
+    would make the router fail every request for that model. A warning says why.
+    """
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    path = Path(raw).expanduser()
+    if not path.is_absolute():
+        path = MODELS_DIR / path
+    path = path.resolve()
+    if not path.is_file():
+        print(f"[WARN] lora adapter not found for preset: {path} - key omitted", file=sys.stderr)
+        return ""
+    # INI values are raw strings; forward slashes survive both parsers on Windows.
+    return str(path).replace("\\", "/")
+
+
 def scan(budget_mb: int, cap: int, only: str = "") -> list[dict]:
     ov = _overrides()
     ov_models: dict = ov.get("models", {}) or {}
@@ -282,6 +303,9 @@ def scan(budget_mb: int, cap: int, only: str = "") -> list[dict]:
             "min_p": float(spec.get("min_p", 0.0)),
             "repeat_penalty": float(spec.get("repeat_penalty", 1.0)),
             "max_tokens": int(spec.get("max_tokens", 0)),
+            # LoRA from Unsloth's GGUF training path. llama.cpp b11435 accepts the
+            # preset key `lora` (verified: it becomes --lora for that model only).
+            "lora": _lora_path(spec.get("lora")),
         })
 
     # The default model first: pi's picker and every log line then start with it.
@@ -311,7 +335,7 @@ def render_ini(models: list[dict], cap: int) -> str:
         "",
     ]
     for m in models:
-        lines += [
+        block = [
             f"[{m['id']}]",
             f"; {m['arch']}, {m['blocks']} blocks ({m['full_layers']} attention), "
             f"{m['size_mb']} MB {m['quant']}",
@@ -325,6 +349,9 @@ def render_ini(models: list[dict], cap: int) -> str:
             f"repeat-penalty = {m.get('repeat_penalty', 1.0)}",
             "",
         ]
+        if m.get("lora"):
+            block.insert(4, f"lora = {m['lora']}")
+        lines += block
     return "\n".join(lines)
 
 

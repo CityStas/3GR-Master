@@ -580,13 +580,22 @@ E:\Programs\Unsloth\studio.cmd export ^
 **Путь B (GGUF LoRA):** отдельный Export не нужен — см. §5. В папке вывода будут
 `adapter_model.safetensors`, `adapter_config.json`,
 `Qwen3.5-2B-Q8_0-lora-q8_0.gguf` и `unsloth_gguf_lora.json`. Studio сама запускает
-llama.cpp с `--lora` поверх базового Q8_0. Роутер проекта (`cmd\serve-llm.cmd`) адаптеры
-не подключает: `llama-server.exe` b11435 принимает per-model ключ пресета
-`lora = <путь к ...-lora-q8_0.gguf>` и передаёт его в `--lora` (проверено 21.12.2026
-на фиктивном пути: в логе `--lora …`, ошибка `failed to open`), но
-`tools/llm_models.py` пока не генерирует этот ключ, а `llama-export-lora.exe`
-в `bin\llama\` нет. Практический вывод: либо доработать `llm_models.py`, либо для
-роутера использовать слитый GGUF из пути A.
+llama.cpp с `--lora` поверх базового Q8_0. Роутер проекта (`cmd\serve-llm.cmd`) тоже
+поддерживает адаптер: `llama-server.exe` b11435 принимает per-model ключ пресета
+`lora = <путь к ...-lora-q8_0.gguf>` и передаёт его в `--lora`. Генератор
+`tools/llm_models.py` сам добавляет ключ в секцию модели, если в
+`models/llm-overrides.json` у неё задано поле `lora` (путь абсолютный или относительно `models/`);
+если файла нет — пишет WARN и ключ не добавляет. После появления адаптера:
+
+```json
+"qwen3.5-2b": {
+  "match": "Qwen3.5-2B-Q8_0",
+  "lora": "llm/qwen35-2b-3gr/Qwen3.5-2B-Q8_0-lora-q8_0.gguf"
+}
+```
+
+затем `cmd\models.cmd --refresh` → `serve-all.cmd --restart` → перезапуск pi.
+Ручной merge не нужен: `llama-export-lora.exe` в `bin\llama\` отсутствует.
 
 Дальше модель надо просто положить туда, где её найдут:
 

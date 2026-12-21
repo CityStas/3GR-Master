@@ -88,7 +88,7 @@ needed ... swaps nothing», 2 шага реального обучения пр�
 | метод | QLoRA · 4 бита (`load_in_4bit: true`) | LoRA (Studio сама ставит `load_in_4bit=False`, `gguf_packed=True`) |
 | память | ~2.5 ГБ весов, offload не нужен | Q8_0-блоки заморожены, учатся 16-битные адаптеры; замеров VRAM на этой машине нет |
 | выход | Export → GGUF `q8_0` → слитый файл для роутера | адаптер `adapter_model.safetensors` + `Qwen3.5-2B-Q8_0-lora-q8_0.gguf` + `unsloth_gguf_lora.json`; слитой модели нет |
-| роутер проекта | работает сразу (`gs models --refresh`) | нужен `lora = <адаптер>` в пресете (llama-server b11435 его принимает), но `tools/llm_models.py` пока не генерирует это поле; Studio подхватывает адаптер сама |
+| роутер проекта | работает сразу (`gs models --refresh`) | Studio подхватывает адаптер сама; роутер проекта — через `lora` в `models/llm-overrides.json`, генератор сам пишет `lora = <адаптер>` в пресет (§8) |
 
 Если нужна одна модель для `serve-all.cmd` — путь A короче. Путь B удобен, если
 тренировать именно на Q8_0-файле, который уже лежит в `models/llm/qwen/`.
@@ -356,11 +356,13 @@ VRAM                     8 GiB
 `adapter_model.safetensors`, `adapter_config.json`, `Qwen3.5-2B-Q8_0-lora-q8_0.gguf`
 и `unsloth_gguf_lora.json` (в нём `base_gguf`, `lora_gguf`, `outtype`, `architecture`).
 Слитой модели путь B не даёт. Studio подхватывает адаптер сама (`--lora` поверх
-базового Q8_0). Роутер проекта (`cmd\serve-llm.cmd`) адаптеры пока не подключает:
-`llama-server.exe` b11435 принимает per-model ключ пресета `lora = <путь к
-...-lora-q8_0.gguf>` и передаёт его в `--lora` (проверено 21.12.2026), но
-`tools/llm_models.py` такое поле не генерирует, а `llama-export-lora.exe` в `bin\llama\`
-нет. Для роутера нужен либо слитый GGUF из пути A, либо доработка `llm_models.py`.
+базового Q8_0). Роутер проекта (`cmd\serve-llm.cmd`) подключает адаптер через ключ
+пресета `lora = <путь к ...-lora-q8_0.gguf>` (llama-server b11435 передаёт его в
+`--lora`). Достаточно задать поле `lora` в `models/llm-overrides.json` у модели
+`qwen3.5-2b` — `tools/llm_models.py` сам добавит ключ в её секцию при `--refresh`.
+Путь — абсолютный или относительно `models/`; если файла нет, генератор пишет WARN
+и ключ не добавляет. Ручной merge не нужен: `llama-export-lora.exe` в `bin\llama\`
+отсутствует. Без адаптера роутер продолжает работать на чистой базе Q8_0.
 
 ```powershell
 gs models --refresh        # пересобрать реестр и пресет
