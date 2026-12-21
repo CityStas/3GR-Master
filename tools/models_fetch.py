@@ -48,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from model_paths import comfy_root, models_root  # noqa: E402
+from model_paths import comfy_root, find as find_model, models_root  # noqa: E402
 
 MANIFEST = ROOT / "models.manifest.json"
 
@@ -89,9 +89,33 @@ def parse_groups(man: dict, raw: str | None, *, default_only: bool) -> list[str]
 
 
 def target(entry: dict) -> Path:
+    """Where `fetch` puts the file (canonical layout under the models root)."""
     if entry["group"] in COMFY_GROUPS:
         return comfy_root() / "ComfyUI" / "models" / entry["path"]
     return models_root() / entry["path"]
+
+
+def locate(entry: dict) -> Path:
+    """Where the file already is: chat GGUFs may live in any chat root.
+
+    `model_paths.llm_roots()` covers the models root plus `GS_LLM_MODELS_DIR` /
+    `LOCAL_LLM_MODELS`; a 27B kept in the user's own folder counts as present and
+    does not get re-downloaded. `fetch` still writes to `target()` so a fresh
+    clone ends up with the canonical `<models>/llm/...` layout.
+    """
+    if entry["group"] == "llm":
+        parts = entry["path"].split("/")
+        # canonical layout is <models>/llm/<family>/<name>/<file>; an external chat
+        # root (GS_LLM_MODELS_DIR) usually holds the same family folders without
+        # the leading `llm/`, e.g. E:\...\Models\qwen\Qwen3.5-2B-Q8_0\...
+        variants = [parts]
+        if parts and parts[0] == "llm":
+            variants.append(parts[1:])
+        for variant in variants:
+            hit = find_model(*variant)
+            if hit:
+                return hit
+    return target(entry)
 
 
 def base_url() -> str:
@@ -106,7 +130,7 @@ def url_for(entry: dict) -> str:
 # ------------------------------------------------------------------- inspection
 def state(entry: dict) -> str:
     """'ok' | 'part' | 'missing' | 'wrong'."""
-    p = target(entry)
+    p = locate(entry)
     if p.is_file():
         size = p.stat().st_size
         if size == entry["size"]:
@@ -344,7 +368,7 @@ def cmd_verify(man: dict, groups: list[str], *, strict: bool) -> int:
     for e in man["files"]:
         if e["group"] not in groups:
             continue
-        p = target(e)
+        p = locate(e)
         if not p.is_file():
             print(f"  missing  {e['path']}")
             bad += 1

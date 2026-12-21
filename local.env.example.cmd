@@ -34,7 +34,13 @@ rem Scanned IN ADDITION to the models root by tools\llm_models.py, and advertise
 rem by the llama.cpp router on :8080. Only chat GGUFs belong here - embedding,
 rem rerank, VLM and 3D models must live in GS_MODELS_ROOT.
 rem
-rem   set "GS_LLM_MODELS_DIR=E:\Programs\LocalLLM\Models"
+rem Any folder works: it is scanned recursively for .gguf with a chat template,
+rem so your own model (e.g. a 27B in D:\AI\chat) is picked up as-is:
+rem
+rem   set "GS_LLM_MODELS_DIR=E:\Programs\LocalLLM\Models;D:\AI\chat"
+rem
+rem The same effect without any env var: drop the .gguf into <repo>\models\llm\
+rem (any subfolder), then run `gs models --refresh`.
 
 rem --- Blender (asset pipeline: rigging, retopo, GLB->FBX) -----------------
 rem

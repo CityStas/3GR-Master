@@ -11,12 +11,18 @@
     "from the API for these exact repos, and every one of them matches the file the",
     "project was developed against, byte for byte. `path` is relative to the models",
     "root (GS_MODELS_ROOT), except group `3d`/`3d-x`, which is relative to",
-    "<comfy root>/ComfyUI/models."
+    "<comfy root>/ComfyUI/models.",
+    "",
+    "Chat GGUFs (group llm) are looked up in every chat root from model_paths.llm_roots()",
+    "(the models root, GS_MODELS_ROOT, LOCAL_LLM_MODELS and GS_LLM_MODELS_DIR), not only",
+    "under <models>/llm: your own 27B in a separate folder is found and never re-downloaded.",
+    "`gs models fetch` still writes missing files to the canonical <models>/llm/... layout;",
+    "the 2B here is just the tested default for pi and the router."
   ],
   "version": 1,
   "groups": {
     "llm": {
-      "title": "Chat model for pi (llama.cpp router :8080)",
+      "title": "Chat model for pi (llama.cpp router :8080) - optional: any chat GGUF in a chat root (e.g. your own 27B); this 2B is the tested default",
       "required": true,
       "default": true
     },

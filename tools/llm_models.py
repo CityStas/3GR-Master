@@ -640,10 +640,15 @@ def main() -> int:
     if not models:
         print("[ERROR] no usable .gguf found. Looked in: "
               + ", ".join(str(p) for p in _roots()), file=sys.stderr)
+        print("        Put a chat GGUF under <models>\\llm\\ (any subfolder) or add its "
+              "folder to GS_LLM_MODELS_DIR in local.env.cmd,", file=sys.stderr)
+        print("        then rerun: gs models --refresh  (see local.env.example.cmd)",
+              file=sys.stderr)
         return 1
 
     if a.list:
         print(f"VRAM budget {a.vram_mb} MB, ctx cap {a.ctx_cap}")
+        print("chat roots: " + ", ".join(str(p) for p in _roots()))
         for m in models:
             star = "*" if m["id"] == DEFAULT_ID else " "
             print(f" {star} {m['id']:<28} {m['ctx'] // 1024:>3}K  {m['size_mb']:>5} MB  "
