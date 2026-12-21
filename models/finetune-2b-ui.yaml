@@ -1,0 +1,46 @@
+# Unsloth Studio UI -> Обучение -> Конфигурация -> "Загрузить YAML".
+#
+# Это НЕ CLI-конфиг (models/finetune-2b.yaml). UI читает только секции
+# training / lora / logging (frontend: bd() -> applyConfigPatch -> jr() в
+# studio/frontend/dist/assets/use-tauri-backend-*.js). Всё остальное он молча
+# игнорирует, а `target_modules` строкой "a,b,c" не принимает - только списком.
+#
+# Что этот файл НЕ задаёт и что всё равно выбирается руками в карточках:
+#   1. Модель   -> путь A: unsloth/Qwen3.5-2B (Hugging Face)
+#                 путь B: локальный models/llm/qwen/Qwen3.5-2B-Q8_0/*.gguf
+#   2. Датасет  -> data/finetune/train.jsonl (+ "Загрузить файл для оценки" val.jsonl)
+#   3. Метод    -> путь A: QLoRA · 4 бита (16-битный LoRA на safetensors в 8 ГБ не влезает)
+#                 путь B: LoRA (на GGUF Studio сама ставит load_in_4bit=False, gguf_packed)
+# Выходная папка у UI своя (E:\Programs\Unsloth\.cache\unsloth\studio\outputs).
+# Путь A на выходе даёт слитый GGUF; путь B — адаптер ...-lora-q8_0.gguf.
+#
+# Значения 1:1 с models/finetune-2b.yaml. Проверено по коду UI 21.12.2026.
+
+training:
+  max_seq_length: 2048          # длиннее не влезет в 8 ГБ
+  max_steps: 0                  # 0 = режим "эпохи" (в UI это ссылка "Использовать эпохи"); иначе UI считает шаги
+  num_epochs: 2                 # ~100 шагов на 400 примерах (50 шагов/эпоха при батче 1x8)
+  learning_rate: 0.0002
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  warmup_steps: 5
+  weight_decay: 0.001
+  eval_steps: 0.25              # "Шаги оценки": доля от числа шагов, не количество
+  packing: false                # с tool-call диалогами упаковка склеивает эпизоды; дефолт UI true — снять вручную
+  train_on_completions: true    # учить только ответы ассистента и tool_calls; дефолт UI true — проверить
+  gradient_checkpointing: unsloth  # в UI пункт «Unsloth» (дефолт); «Стандартный» = true, «Нет» = none
+  # Все три поля — вкладка «Память» внутри сворачиваемой секции «Гиперпараметры обучения»
+  # в «Расширенном» (Оптимизация | Расписание | Память); по умолчанию открыта «Оптимизация».
+
+lora:
+  lora_r: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  finetune_vision_layers: false   # Qwen3.5 - VLM, но зрение нам не нужно
+  finetune_language_layers: true
+  finetune_attention_modules: true
+  finetune_mlp_modules: true
+
+logging:
+  enable_tensorboard: true

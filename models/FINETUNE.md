@@ -17,18 +17,25 @@
 2. **Учить надо на траекториях вызовов инструментов**, а не на парах «вопрос-ответ».
 3. **Данные почти не пишут руками** - их либо снимают с уже работающих сессий, либо
    дистиллируют с облачной модели в том же харнессе.
-4. **Скачанный `.gguf` не обучается вообще** - ни на 8 ГБ, ни на 80. Учить надо исходную
-   HF-модель в safetensors (2B = 4.34 ГБ, 4B = 9.34 ГБ на диске), а `.gguf` - это
-   результат экспорта.
-5. **8 ГБ не хватает на 4B в bf16** (нужно ~10 ГБ). Два честных пути: 2B локально в
-   **QLoRA 4 бита** или 4B в bf16 на бесплатном Colab/Kaggle. На этой машине (sm75, без
-   bf16) Unsloth для qwen3_5 считает в fp32, поэтому 16-битный LoRA в 8 ГБ не влезает:
+4. **`.gguf` — не «только инференс» (проверено 21.12.2026).** В Studio 2026.12.13
+   локальный `Qwen3.5-2B-Q8_0.gguf` обучается как LoRA-база через `gguf_packed`:
+   архитектура `qwen35` в `GGUF_TRAINABLE_ARCHITECTURES`, sidecar `.venv_t5_gguf`
+   (transformers 5.18.0) установлен. Q8_0-блоки заморожены, учатся 16-битные адаптеры;
+   на выходе **адаптер**, а не слитый `.gguf`. Отказ `GGUF models are inference-only and
+   cannot be trained.` остался только для GGUF-репозитория без локального файла и для
+   адаптеров. Есть и классический путь: исходная HF-модель в safetensors (2B = 4.34 ГБ,
+   4B = 9.34 ГБ), QLoRA 4 бита → слитый GGUF на выходе.
+5. **8 ГБ не хватает на 4B в bf16** (нужно ~10 ГБ). Честных пути три: 2B локально в
+   **QLoRA 4 бита** на safetensors → слитый GGUF; 2B локально **LoRA на GGUF Q8_0** →
+   адаптер; 4B в bf16 на Colab/Kaggle. На этой машине (sm75, без bf16) Unsloth для
+   qwen3_5 считает в fp32, поэтому 16-битный LoRA на **safetensors** в 8 ГБ не влезает:
    Studio шлёт 10-11 из 24 слоёв в host RAM и падает по RAM (проверено 20.12.2026).
    QLoRA 4 бита идёт без выгрузки: 2 шага - loss 1.588, 437-850 ток/с. QLoRA на 4B
    локально **влезает** (~4-5 ГБ), но Unsloth её для Qwen3.5 не рекомендует - это
-   второй шаг, не первый. Локальный путь даёт ровно ту сборку, что уже стоит в роутере
-   по умолчанию.
-6. **Начинать с 300-500 примеров и мерить.** Не с 50 тысяч.
+   второй шаг, не первый. Для роутера проекта короче путь с слитым GGUF.
+6. **Начинать с 300-500 примеров и мерить.** Не с 50 тысяч. Готовая база на 21.12 —
+   400 train + 100 val, tool-результаты в реальных форматах MCP/pi, макс. 1782 токена
+   на строку при `max_seq_length: 2048` (см. [`FINETUNE-DATA.md`](FINETUNE-DATA.md)).
 
 ---
 
@@ -119,14 +126,22 @@ cuda:0  NVIDIA GeForce RTX 2060 SUPER  sm75  8.0 GiB
 | --- | --- | --- | --- |
 | 4B, bf16 LoRA | ~10 ГБ | нет | только на bf16-карте (Colab L4 24 ГБ / A100). Бесплатный T4 - sm75, bf16 нет, Unsloth для qwen3_5 уводит 16-битный LoRA в fp32 - на 16 ГБ он не влезет |
 | 4B, QLoRA (4-bit) | ~4-5 ГБ | да | **Unsloth не рекомендует для Qwen3.5**: «higher than normal quantization differences» |
-| 2B, LoRA 16 бит | веса 4.5 ГБ + резерв 3.5 ГБ | **нет** | Studio шлёт 10-11 из 24 слоёв в host RAM и падает: «offload_layers asked for 11 layers in host RAM ... only 0.0 GiB is available ... keeping 6.5 GiB free» (и с контекстом 1024 - то же) |
-| 2B, QLoRA 4 бита | веса ~2.5 ГБ, пик шага ~7-8 ГБ | **да** | **рабочий путь, проверено 20.12**: «offload not needed ... swaps nothing», 2 шага - loss 1.588 -> 1.592, 437-850 ток/с |
+| 2B, LoRA 16 бит на safetensors | веса 4.5 ГБ + резерв 3.5 ГБ | **нет** | Studio шлёт 10-11 из 24 слоёв в host RAM и падает: «offload_layers asked for 11 layers in host RAM ... only 0.0 GiB is available ... keeping 6.5 GiB free» (и с контекстом 1024 - то же). LoRA на GGUF Q8_0 — другой путь, строка ниже |
+| 2B, QLoRA 4 бита (safetensors) | веса ~2.5 ГБ, пик шага ~7-8 ГБ | **да** | **рабочий путь, проверено 20.12**: «offload not needed ... swaps nothing», 2 шага - loss 1.588 -> 1.592, 437-850 ток/с |
+| 2B, LoRA на GGUF Q8_0 (`gguf_packed`) | база 1919 МБ заморожена, учатся 16-битные адаптеры; `load_in_4bit=False` | **да (21.12)** | поддерживается в Studio 2026.12.13 (`qwen35` в списке обучаемых GGUF, sidecar transformers 5.18.0). Замеров VRAM на этой машине нет; на выходе адаптер, не слитая модель |
 
-### Два честных пути
+### Честные пути
 
-**Путь «локально»** - `unsloth/Qwen3.5-2B`, **QLoRA 4 бита** (`load_in_4bit: true`).
-Учится на твоей карте, ничего не стоит, 100 шагов (2 эпохи на 400 примерах) - 7-10 минут.
-Маршрутизация инструментов - навык, который 2B осваивает: это шаблон, а не рассуждение.
+**Путь A «локально, слитый GGUF»** - `unsloth/Qwen3.5-2B`, **QLoRA 4 бита**
+(`load_in_4bit: true`). Учится на твоей карте, ничего не стоит, 100 шагов (2 эпохи на
+400 примерах) - 7-10 минут. Маршрутизация инструментов - навык, который 2B осваивает:
+это шаблон, а не рассуждение.
+
+**Путь B «локально, на готовом Q8_0»** - `models/llm/qwen/Qwen3.5-2B-Q8_0/…gguf`,
+**LoRA** (бэкенд принудительно `load_in_4bit=False`, `gguf_packed=True`). Учишь именно
+ту базу, что крутит роутер; на выходе `Qwen3.5-2B-Q8_0-lora-q8_0.gguf` +
+`unsloth_gguf_lora.json` + `adapter_model.safetensors`. Для роутера проекта нужен
+`lora = <адаптер>` в пресете (см. §6), либо слитый GGUF из пути A.
 
 **Путь «4B всерьёз»** - те же данные, `Qwen/Qwen3.5-4B`, bf16 LoRA на bf16-карте
 (Colab L4 24 ГБ или A100; бесплатный T4 не годится - sm75, без bf16, Unsloth уводит
@@ -358,14 +373,24 @@ JSONL, одна строка - один диалог. Колонка `messages` 
   {"role": "assistant", "content": "", "tool_calls": [
     {"id": "c1", "type": "function",
      "function": {"name": "mcp__godot-rag__godot_rag_status", "arguments": "{}"}}]},
-  {"role": "tool", "tool_call_id": "c1", "content": "индекс: 1204 чанка, эмбеддер: ок"},
+  {"role": "tool", "tool_call_id": "c1", "content": "{\n \"index\": {\n  \"chunks\": 1184,\n  \"files\": 96,\n  \"with_vectors\": 1184,\n  \"by_source\": {\"anti_patterns\": 24, \"cookbook\": 120, \"official_docs\": 980, \"troubleshooting\": 60},\n  \"by_type\": {\"md\": 1184},\n  \"db\": \"F:\\\\Pets\\\\Projects\\\\local_tools\\\\3GR_Master\\\\godot\\\\data\\\\sqlite\\\\lexical.db\"\n },\n \"embedding_server\": {\"url\": \"http://127.0.0.1:8081\", \"status\": \"ok\"},\n \"reranker_server\": {\"url\": \"http://127.0.0.1:8083\", \"status\": \"ok\"},\n \"project\": {\"active_project\": {\"path\": \"F:\\\\Pets\\\\Projects\\\\local_tools\\\\3GR_Master\\\\projects\\\\godot\\\\platformer\", \"rel\": \"projects/godot/platformer\", \"engine\": \"godot\", \"exists\": true},\n  \"indexed_project_rel\": \"projects/godot/platformer\", \"indexed_project_engine\": \"godot\", \"project_chunks\": 0, \"in_sync\": true}\n}"},
   {"role": "assistant", "content": "База на месте. Теперь..."}
 ]}
 ```
 
-Проверка перед обучением - **в Studio есть Token preview**, и им надо пользоваться:
-если в размеченном тексте видно `{"role": ...}` вместо нормальных токенов чат-шаблона,
-датасет собран не в том формате и обучение испортит модель.
+Это **реальный** формат из `data/finetune/train.jsonl` (пересобран 21.12.2026): MCP
+серверы сериализуют payload `json.dumps(..., ensure_ascii=False, indent=1)`, ключи в
+порядке `score, source, path, file_type, symbol, …, content`; у pi record-результаты —
+строки `Successfully wrote to <path>` / `Successfully replaced N block(s) in <path>.`,
+ошибка чтения — `ENOENT: no such file or directory, access '<abs path>'`. Выдуманные
+`«индекс: 1204 чанка, эмбеддер: ок»` в базе больше нет: модель учится читать настоящие
+ответы инструментов.
+
+Проверка перед обучением - **в Studio кнопка «Показать токены»** (в правом конце строки
+заголовка карточки «Датасет», рядом с «Просмотреть датасет» и «Очистить»; появляется
+только после выбора модели). Если в размеченном тексте видно `{"role": ...}` вместо
+нормальных токенов чат-шаблона, датасет собран не в том формате и обучение испортит
+модель. Обучаются только ответы ассистента и `tool_calls`, остальное «Маскирован».
 
 ---
 
@@ -402,15 +427,29 @@ E:\Programs\Unsloth\studio.cmd install-kernels
 
 ## 5. Обучение: параметры и готовый конфиг
 
-### Сначала главное: `.gguf` не обучается
+### Про `.gguf`: путь A (safetensors) и путь B (GGUF как LoRA-база)
 
-Модель, которая лежит в `models/` и которую крутит роутер, - это **`.gguf`**, и обучать
-её нельзя ни в Unsloth, ни в чём-либо ещё. Studio откажется дословно:
-`GGUF models are inference-only and cannot be trained.` - это проверка формата на
-валидации запуска (`_untrainable_model_format_error` в
-`studio/backend/core/training/worker.py`), то есть до того, как тронуть веса.
+Проверено по коду Studio 2026.12.13 21.12.2026: локальный `.gguf` **можно** взять в
+обучение. `_untrainable_model_format_error` (`studio/backend/core/training/worker.py`)
+отказывает только когда `model_format == "gguf"` **без** `gguf_file` — то есть для
+GGUF-репозитория без локального файла и для адаптеров. Для локального файла
+`models/llm/qwen/Qwen3.5-2B-Q8_0/Qwen3.5-2B-Q8_0.gguf` (2 012 012 800 байт, `qwen35`)
+работает путь B:
 
-**GGUF - это выход пайплайна, а не вход.** Внутрь идёт исходная HF-модель в safetensors:
+- `qwen35` входит в `GGUF_TRAINABLE_ARCHITECTURES`; sidecar `.venv_t5_gguf` с
+  transformers 5.18.0 установлен (`gguf_training_transformers_ready → (True, "5.18.0")`);
+- `_gguf_training_preflight` резолвит файл через `resolve_training_gguf(...)` и требует
+  LoRA/QLoRA; запрещены DoRA, LoftQ, PiSSA, полное дообучение, CPT, датасеты с
+  картинками/аудио и асинхронные чекпоинты;
+- бэкенд принудительно ставит `load_in_4bit=False`; в логе
+  `Loaded GGUF … with its quantized blocks packed (gguf_packed)`;
+- `_export_gguf_lora` сохраняет `adapter_model.safetensors`, `adapter_config.json` и
+  `Qwen3.5-2B-Q8_0-lora-q8_0.gguf` (`save_method="lora"`, `outtype=q8_0`), плюс
+  `unsloth_gguf_lora.json` с `{base_gguf, lora_gguf, outtype, architecture, …}`.
+  **Слитой модели путь B не даёт.**
+
+**Путь A** — классический: исходная HF-модель в safetensors, QLoRA 4 бита, на выходе
+слитый GGUF для роутера:
 
 | модель | что качать | на диске |
 | --- | --- | --- |
@@ -428,18 +467,22 @@ E:\Programs\Unsloth\studio.cmd install-kernels
   даже выбрав QLoRA, ты всё равно качаешь полные 9.34 ГБ: предквантованных
   `unsloth/Qwen3.5-4B-unsloth-bnb-4bit` не существует (проверено - 404/401).
 
-Схема целиком:
+Схемы целиком:
 
 ```
-Qwen/Qwen3.5-2B ──LoRA──> чекпоинт (адаптер ~100 МБ)
-                              │  unsloth export --format gguf -q q8_0
-                              v
-                       .gguf ──> models/ ──> gs models --refresh ──> роутер
+A:  Qwen/Qwen3.5-2B ──QLoRA──> чекпоинт ──export q8_0──> слитый .gguf ──> models/ ──> роутер
+B:  Qwen3.5-2B-Q8_0.gguf ──LoRA (gguf_packed)──> адаптер + Qwen3.5-2B-Q8_0-lora-q8_0.gguf
+                                                   └──> Studio сама: --lora поверх базы
 ```
 
-Экспорт кладётся в `models/` рядом со скачанным `Qwen3.5-2B-Q8_0.gguf`: реестр подхватит
-обе сборки, а какая из них считается `qwen3.5-2b`, решает `match` в
+Экспорт пути A кладётся в `models/` рядом со скачанным `Qwen3.5-2B-Q8_0.gguf`: реестр
+подхватит обе сборки, а какая из них считается `qwen3.5-2b`, решает `match` в
 `models/llm-overrides.json`.
+
+Для UI есть [`finetune-2b-ui.yaml`](finetune-2b-ui.yaml) — те же значения в формате,
+которой понимает кнопка «Загрузить YAML» (`training` / `lora` / `logging`,
+`target_modules` списком, `max_steps: 0` = режим эпох). CLI-конфиг `finetune-2b.yaml`
+через неё грузить нельзя.
 
 ### Параметры
 
@@ -524,12 +567,26 @@ Colab, экспортом GGUF и подключением к реестру: [`
 
 ## 6. Экспорт в GGUF и подключение к стеку
 
+**Путь A (safetensors QLoRA):** экспорт слитого GGUF. Для оценки своих данных лучше
+`q8_0`, не `q4_k_m` (иначе непонятно, виноваты данные или квантование):
+
 ```cmd
 E:\Programs\Unsloth\studio.cmd export ^
   E:\Programs\Unsloth\.cache\unsloth\studio\outputs\qwen35-2b-3gr ^
   F:\Pets\Projects\local_tools\3GR_Master\models\llm\qwen35-2b-3gr ^
-  --format gguf --quantization q4_k_m
+  --format gguf --quantization q8_0
 ```
+
+**Путь B (GGUF LoRA):** отдельный Export не нужен — см. §5. В папке вывода будут
+`adapter_model.safetensors`, `adapter_config.json`,
+`Qwen3.5-2B-Q8_0-lora-q8_0.gguf` и `unsloth_gguf_lora.json`. Studio сама запускает
+llama.cpp с `--lora` поверх базового Q8_0. Роутер проекта (`cmd\serve-llm.cmd`) адаптеры
+не подключает: `llama-server.exe` b11435 принимает per-model ключ пресета
+`lora = <путь к ...-lora-q8_0.gguf>` и передаёт его в `--lora` (проверено 21.12.2026
+на фиктивном пути: в логе `--lora …`, ошибка `failed to open`), но
+`tools/llm_models.py` пока не генерирует этот ключ, а `llama-export-lora.exe`
+в `bin\llama\` нет. Практический вывод: либо доработать `llm_models.py`, либо для
+роутера использовать слитый GGUF из пути A.
 
 Дальше модель надо просто положить туда, где её найдут:
 
@@ -589,8 +646,10 @@ fail)` - при экспорте шаблон потерялся, и модел�
 - [ ] если маршрутизация изменилась → набирать 1500-3000 примеров (источники B и C)
 - [ ] если нет → проблема в данных или в системном промпте, не в модели; больше эпох
       не поможет
-- [ ] финал: экспорт GGUF из 2B, `gs models --refresh`, `serve-all.cmd`; когда данных
-      станет много - тот же датасет на 4B в Colab
+- [ ] финал: путь A — экспорт GGUF `q8_0` из 2B → `models/` → `gs models --refresh` →
+      `serve-all.cmd`; путь B — адаптер `…-lora-q8_0.gguf` + `unsloth_gguf_lora.json`
+      в папке вывода (роутеру проекта нужен `lora = …` в пресете); когда данных станет
+      много - тот же датасет на 4B в Colab
 
 ---
 
@@ -605,11 +664,17 @@ fail)` - при экспорте шаблон потерялся, и модел�
   увидит `tool`-результат без вызова.
 - **Не учить на 4B QLoRA «на пробу»** на 8 ГБ: деградация общего следования инструкциям
   смешается с эффектом данных, и вывод будет неверным.
-- **Не запускать 2B в 16-битном LoRA на этой машине.** Unsloth для qwen3_5 на sm75
-  считает в fp32, 16-битные веса + резерв шага не влезают в 8 ГБ, Studio пытается
-  выгрузить 10-11 слоёв в host RAM и падает: `offload_layers asked for 11 layers in host
-  RAM ... only 0.0 GiB is available ... keeping 6.5 GiB free` (проверено 20.12.2026).
-  Рабочий вариант - `load_in_4bit: true` (QLoRA 4 бита).
+- **Не запускать 2B в 16-битном LoRA на safetensors на этой машине.** Unsloth для
+  qwen3_5 на sm75 считает в fp32, 16-битные веса + резерв шага не влезают в 8 ГБ,
+  Studio пытается выгрузить 10-11 слоёв в host RAM и падает: `offload_layers asked for
+  11 layers in host RAM ... only 0.0 GiB is available ... keeping 6.5 GiB free`
+  (проверено 20.12.2026). Рабочие варианты — `load_in_4bit: true` (QLoRA на safetensors)
+  или LoRA на локальном GGUF Q8_0 (`gguf_packed`, `load_in_4bit=False`).
+- **Не ждать от GGUF-пути слитой модели.** Путь B даёт адаптер; нужен `.gguf` для
+  роутера — учи safetensors и экспортируй (путь A).
+- **Не ставить `packing: true` в UI** — дефолт фронта `packing: true`, на скрине
+  21.12 галочка «Включить packing» была включена: её надо снять. «Только ответы
+  ассистента» по умолчанию включена — оставить.
 - **Не менять системный промпт после обучения.** Обучал с одним текстом - в pi должен
   уходить тот же. Это первое, что ломается при «дообучил и стало хуже».
 - **Не гнаться за объёмом.** 300 хороших траекторий бьют 5000 синтетических «вопрос-ответ».
