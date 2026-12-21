@@ -1,0 +1,43 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "godot-rag": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "gdmaster.mcp.rag_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\godot",
+      "env": {
+        "GDM_HOME": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\godot"
+      },
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Godot 4.7 knowledge base - tools: godot_rag_search, godot_rag_status."
+    },
+    "godot": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "gdmaster.mcp.policy_gateway"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\godot",
+      "env": {
+        "GDM_HOME": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\godot"
+      },
+      "exposure": "direct",
+      "timeout": 900,
+      "description": "Godot project tools: godot_project_info, godot_read_file, godot_write_script, godot_validate, godot_scene_create, godot_scene_add_node, godot_play_scene, plus godot_rag_search/godot_rag_status."
+    },
+    "assets": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "F:\\Pets\\Projects\\local_tools\\3GR_Master\\tools\\ft_eval\\stub_assets_mcp.py"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 60,
+      "description": "Local asset generation (stub for A/B eval): asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status, assets_scheduler, asset_list."
+    }
+  }
+}

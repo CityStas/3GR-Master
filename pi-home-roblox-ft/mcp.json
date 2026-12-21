@@ -1,0 +1,26 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "rbx-rag": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "rbxmaster.mcp.rag_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\roblox",
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Roblox knowledge base - tools: rbx_rag_search, rbx_rag_status. Call rbx_rag_search BEFORE answering a Roblox platform question or writing Luau."
+    },
+    "assets": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "F:\\Pets\\Projects\\local_tools\\3GR_Master\\tools\\ft_eval\\stub_assets_mcp.py"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 60,
+      "description": "Local asset generation (stub for A/B eval): asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status, assets_scheduler, asset_list."
+    }
+  }
+}

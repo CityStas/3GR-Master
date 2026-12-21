@@ -1,0 +1,38 @@
+{
+  "defaultProvider": "3gr",
+  "defaultModel": "qwen3.5-2b",
+  "defaultProjectTrust": "always",
+  "defaultThinkingLevel": "off",
+  "thinkingBudgets": {
+    "minimal": 256,
+    "low": 1024,
+    "medium": 2048,
+    "high": 4096
+  },
+  "defaultTools": [
+    "read",
+    "write",
+    "edit",
+    "bash",
+    "grep",
+    "ls"
+  ],
+  "extensions": [
+    "+builtin:mcp",
+    "-builtin:codemode",
+    "-builtin:tool-search",
+    "-builtin:llama.cpp"
+  ],
+  "quietStartup": true,
+  "hideThinkingBlock": true,
+  "compaction": {
+    "enabled": false
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 2,
+    "baseDelayMs": 1500,
+    "maxAgentDelayMs": 10000
+  },
+  "theme": "dark"
+}

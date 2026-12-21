@@ -1,0 +1,24 @@
+{
+  "providers": {
+    "3gr": {
+      "api": "openai-completions",
+      "name": "3GR router (llama.cpp :8080)",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "apiKey": "llama.cpp",
+      "models": [
+        {
+          "id": "qwen3.5-2b",
+          "name": "[3GR] qwen3.5-2b (Q8_0, 98304)",
+          "contextWindow": 98304,
+          "maxTokens": 8192,
+          "samplingParams": {
+            "temperature": 0.35,
+            "top_p": 0.9,
+            "top_k": 20,
+            "min_p": 0.05
+          }
+        }
+      ]
+    }
+  }
+}

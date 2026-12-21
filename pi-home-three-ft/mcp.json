@@ -1,0 +1,26 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "threejs-rag": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "threejs.mcp.rag_mcp_server"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "Three.js r187 knowledge base - tools: threejs_rag_search, threejs_rag_status. Call threejs_rag_search BEFORE answering a Three.js API question or writing Three.js code."
+    },
+    "assets": {
+      "command": "F:\\Pets\\Projects\\local_tools\\3GR_Master\\.venv\\Scripts\\python.exe",
+      "args": [
+        "F:\\Pets\\Projects\\local_tools\\3GR_Master\\tools\\ft_eval\\stub_assets_mcp.py"
+      ],
+      "cwd": "F:\\Pets\\Projects\\local_tools\\3GR_Master",
+      "exposure": "direct",
+      "timeout": 60,
+      "description": "Local asset generation (stub for A/B eval): asset_image, asset_edit, asset_remove_bg, asset_to_3d, asset_character, asset_generate_pack, assets_status, assets_scheduler, asset_list."
+    }
+  }
+}
