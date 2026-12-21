@@ -11,8 +11,8 @@
 Поэтому проверка отдельная и говорит человеческим языком: где, что не так и
 как надо. Код возврата 1, если есть ошибки (предупреждения код не меняют).
 
-    python tools/level_lint.py projects/games/<имя>/web3d/level.json
-    python tools/level_lint.py projects/games/<имя>/web3d/level_1/level.json
+    python tools/level_lint.py projects/three/<имя>/web3d/level.json
+    python tools/level_lint.py projects/three/<имя>/web3d/level_1/level.json
     python tools/level_lint.py --warn-as-error <путь>
 
 Проверяется только СХЕМА, а не замысел: линтер не знает, что уровень должен

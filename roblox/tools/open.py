@@ -2,7 +2,7 @@
 """Open Roblox Studio on a project's place (or on an empty baseplate).
 
     python roblox/tools/open.py                 # active project's first place file
-    python roblox/tools/open.py my_game         # by name under projects/games/
+    python roblox/tools/open.py my_game         # by name under projects/roblox/
     python roblox/tools/open.py my_game --empty # just Studio, no place
     python roblox/tools/open.py --studio E:\\path\\RobloxStudioBeta.exe
 

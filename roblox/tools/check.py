@@ -9,7 +9,7 @@ Two layers, one verdict:
 Warnings alone do not fail the gate; only errors do.
 
     python roblox/tools/check.py                     # active project
-    python roblox/tools/check.py my_game             # by name under projects/games/
+    python roblox/tools/check.py my_game             # by name under projects/roblox/
     python roblox/tools/check.py my_game --json
     python roblox/tools/check.py my_game --errors-only
 """

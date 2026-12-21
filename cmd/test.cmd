@@ -7,9 +7,9 @@ set "PY=%GS_ROOT%.venv\Scripts\python.exe"
 if not exist "%PY%" ( echo [ERROR] Python venv not found: "%PY%" & exit /b 1 )
 cd /d "%GS_ROOT%"
 
-rem --- every file in tests\ that ends in _test.py or starts with test_ ---
+rem --- every tests\test_*.py; a new test file is picked up without editing this list ---
 set "RC=0"
-for %%F in (tests\test_smoke.py tests\test_scheduler.py tests\test_asset_paths.py tests\test_project_paths.py tests\test_pagecheck.py tests\test_roblox.py tests\test_rag_parity.py tests\test_rag_autosync.py tests\test_level_autotest.py tests\test_reliability.py projects\research\x_life\tests\test_core.py projects\research\x_life\tests\test_modules.py projects\research\x_life\tests\test_life.py) do (
+for %%F in (tests\test_*.py) do (
   echo.
   echo === %%F ===
   "%PY%" "%%F" %*

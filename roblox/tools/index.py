@@ -8,7 +8,7 @@ SHA-256 actually differs. Stale revisions of a changed file are deleted by the i
     python roblox/tools/index.py --force                # full rebuild
     python roblox/tools/index.py --vectors              # only fill in missing vectors
     python roblox/tools/index.py --only engine_api      # one corpus
-    python roblox/tools/index.py --project projects/games/my_game
+    python roblox/tools/index.py --project projects/roblox/my_game
 """
 from __future__ import annotations
 

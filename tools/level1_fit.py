@@ -160,7 +160,7 @@ def fit(src_path: Path, dst_path: Path, target: tuple[int, int], *,
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--project", "-p", default="projects/games/my_game")
+    ap.add_argument("--project", "-p", default="projects/three/my_game")
     ap.add_argument("--subdir", default="Shrooms/level_1")
     ap.add_argument("--check", action="store_true", help="report only, write nothing")
     ap.add_argument("--in-place", action="store_true",
@@ -206,7 +206,7 @@ def main() -> int:
     print()
     if problems:
         print(f"{len(problems)} layer(s) not ready - run the pack first:")
-        print("  .venv/Scripts/python.exe tools/generate.py --project projects/games/my_game "
+        print("  .venv/Scripts/python.exe tools/generate.py --project projects/three/my_game "
               "--jobs assets/packs/ded_test_level1.json")
         return 1
     print("check complete (nothing written)" if args.check

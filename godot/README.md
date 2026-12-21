@@ -741,7 +741,7 @@ cd /d F:\Pets\Projects\gdmaster
 | Инструменты/расширения pi            | `.pi/settings.json`                                                             |
 | Провайдер/модель pi, доверие проекту | `pi-home/settings.json`, `pi-home/models.json`                                  |
 | Allowlist инструментов               | `gdmaster/mcp/policy_gateway.py` → `ALLOWED_TOOLS`                              |
-| Правила проекта                      | `AGENTS.md`, `AI_RULES.md`                                                      |
+| Правила проекта                      | `AGENTS.md` в корне, `pi-home-godot/SYSTEM.md`                                   |
 | Паттерны и грабли                    | `knowledge/cookbook/`, `knowledge/troubleshooting/`, `knowledge/anti_patterns/` |
 
 Параметры окружения:

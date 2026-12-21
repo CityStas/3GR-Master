@@ -41,7 +41,7 @@ gs test                         :: все тесты, включая tests/test_
 Из bash агента `.cmd` не запускаются — те же скрипты напрямую:
 
 ```bash
-./.venv/Scripts/python.exe roblox/tools/check.py projects/games/my_game
+./.venv/Scripts/python.exe roblox/tools/check.py projects/roblox/my_game
 ./.venv/Scripts/python.exe roblox/tools/index.py --only engine_api
 ```
 

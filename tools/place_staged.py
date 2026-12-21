@@ -13,8 +13,8 @@ This does the same mapping the scheduler does, without the move:
     <run>/3d/<job-name>.glb              ->  <project>/<job.out>
 
 Usage:
-  python tools/place_staged.py --project projects/games/my_game \\
-      --jobs projects/games/my_game/tools/pack.json \\
+  python tools/place_staged.py --project projects/three/my_game \\
+      --jobs projects/three/my_game/tools/pack.json \\
       --run data/gen-staging/20261008-034634 [--dry-run]
 """
 

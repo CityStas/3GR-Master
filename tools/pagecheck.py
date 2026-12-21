@@ -23,8 +23,8 @@ disk, and every referenced media file is checked the same way. Nothing is execut
 Usage
 -----
     python tools/pagecheck.py                     # every page in the active project
-    python tools/pagecheck.py my_game                     # name under projects/games/
-    python tools/pagecheck.py projects/games/my_game/ninja.html    # one page
+    python tools/pagecheck.py my_game                     # name under projects/three/
+    python tools/pagecheck.py projects/three/my_game/ninja.html    # one page
     python tools/pagecheck.py --json              # machine-readable
     python tools/pagecheck.py --all               # include files under vendor/
 
@@ -256,7 +256,7 @@ def render(results: list[dict]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("project", nargs="?", default="",
-                    help="game name under projects/games/, a path, or one .html file")
+                    help="game name under projects/three/, a path, or one .html file")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--all", action="store_true",
                     help="also scan vendor/ and other skipped directories")
