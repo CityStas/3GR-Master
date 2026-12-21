@@ -54,6 +54,7 @@ from model_paths import llm_roots, models_root  # noqa: E402
 MODELS_DIR = models_root()
 PRESET = MODELS_DIR / "llm-preset.ini"
 REGISTRY = MODELS_DIR / "llm-registry.json"
+DEFAULT_FILE = MODELS_DIR / "llm-default.txt"
 OVERRIDES = MODELS_DIR / "llm-overrides.json"
 
 # Every pi profile that talks to :8080. `pi-home` is the untouched default profile;
@@ -309,11 +310,24 @@ def scan(budget_mb: int, cap: int, only: str = "") -> list[dict]:
         })
 
     # The default model first: pi's picker and every log line then start with it.
-    out.sort(key=lambda m: (m["id"] != DEFAULT_ID, m["id"]))
-    if not any(m["id"] == DEFAULT_ID for m in out) and out:
-        print(f"[WARN] no model matched id {DEFAULT_ID!r} - pi settings.json:defaultModel "
-              f"points at it. Fix `match` in {OVERRIDES.name}.", file=sys.stderr)
+    default_id = pick_default(out)
+    out.sort(key=lambda m: (m["id"] != default_id, m["id"]))
+    if out and default_id != DEFAULT_ID:
+        print(f"[i] no model matched id {DEFAULT_ID!r} - default is now {default_id!r} "
+              f"(change `match` in {OVERRIDES.name} to pin another)", file=sys.stderr)
     return out
+
+
+def pick_default(models: list[dict]) -> str:
+    """The tested 2B if present; otherwise the first model found (alphabetical).
+
+    A fresh clone that brings its own model (a 27B in a chat root) has no 2B at
+    all - the router, pi_launch and agent.cmd must still start on something real.
+    """
+    ids = [m["id"] for m in models]
+    if DEFAULT_ID in ids:
+        return DEFAULT_ID
+    return sorted(ids)[0] if ids else DEFAULT_ID
 
 
 def render_ini(models: list[dict], cap: int) -> str:
@@ -361,7 +375,8 @@ def ctx_label(ctx: int) -> str:
 
 
 def render_registry(models: list[dict]) -> str:
-    return json.dumps({"default": DEFAULT_ID, "models": models}, ensure_ascii=False, indent=2) + "\n"
+    return json.dumps({"default": pick_default(models), "models": models},
+                      ensure_ascii=False, indent=2) + "\n"
 
 
 def _ollama_models_dir() -> Path | None:
@@ -477,7 +492,8 @@ def _router_entries(models: list[dict], old: list[dict]) -> list[dict]:
     somehow vanished, so the provider is never left empty. The `[3GR]` prefix keeps
     router-served models visually apart from the Ollama (:1234) copies.
     """
-    keep = [m for m in models if m["id"] in ROUTER_KEEP] or models[:1]
+    default_id = pick_default(models)
+    keep = [m for m in models if m["id"] in ROUTER_KEEP or m["id"] == default_id] or models[:1]
     template = old[0] if old else {}
     out = []
     for m in keep:
@@ -649,8 +665,9 @@ def main() -> int:
     if a.list:
         print(f"VRAM budget {a.vram_mb} MB, ctx cap {a.ctx_cap}")
         print("chat roots: " + ", ".join(str(p) for p in _roots()))
+        default_id = pick_default(models)
         for m in models:
-            star = "*" if m["id"] == DEFAULT_ID else " "
+            star = "*" if m["id"] == default_id else " "
             print(f" {star} {m['id']:<28} {m['ctx'] // 1024:>3}K  {m['size_mb']:>5} MB  "
                   f"{m['quant']:<7} {m['path']}")
         print(f"\n{len(models)} model(s); * = pi default")
@@ -671,6 +688,11 @@ def main() -> int:
         REGISTRY.write_text(reg, encoding="utf-8")
         if not a.quiet:
             print(f"registry: {REGISTRY.relative_to(ROOT)}")
+    default_line = pick_default(models) + "\n"
+    if not DEFAULT_FILE.is_file() or DEFAULT_FILE.read_text(encoding="utf-8") != default_line:
+        DEFAULT_FILE.write_text(default_line, encoding="utf-8")
+        if not a.quiet:
+            print(f"default : {DEFAULT_FILE.relative_to(ROOT)} -> {default_line.strip()}")
     touched = sync_pi(models)
     if touched and not a.quiet:
         print("pi      : " + ", ".join(touched))

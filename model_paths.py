@@ -55,6 +55,8 @@ REPO = Path(__file__).resolve().parent
 #: Canonical names. A missing file is reported by `report()`, not raised: half a
 #: stack is a normal state (you may only need the RAG today).
 DEFAULT_CHAT = "Qwen3.5-2B-Q8_0.gguf"
+#: Router id of the tested default chat model (tools/llm_models.py DEFAULT_ID).
+DEFAULT_CHAT_ID = "qwen3.5-2b"
 EMBED_NAME = "bge-m3-q4_k_m.gguf"
 RERANK_NAME = "bge-reranker-v2-m3-Q8_0.gguf"
 VLM_DIR = "vlm/Qwen2.5-VL-7B"
@@ -219,6 +221,22 @@ def chat_gguf() -> Path | None:
         if hits:
             return hits[0]
     return None
+
+
+def default_chat_id() -> str:
+    """Router id `pi`/`agent.cmd` should start with.
+
+    Read from `llm-registry.json` (written by `tools/llm_models.py`): if the tested
+    2B is present it is the default; on a machine that brought its own model (e.g. a
+    27B in a chat root) the registry default is that model's id instead. Falls back
+    to DEFAULT_CHAT_ID when the registry does not exist yet.
+    """
+    f = models_root() / "llm-registry.json"
+    try:
+        mid = str(json.loads(f.read_text(encoding="utf-8")).get("default") or "").strip()
+    except Exception:  # noqa: BLE001
+        mid = ""
+    return mid or DEFAULT_CHAT_ID
 
 
 def embed_gguf() -> Path | None:

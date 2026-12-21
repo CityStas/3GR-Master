@@ -44,6 +44,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from model_paths import default_chat_id  # noqa: E402
 from project_layout import (  # noqa: E402
     normalise_engine,
     nearest_engine,
@@ -51,6 +52,11 @@ from project_layout import (  # noqa: E402
     repo_rel,
     resolve_project_dir,
 )
+
+
+def router_model() -> str:
+    """`3gr/<default id>` from the registry, so a user's own model (27B) is picked up."""
+    return "3gr/" + default_chat_id()
 
 #: Real pi entry point. `pi.cmd` in the pi install is a shim (see cmd\pi-shim.cmd),
 #: so the launcher script - not the .cmd - is what everything calls.
@@ -125,7 +131,7 @@ def plan(cwd: Path, passthrough_args: list[str]) -> dict:
     })
 
     if not any(a == "--model" or a.startswith("--model=") for a in passthrough_args):
-        info["model"] = ROUTER_MODEL if port_open(ROUTER_PORT) else OLLAMA_MODEL
+        info["model"] = router_model() if port_open(ROUTER_PORT) else OLLAMA_MODEL
     return info
 
 

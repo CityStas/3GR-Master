@@ -146,7 +146,11 @@ def main() -> int:
         cmd.append("--no-session")
     # Тот же id, что передаёт agent.cmd, когда роутер (:8080) отвечает. Раньше здесь
     # стоял голый `qwen3.5-9b` - id из 9B-эпохи, которого нет ни у одного провайдера.
-    cmd += ["--model", "3gr/qwen3.5-2b"]
+    # Дефолт берём из реестра роутера: если 2B нет, а пользователь положил свою
+    # модель (27B) в chat root, стартуем на ней, а не на несуществующем id.
+    sys.path.insert(0, str(ROOT))
+    from model_paths import default_chat_id
+    cmd += ["--model", "3gr/" + default_chat_id()]
 
     print(f"[run_pi] проект : {rel}")
     print(f"[run_pi] engine : {engine}  -> профиль {profile}")

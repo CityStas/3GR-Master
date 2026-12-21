@@ -75,8 +75,12 @@ rem --- Ollama keeps the distill id: the router's 2B is not in Ollama's manifest
 rem --- 2B name here would 404 on the first request, and this branch is the fallback.
 set "PI_MODEL=--model ollama/qwen3.5-9b-distill-deepseek-v4.1-flash"
 set "SERVER=ollama :1234"
+rem --- Router default from the registry (llm-default.txt): the tested 2B, or the
+rem --- user's own model found in a chat root when the 2B is not installed.
+set "DEF_LLM=qwen3.5-2b"
+if exist "%GS_MODELS_ROOT%\llm-default.txt" set /p DEF_LLM=<"%GS_MODELS_ROOT%\llm-default.txt"
 if "%ROUTER%"=="1" (
-  set "PI_MODEL=--model 3gr/qwen3.5-2b"
+  set "PI_MODEL=--model 3gr/%DEF_LLM%"
   set "SERVER=3gr router :8080"
 )
 if defined GS_PI_MODEL set "PI_MODEL=--model %GS_PI_MODEL%"
